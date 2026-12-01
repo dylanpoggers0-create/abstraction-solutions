@@ -80,6 +80,7 @@
 
             const result = await response.json();  // { ok: true, confirmation: "12345678" }
             doneWith('order');
+            window.UX && UX.clearDraft && UX.clearDraft(orderForm);
             window.trackEvent && trackEvent('order-placed');
             orderForm.hidden = true;               // hide the form
             orderMsg.textContent = 'Order received! Your confirmation number is ' + result.confirmation +
@@ -887,6 +888,7 @@
             }
             if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Something went wrong. Please try again.');
             doneWith('change');
+            window.UX && UX.clearDraft && UX.clearDraft('changeForm');
             if (data.support && window.CrisisSupport) CrisisSupport.show(note, data.support);
             document.getElementById('changeText').value = '';
             document.getElementById('lookupForm').requestSubmit();   // reload the order to show it

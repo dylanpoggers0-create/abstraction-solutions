@@ -9,6 +9,21 @@ if (window.top !== window.self) {
   }
 }
 
+// Bad connection: a request on a weak signal can hang forever with the button stuck on "Sending...".
+// Every request to our server without its own time limit gets one (60 s: long enough for the free server to
+// wake up), so it fails, the page shows its "couldn't reach us" message, and what was typed stays on the page.
+// Other sites' downloads (the chat's AI model, Stripe) keep their own timing.
+if (window.fetch && window.AbortSignal && AbortSignal.timeout && !window.fetch.__timed) {
+  const plainFetch = window.fetch;
+  window.fetch = function (resource, options) {
+    const url = String(resource && resource.url || resource);
+    const ours = url.indexOf('abstraction-quote-engine.onrender.com') >= 0 || !/^[a-z]+:/i.test(url) || url.indexOf(location.origin) === 0;
+    if (!ours || (options && options.signal)) return plainFetch.call(this, resource, options);
+    return plainFetch.call(this, resource, Object.assign({}, options, { signal: AbortSignal.timeout(60000) }));
+  };
+  window.fetch.__timed = true;
+}
+
 // Always use the secure address: the quote engine only answers https://abstraction-solutions.com,
 // so a page opened as http:// would say "offline" even when everything is up.
 // Tries once per visit, so if the https address ever sends people back to http (a hosting setting),
@@ -505,6 +520,58 @@ window.CrisisSupport = (function () {
 })();
 
 /* ---------------------------------------------------------
+   FUZZY MATCHING, shared by both site searches (the Ctrl K / "/" menu in ux.js and the chat's keyword search
+   below), so a typo still finds the page: "pricng", "educaiton", "playgroud", "certifcation".
+   Typos allowed per word: none for 1–3 letters (too many false matches), one for 4–6, two for 7 or more.
+   A swap of two neighbouring letters counts as one typo.
+   --------------------------------------------------------- */
+window.Fuzzy = (function () {
+    // edit distance (insert, delete, replace, swap neighbours); stops early once it's past `max`
+    function dist(a, b, max) {
+        if (a === b) return 0;
+        if (Math.abs(a.length - b.length) > max) return max + 1;
+        let older = null, prev = [];
+        for (let j = 0; j <= b.length; j++) prev.push(j);
+        for (let i = 1; i <= a.length; i++) {
+            const cur = [i]; let best = i;
+            for (let j = 1; j <= b.length; j++) {
+                let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                if (older && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, older[j - 2] + 1);
+                cur.push(v); if (v < best) best = v;
+            }
+            if (best > max) return max + 1;
+            older = prev; prev = cur;
+        }
+        return prev[b.length];
+    }
+    function allowed(w) { return w.length < 4 ? 0 : w.length < 7 ? 1 : 2; }
+    // how close a typed word is to a word on the site: 0 = exact, 1–2 = typos, -1 = no match.
+    // From 5 letters it also matches the start of a longer word, typo and all ("certif", "educat", "eduac"),
+    // scored half a typo worse so a whole-word match wins a tie ("foundr" -> "founder", not "founded").
+    function near(typed, word) {
+        const max = allowed(typed);
+        if (!max) return typed === word ? 0 : -1;
+        const d = dist(typed, word, max);
+        if (d <= max) return d;
+        if (typed.length >= 5 && word.length > typed.length) {
+            const p = dist(typed, word.slice(0, typed.length), max);
+            if (p <= max) return p + 0.5;
+        }
+        return -1;
+    }
+    // the closest word in a list (ties go to the earlier one), or null
+    function closest(typed, list) {
+        let best = null, bestD = 99;
+        for (let i = 0; i < list.length; i++) {
+            const d = near(typed, list[i]);
+            if (d >= 0 && d < bestD) { best = list[i]; bestD = d; if (!d) break; }
+        }
+        return best;
+    }
+    return { dist: dist, near: near, closest: closest };
+})();
+
+/* ---------------------------------------------------------
    SITE ASSISTANT (chat bubble, bottom right)
    Searches this website's own pages right in the visitor's browser: no server, so it's always on and instant.
    The search index lives in chatbot/index/ and is rebuilt from the pages by a GitHub Action on every push.
@@ -632,7 +699,26 @@ const CHAT_ON = true;
         const avg = docs.reduce(function (s, d) { return s + d.length; }, 0) / N;
         const tf = docs.map(function (d) { const m = {}; d.forEach(function (w) { m[w] = (m[w] || 0) + 1; }); return m; });
         const heads = chunks.map(function (c) { return new Set(words(c.heading || '')); });
-        bm = { docs: docs, idf: idf, avg: avg, tf: tf, heads: heads };
+        // every word on the site as written (most common first), so a typo can be matched to the word it was meant to be
+        const seen = {};
+        chunks.forEach(function (c) {
+            ((c.title + ' ' + (c.heading || '') + ' ' + c.text).toLowerCase().match(/[a-z]{4,}/g) || [])
+                .forEach(function (w) { if (!STOP.has(w)) seen[w] = (seen[w] || 0) + 1; });
+        });
+        // everyday words ("what", "your") go first, so "waht" becomes "what", not "wait"
+        const spelled = Array.from(STOP).filter(function (w) { return w.length >= 4; })
+            .concat(Object.keys(seen).sort(function (a, b) { return seen[b] - seen[a]; }));
+        bm = { docs: docs, idf: idf, avg: avg, tf: tf, heads: heads, spelled: spelled, fixed: {} };
+    }
+
+    // "how much does a chatbto cost" -> "how much does a chatbot cost": each word the site doesn't use is swapped for
+    // the closest word it does use (Fuzzy, above). Words it already knows, and short words, are left alone.
+    function fixTypos(q) {
+        return q.toLowerCase().replace(/[a-z]+/g, function (w) {
+            if (w.length < 4 || STOP.has(w) || ALIAS[w] || bm.idf[stem(w)] !== undefined) return w;
+            if (!(w in bm.fixed)) bm.fixed[w] = window.Fuzzy.closest(w, bm.spelled) || w;
+            return bm.fixed[w];
+        });
     }
 
     // Terms, Privacy and Returns use everyday words too ("Our services", "data"), so they only come first when the
@@ -641,6 +727,7 @@ const CHAT_ON = true;
     const LEGAL_QUESTION = /\b(terms|privacy|polic(y|ies)|refunds?|returns?|cancel\w*|legal|liabilit\w*|warrant\w*|guarantee\w*|data|cookies?|personal|information|law|dispute|bug ?fix\w*|own\w*|rights?)\b/i;
 
     function keywordSearch(q) {
+        q = fixTypos(q);
         const legal = LEGAL_QUESTION.test(q);
         const qs = Array.from(new Set(words(q)));   // words not on the site count too, so off-topic questions don't match
         const total = qs.reduce(function (s, w) { return s + (bm.idf[w] || Math.log(1 + bm.docs.length)); }, 0);

@@ -138,6 +138,72 @@
         return Array.from(a, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
     };
 
+    /* ---------- 21. Drafts: what someone types into a form survives a reload, the back button or a dropped
+       connection. Kept in sessionStorage (this tab only, gone when the tab closes, never sent anywhere).
+       Never kept: passwords, hidden fields, the bot trap, checkboxes (agreeing to terms is always a fresh click).
+       A field that already has a value (filled in from your account) is left as it is. ---------- */
+    const DRAFT_FORMS = ['quoteForm', 'orderForm', 'changeForm', 'certForm'];
+    const DRAFT_FIELDS = 'textarea, select, input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], input:not([type])';
+    function draftKey(form) { return 'draft:' + location.pathname + '#' + form.id; }
+    function draftFields(form) {
+        return Array.prototype.filter.call(form.querySelectorAll(DRAFT_FIELDS), function (f) {
+            return (f.name || f.id) && !f.closest('.hp') && f.name !== 'website' && f.autocomplete !== 'one-time-code';
+        });
+    }
+    function keepDrafts() {
+        DRAFT_FORMS.forEach(function (id) {
+            const form = document.getElementById(id);
+            if (!form) return;
+            let saved = null;
+            try { saved = JSON.parse(sessionStorage.getItem(draftKey(form)) || 'null'); } catch (e) {}
+            if (saved && Date.now() - (saved.t || 0) < 24 * 3600 * 1000) {
+                draftFields(form).forEach(function (f) {
+                    const v = saved.v[f.name || f.id];
+                    if (typeof v === 'string' && v && !f.value) {
+                        f.value = v;
+                        f.dispatchEvent(new Event('input', { bubbles: true }));   // counters and previews update too
+                    }
+                });
+            }
+            let timer = null;
+            form.addEventListener('input', function () {
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    const v = {}; let any = false;
+                    draftFields(form).forEach(function (f) { if (f.value) { v[f.name || f.id] = f.value.slice(0, 20000); any = true; } });
+                    try {
+                        if (any) sessionStorage.setItem(draftKey(form), JSON.stringify({ t: Date.now(), v: v }));
+                        else sessionStorage.removeItem(draftKey(form));
+                    } catch (e) {}
+                }, 300);
+            });
+        });
+    }
+    // a page calls this once the form went through, so a finished order doesn't come back next time
+    UX.clearDraft = function (form) {
+        if (typeof form === 'string') form = document.getElementById(form);
+        if (form) try { sessionStorage.removeItem(draftKey(form)); } catch (e) {}
+    };
+
+    /* ---------- 22. Connection notice: says so when the connection drops and when it's back ---------- */
+    function connectionNotice() {
+        let box = null, hideTimer = null;
+        function show(text, ok) {
+            if (!box) {
+                box = el('div', 'net-status'); box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+                document.body.appendChild(box);
+            }
+            clearTimeout(hideTimer);
+            box.textContent = text;
+            box.classList.toggle('is-ok', !!ok);
+            box.classList.add('show');
+            if (ok) hideTimer = setTimeout(function () { box.classList.remove('show'); }, 3000);
+        }
+        window.addEventListener('offline', function () { show('You\u2019re offline. Anything you\u2019ve typed is kept on this page.'); });
+        window.addEventListener('online', function () { show('Back online.', true); });
+        if (navigator.onLine === false) show('You\u2019re offline. Anything you\u2019ve typed is kept on this page.');
+    }
+
     /* ---------- 8. BlurHash placeholders (decoder; hashes are made by tools/blurhash_encode.py) ---------- */
     const B83 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz#$%*+,-.:;=?@[]^_{|}~';
     function d83(s) { let v = 0; for (const c of s) v = v * 83 + B83.indexOf(c); return v; }
@@ -217,7 +283,7 @@
         { g: 'Pages', t: 'Automation recipes', href: 'recipes/' },
         { g: 'Pages', t: 'About us', href: 'aboutus.html' },
         { g: 'Pages', t: 'Order', href: 'order.html', k: 'buy checkout' },
-        { g: 'Jump to', t: 'Get a free quote', href: 'index.html#quote', k: 'price estimate cost' },
+        { g: 'Jump to', t: 'Get a free quote', href: 'index.html#quote', k: 'price pricing estimate cost' },
         { g: 'Jump to', t: 'ROI calculator', href: 'index.html#roi', k: 'savings' },
         { g: 'Jump to', t: 'Find a certification', href: 'services/education.html#certifications', k: 'certificate resume career' },
         { g: 'Jump to', t: 'This week’s AI news', href: 'services/education.html#ai-news' },
@@ -233,13 +299,20 @@
     UX.addCommands = function (list) { Array.prototype.unshift.apply(COMMANDS, list); };
 
     let cmdk, input, listEl, items = [], sel = 0, watcher = null, lastFocus = null;
+    // Every typed word must match. Exact matches rank first; a word with a typo still matches (Fuzzy, in nav.js),
+    // just lower, so "pricng" finds "Get a free quote" (price) and "playgroud" finds "Playground".
     function score(c, q) {
         if (!q) return 1;
         const hay = (c.t + ' ' + (c.k || '') + ' ' + c.g).toLowerCase();
+        const titleWords = c.t.toLowerCase().match(/[a-z0-9]+/g) || [];
+        const allWords = hay.match(/[a-z0-9]+/g) || [];
+        const F = window.Fuzzy;
         let s = 0;
         for (const w of q.toLowerCase().split(/\s+/).filter(Boolean)) {
             if (c.t.toLowerCase().startsWith(w)) s += 3;
             else if (hay.indexOf(w) >= 0) s += 1;
+            else if (F && titleWords.some(function (t) { return F.near(w, t) >= 0; })) s += 0.8;
+            else if (F && allWords.some(function (t) { return F.near(w, t) >= 0; })) s += 0.5;
             else return 0;
         }
         return s;
@@ -437,6 +510,8 @@
     }
 
     ready(function () {
+        keepDrafts();
+        connectionNotice();
         addSearchHint();
         sideNavGestures();
         servicesFlyout();

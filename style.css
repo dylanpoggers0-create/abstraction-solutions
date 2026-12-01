@@ -15,6 +15,7 @@
     --nav-line: #262626;
     --panel: #0b100c;        /* card backgrounds */
     --line: #1e2a20;         /* card borders */
+    color-scheme: dark;      /* the browser's own parts (scrollbars, dropdown lists, date pickers, autofill) match the dark site */
 }
 
 * {
@@ -1078,7 +1079,7 @@ main a:not([data-af]):not(.pill):not([class*="btn"]):hover,
     .af-light { width: 600px; height: 600px; margin: -300px 0 0 -300px; }
     .af-aura { width: 800px; height: 800px; margin: -400px 0 0 -400px; }
     .header-wrapper { padding: 22px 22px 0 46px !important; margin-bottom: -76px; }
-    .brand-name { font-size: clamp(1.3rem, 6.4vw, 2.6rem) !important; white-space: normal; line-height: 1.02; }
+    .brand-name { font-size: clamp(min(1.3rem, 6.4vw), 6.4vw, 2.6rem) !important; white-space: normal; line-height: 1.02; }   /* min(): even with big text turned up, the name fits the screen */
     .brand-box img { width: 54px !important; height: 54px !important; align-self: flex-start; }
 }
 
@@ -2230,4 +2231,31 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
    Last in the file so it wins over the touch-screen header padding above. */
 @media (min-width: 701px) {
     .header-wrapper { padding-left: calc(28px + var(--menu-w, 112px) + 30px + env(safe-area-inset-left)) !important; }
+}
+
+/* connection notice (ux.js): slides up from the bottom when the connection drops or comes back */
+.net-status {
+    position: fixed; left: 50%; bottom: 18px; z-index: 600; max-width: calc(100vw - 32px);
+    transform: translate(-50%, 160%); transition: transform .25s ease;
+    padding: 10px 16px; border-radius: 12px; background: #1a1208; border: 1px solid #f5c451; color: #fff;
+    font-size: .9rem; line-height: 1.4; box-shadow: 0 6px 24px rgba(0, 0, 0, .6); pointer-events: none;
+}
+.net-status.show { transform: translate(-50%, 0); }
+.net-status.is-ok { background: #0b100c; border-color: var(--green); }
+@media (prefers-reduced-motion: reduce) { .net-status { transition: none; } }
+
+/* Big text turned up, a very long name or email, or a long word on a small phone: words wrap onto the next line
+   instead of running off the screen. (overflow-wrap only breaks a word when it can't fit any other way.) */
+h1, h2, h3, h4, p, li, label, strong, dd, td, th, .eyebrow, .pill, .section-note { overflow-wrap: break-word; }
+.hero-text { min-width: 0; }
+.pill { max-width: 100%; }
+/* these two keep their one-line label, unless the screen is only about 20 letters wide (big text turned up,
+   or a very small phone): media queries in em follow the visitor's text size, so this only kicks in then */
+@media (max-width: 20em) {
+    .pg-promo .pill, .give-promo .pill { white-space: normal; }
+    .pg-promo-text, .pg-promo-demo { min-width: 0; }
+    footer.site-footer > div { min-width: 0; }
+    footer.site-footer a { display: inline; overflow-wrap: anywhere; }   /* the long email address wraps */
+    .follow-list li, .follow-list a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    main :is(div, p, li, a, span, dd) { min-width: 0; overflow-wrap: anywhere; }
 }

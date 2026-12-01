@@ -421,6 +421,9 @@
 #guestFormSlot { animation: cm-in 0.3s ease; }
 @keyframes cm-in { from { opacity: 0; transform: translateY(6px); } }
 @media (max-width: 420px) { .cm-opt { font-size: 0.86rem; } }
+/* big text turned up: the switch can grow to the screen's width, and each side wraps instead of running off it */
+.cm-switch { max-width: 100%; }
+.cm-opt { white-space: normal; overflow-wrap: anywhere; text-align: center; }
 
 /* ---------- the way down to "Things we've built": a sweeping green edge around three model thumbnails ---------- */
 @property --bt-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
