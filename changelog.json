@@ -181,5 +181,15 @@
             "A notice tells you when your connection drops and when it's back; requests no longer hang on a weak signal.",
             "Pages fit the screen with your phone's text size turned up or with a very long name or email."
         ]
+    },
+    {
+        "date": "2026-12-01",
+        "title": "Work With Me, and a founder-first homepage",
+        "items": [
+            "New Work With Me page: Learn, Consult or Build, what a free consultation is, and how it works.",
+            "The homepage, Services, About, Order and AI Education now say who's behind the work and offer one clear next step: a free consultation by email.",
+            "Click Dylan's photo to flip through his resume.",
+            "Removed the expired November promo."
+        ]
     }
 ]
