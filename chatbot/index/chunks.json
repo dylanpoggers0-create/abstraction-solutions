@@ -1876,5 +1876,11 @@
 "title": "Changelog",
 "heading": "What's new",
 "text": "2026-11-27: Menu on the left, smoother motion. The Menu button now sits top left, on the side the menu slides out from. Your account, coins and the cart stay top right. The menu slides and the page behind it dims more smoothly, pages cross-fade a little more gently, and drop-downs like the order panels and FAQ answers now open and close smoothly."
+},
+{
+"url": "https://abstraction-solutions.com/changelog.html",
+"title": "Changelog",
+"heading": "What's new",
+"text": "nels and FAQ answers now open and close smoothly.\n2026-11-30: Typo-proof search and a sturdier site. Search (Ctrl K or /) and the Ask our site chat now find what you meant even with a typo. What you type into the quote, order and change-request forms is kept through a reload, the back button or a dropped connection. A notice tells you when your connection drops and when it's back; requests no longer hang on a weak signal. Pages fit the screen with your phone's text size turned up or with a very long name or email."
 }
 ]
