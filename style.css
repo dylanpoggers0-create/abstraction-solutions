@@ -2259,3 +2259,116 @@ h1, h2, h3, h4, p, li, label, strong, dd, td, th, .eyebrow, .pill, .section-note
     .follow-list li, .follow-list a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
     main :is(div, p, li, a, span, dd) { min-width: 0; overflow-wrap: anywhere; }
 }
+
+/* ============================================================
+   WORK WITH ME pieces, shared by Home, Services, About, Order, AI Education and consult.html.
+   Plain and quiet on purpose: the site's own colors, no glows, gradients or animation.
+   ============================================================ */
+/* the founder headshot (dylan.jpg is 560x560; width/height are set in the HTML so nothing jumps) */
+.ff-photo {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+}
+/* home hero: text left, photo right; stacked on phones */
+.hero-split.ff-hero { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 860px) {
+    .hero-split.ff-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .ff-hero .ff-photo { max-width: 180px; }
+}
+/* "Request a free consultation" + the line that says what's free and what's billed */
+.ff-cta { margin: 26px 0 0; max-width: 560px; }
+.ff-cta.centered { margin: 26px auto 0; text-align: center; }
+.ff-cta .pill { display: inline-block; }
+.ff-clarifier {
+    margin: 12px 0 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+.ff-cta .ff-more { display: inline-block; margin-top: 14px; color: var(--green); font-weight: bold; }
+/* Learn / Consult / Build */
+.ff-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding: 0 24px;
+}
+.ff-tier {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    transition: border-color 0.2s ease;
+}
+.ff-tier:hover, .ff-tier:focus-visible { border-color: var(--green); }
+.ff-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+.ff-tier h2, .ff-tier h3 { margin: 0 0 8px; color: white; font-size: 1.2rem; }
+.ff-tier p { margin: 0; color: var(--text-muted); line-height: 1.55; }
+/* Trust / Education / Transparency / Generosity, each linking to its proof */
+.ff-values {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding: 0 24px;
+}
+.ff-values a {
+    display: block;
+    height: 100%;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+.ff-values a:hover, .ff-values a:focus-visible { border-color: var(--green); }
+.ff-values strong { display: block; margin-bottom: 6px; color: white; font-size: 1.05rem; }
+.ff-values span { color: var(--text-muted); line-height: 1.5; font-size: 0.95rem; }
+@media (max-width: 900px) {
+    .ff-tiers { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+    .ff-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .ff-values { grid-template-columns: minmax(0, 1fr); }
+    .ff-tiers, .ff-values { padding: 0 20px 0 40px; }   /* room on the left for the Menu tab */
+}
+/* a one-line next step (Order page, AI Education band) */
+.ff-next {
+    max-width: 760px;
+    margin: 24px auto 0;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: var(--panel);
+    text-align: center;
+    line-height: 1.55;
+}
+.ff-next a { color: var(--green); font-weight: bold; }
+.ff-next .ff-clarifier { margin-top: 8px; }
+/* AI Education: "I make these shorts..." with a small photo */
+.ff-note { display: flex; align-items: center; gap: 16px; margin: 0 0 22px; }
+.ff-note img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
+.ff-note p { margin: 0; line-height: 1.55; }
+.hero-text .ff-clarifier { margin: 12px 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; max-width: 560px; }
+.ff-next p { margin: 0; }

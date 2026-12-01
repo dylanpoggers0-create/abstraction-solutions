@@ -1,0 +1,61 @@
+/* Styles only consult.html ("Work With Me") uses. Edit this file, then run python3 tools/minify.py.
+   The shared pieces (photo, tiers, values, the consultation button and its clarifier) are in style.css (.ff-*). */
+.hero {
+    padding: 150px 24px 10px;   /* room for the floating header */
+}
+.hero .ww-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.eyebrow {
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+.hero h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.2rem);
+    line-height: 1.12;
+    margin: 14px 0 16px;
+}
+.hero .ww-sub { margin: 0; color: #d6ddd7; font-size: 1.15rem; line-height: 1.65; max-width: 600px; }
+
+/* the three offers: same layout each */
+.ww-main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+.ww-tier {
+    margin-top: 56px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background-color: var(--panel);
+}
+.ww-tier h2, .ww-block h2 { margin: 0 0 12px; font-size: 1.7rem; color: white; }
+.ww-tier p, .ww-block p { margin: 0 0 14px; color: #e3e9e4; font-size: 1.08rem; line-height: 1.7; max-width: 760px; }
+.ww-tier ul { margin: 0 0 20px; padding-left: 1.2em; color: #e3e9e4; line-height: 1.7; }
+.ww-tier li { margin-bottom: 4px; }
+.ww-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.ww-actions .pill { display: inline-block; padding: 12px 26px; font-size: 1rem; }
+.ww-actions .ww-link, .ww-block a { color: var(--green); font-weight: bold; }
+.ww-tier .ww-small { margin: 14px 0 0; color: var(--text-muted); font-size: 0.95rem; }
+.ww-tier .ff-clarifier { margin-top: 12px; max-width: 640px; }
+
+.ww-block { margin-top: 56px; }
+.ww-steps { margin: 0; padding-left: 1.4em; color: #e3e9e4; font-size: 1.05rem; line-height: 1.7; max-width: 760px; }
+.ww-steps li { margin-bottom: 10px; padding-left: 4px; }
+
+.ww-end { text-align: center; margin: 64px auto 80px; }
+.ww-end .ff-cta { margin: 0 auto; }
+.ww-end .ww-email { display: inline-block; margin-top: 14px; color: var(--green); font-weight: bold; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+    .hero { padding-top: 120px; }
+    .hero .ww-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .hero .ff-photo { max-width: 180px; }
+    .ww-main { padding: 0 20px 0 40px; }   /* room on the left for the Menu tab */
+    .ww-tier { padding: 22px; }
+}
+.ww-block .ff-values { max-width: none; margin: 18px 0 0; padding: 0; }

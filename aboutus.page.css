@@ -152,3 +152,7 @@
         height: 190px;
     }
 }
+
+/* Work With Me buttons at the end (the shared .ff-* pieces are in style.css) */
+.about-cta { margin: 50px auto 70px; padding: 0 24px; }
+.about-cta .pill { margin: 6px 8px; }

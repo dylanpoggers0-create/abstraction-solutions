@@ -91,6 +91,7 @@ const COINS = (function () {
 const PAGES = [
     { id: 'home',     label: 'Home',     href: '',                   icon: 'home' },     // '' = the main page (abstraction-solutions.com/)
     { id: 'services', label: 'Services', href: 'services.html',      icon: 'services' },
+    { id: 'consult',  label: 'Work With Me', href: 'consult.html',   icon: 'about' },   // Learn, Consult or Build
     // hidden: Case Studies now lives at the bottom of the Order page, ROI on the homepage
     { id: 'cases',    label: 'Case Studies', href: 'order.html#case-studies', icon: 'cases', hidden: true },
     { id: 'roi',      label: 'ROI Calculator', href: 'roi.html',        icon: 'roi', hidden: true },

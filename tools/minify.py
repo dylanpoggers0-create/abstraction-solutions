@@ -20,6 +20,7 @@ JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewa
 CSS = ["style.css",
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",
+       "consult.page.css",
        "changelog.page.css",
        "dpa.page.css",
        "give.page.css",

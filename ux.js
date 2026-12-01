@@ -275,6 +275,7 @@
     const COMMANDS = [
         { g: 'Pages', t: 'Home', href: '' },
         { g: 'Pages', t: 'Services', href: 'services.html' },
+        { g: 'Pages', t: 'Work With Me', href: 'consult.html', k: 'consultation consult learn build hire free visit' },
         { g: 'Pages', t: 'AI Education', href: 'services/education.html', k: 'courses videos learn' },
         { g: 'Pages', t: 'Playground', href: 'services/education/playground.html', k: 'gradient descent genetic algorithm demo try interactive' },
         { g: 'Pages', t: 'Automation', href: 'services/automation.html' },
