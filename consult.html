@@ -24,59 +24,113 @@
     <link rel="icon" type="image/jpeg" href="logo-small.jpg">
     <link rel="shortcut icon" href="logo-small.jpg">
 
-    <!-- Questions people ask, for search engines (data only, never run) -->
+    <!-- This page and the questions people ask, for search engines and AI search (data only, never run) -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "Is my data safe?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Your data stays yours. I build private tools by default, I don't use your personal information to train AI models, and a person designs, reviews and tests everything before it reaches you. The privacy page explains exactly where AI touches your information."
+      "@type": "WebPage",
+      "@id": "https://abstraction-solutions.com/consult.html#webpage",
+      "url": "https://abstraction-solutions.com/consult.html",
+      "name": "Work With Me | Learn, Consult or Build with Abstraction Solutions",
+      "description": "Work with Dylan Pogue: learn how AI works, get a free consultation on where it helps, or have private AI tools built for your small business or nonprofit.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://abstraction-solutions.com/#website"
+      },
+      "about": {
+        "@id": "https://abstraction-solutions.com/#business"
+      },
+      "author": {
+        "@id": "https://abstraction-solutions.com/#dylan"
       }
     },
     {
-      "@type": "Question",
-      "name": "What does the free consultation include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A visit where I come to you in Memphis or Gainesville, or we meet by Zoom or Google Meet, and I explain how AI could help your organization. There's no charge for that visit and no obligation."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What's billed, and how do I find out the rate?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If you'd like me to listen to your workflows and design solutions with you, that work is billed by the hour. I send the rate by email before it starts. If you want something built, you get a written scope and price by email, and nothing starts until you say so."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What if AI isn't right for my business?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Then I'll tell you. Part of the consultation is saying honestly where AI helps, where it doesn't, and which tools to skip."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you work with very small businesses and nonprofits?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Small businesses and nonprofits are who I work with most, and registered nonprofits get 50% off. I may ask you to confirm your nonprofit status before work starts."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can we meet in person?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, in Memphis and Gainesville. If you're in another city, we meet by Zoom or Google Meet. You can also call or book at (901) 203-7209, or email me."
-      }
+      "@type": "FAQPage",
+      "@id": "https://abstraction-solutions.com/consult.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my data safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your data stays yours. I build private tools by default, I don't use your personal information to train AI models, and a person designs, reviews and tests everything before it reaches you. The privacy page explains exactly where AI touches your information."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the free consultation include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A visit where I come to you in Memphis or Gainesville, or we meet by Zoom or Google Meet, and I explain how AI could help your organization. There's no charge for that visit and no obligation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's billed, and how do I find out the rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you'd like me to listen to your workflows and design solutions with you, that work is billed by the hour. I send the rate by email before it starts. If you want something built, you get a written scope and price by email, and nothing starts until you say so."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if AI isn't right for my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then I'll tell you. Part of the consultation is saying honestly where AI helps, where it doesn't, and which tools to skip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with very small businesses and nonprofits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Small businesses and nonprofits are who I work with most, and registered nonprofits get 50% off. I may ask you to confirm your nonprofit status before work starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we meet in person?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in Memphis and Gainesville. If you're in another city, we meet by Zoom or Google Meet. You can also call or book at (901) 203-7209, or email me."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the free consultation really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The visit where I come to you in Memphis or Gainesville, or we meet by Zoom or Google Meet, and I explain how AI could help is free. There's no obligation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is billed by the hour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Listening to your workflows and designing solutions with you is billed by the hour. I send the rate by email before that work starts. If you want something built, you get a written scope and price by email first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work outside Memphis and Gainesville?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. I meet in person in Memphis and Gainesville, and by Zoom or Google Meet anywhere else in the country. You can also work with me by email."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you help nonprofits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Registered nonprofits get 50% off. We may ask you to confirm your nonprofit status before work starts. See AI for nonprofits."
+          }
+        }
+      ]
     }
   ]
 }
@@ -87,6 +141,8 @@
 
     <!-- Styles only this page uses -->
     <link rel="stylesheet" href="consult.page.min.css">
+    <!-- shared with the guide pages: the "Where I meet" line -->
+    <link rel="stylesheet" href="guide.page.min.css">
 </head>
 
 <!-- "consult" must match the id in nav.js -->
@@ -94,7 +150,7 @@
 
     <!-- The header, Menu tab and side nav are built here by nav.js -->
     <div id="site-nav"></div>
-    <noscript><nav class="nojs-nav" aria-label="Main"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a></nav></noscript>
+    <noscript><nav class="nojs-nav" aria-label="Main"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="/ai-for-nonprofits.html">Nonprofits</a> · <a href="/ai-questions.html">AI questions</a></nav></noscript>
     <script src="nav.min.js"></script>
 
     <section class="hero" data-motion="hero" data-af-skip>
@@ -103,6 +159,7 @@
                 <a class="lang-switch" href="es/consult.html" hreflang="es" lang="es">Español</a>
                 <h1>Understand AI. Pick the right tools. Build only what you need.</h1>
                 <p class="ww-sub">I'm Dylan Pogue. I help small businesses and nonprofits make sense of AI in plain English. I meet in person in Memphis and Gainesville, or by Zoom or Google Meet if you're elsewhere.</p>
+                <p class="ww-where">Where I meet: in person in <a href="ai-consulting-memphis.html">Memphis</a> and <a href="ai-consulting-gainesville.html">Gainesville</a>, or by Zoom or Google Meet anywhere else.</p>
                 <div class="ff-cta">
                     <a class="pill primary" href="mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20by%20phone%2C%20or%20by%20Zoom%20%2F%20Google%20Meet%3F%0A">Request a free consultation</a>
                     <a class="pill" href="tel:+19012037209">Call (901) 203-7209</a>
@@ -196,7 +253,7 @@
         </section>
 
         <section class="ww-block" id="free-consultation" aria-labelledby="freeTitle">
-            <h2 id="freeTitle">What a free consultation is</h2>
+            <h2 id="freeTitle">What a free AI consultation includes</h2>
             <p>A free consultation is a visit where I come to you, or we meet by Zoom or Google Meet, and I explain how AI could help. I meet in person in Memphis and Gainesville. If you're in another city, we meet by video. There's no charge for that visit, and no obligation. If we listen to your workflows and work together to design solutions, that work is billed by the hour. I'll send the rate by email before that work starts.</p>
         </section>
 
@@ -242,6 +299,22 @@
             <details class="ww-faq-item">
                 <summary>Can we meet in person?</summary>
                 <p>Yes, in Memphis and Gainesville. If you&#x27;re in another city, we meet by Zoom or Google Meet. You can also call or book at <a href="tel:+19012037209">(901) 203-7209</a>, or <a href="mailto:dylanpogue@abstraction-solutions.com">email me</a>.</p>
+            </details>
+            <details class="ww-faq-item">
+                <summary>Is the free consultation really free?</summary>
+                <p>Yes. The visit where I come to you in Memphis or Gainesville, or we meet by Zoom or Google Meet, and I explain how AI could help is free. There&#x27;s no obligation.</p>
+            </details>
+            <details class="ww-faq-item">
+                <summary>What is billed by the hour?</summary>
+                <p>Listening to your workflows and designing solutions with you is billed by the hour. I send the rate by email before that work starts. If you want something built, you get a written scope and price by email first.</p>
+            </details>
+            <details class="ww-faq-item">
+                <summary>Do you work outside Memphis and Gainesville?</summary>
+                <p>Yes. I meet in person in Memphis and Gainesville, and by Zoom or Google Meet anywhere else in the country. You can also work with me by email.</p>
+            </details>
+            <details class="ww-faq-item">
+                <summary>Do you help nonprofits?</summary>
+                <p>Yes. Registered nonprofits get 50% off. We may ask you to confirm your nonprofit status before work starts. See <a href="ai-for-nonprofits.html">AI for nonprofits</a>.</p>
             </details>
             </div>
         </section>

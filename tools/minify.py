@@ -22,6 +22,7 @@ CSS = ["style.css",
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",
        "consult.page.css",
+       "guide.page.css",          # the plain-English guide pages (city, nonprofits, private AI, AI questions)
        "changelog.page.css",
        "dpa.page.css",
        "give.page.css",

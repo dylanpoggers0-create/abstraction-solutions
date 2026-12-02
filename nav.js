@@ -113,7 +113,13 @@ const PAGES = [
     { id: 'give',      label: 'Give',      href: 'give.html',      icon: 'about',     hidden: true },   // charities we support (footer link only)
     { id: 'recipes',   label: 'Automation Recipes', href: 'recipes/', icon: 'services', hidden: true },
     { id: 'playground', label: 'Playground', href: 'services/education/playground.html', icon: 'services', hidden: true },   // under AI Education in the Services menu (ux.js)
-    { id: 'hydrocart', label: 'HydroCart', href: 'hydrocart.html', icon: 'services', hidden: true }
+    { id: 'hydrocart', label: 'HydroCart', href: 'hydrocart.html', icon: 'services', hidden: true },
+    // plain-English guide pages (linked from the footer and the home page, not the menu)
+    { id: 'memphis-ai',     label: 'AI consulting in Memphis',     href: 'ai-consulting-memphis.html',     icon: 'about', hidden: true },
+    { id: 'gainesville-ai', label: 'AI consulting in Gainesville', href: 'ai-consulting-gainesville.html', icon: 'about', hidden: true },
+    { id: 'nonprofits-ai',  label: 'AI for nonprofits',            href: 'ai-for-nonprofits.html',         icon: 'about', hidden: true },
+    { id: 'private-ai',     label: 'Private AI tools',             href: 'private-ai-tools.html',          icon: 'services', hidden: true },
+    { id: 'ai-questions',   label: 'AI questions',                 href: 'ai-questions.html',              icon: 'about', hidden: true }
 ];
 
 // The folder nav.js lives in (your main site folder). Putting BASE in front of
@@ -411,7 +417,11 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
                 link('services.html', 'Services') + link('services/education.html', 'AI Education') + link('recipes/', 'Automation Recipes') + link('aboutus.html', 'About Us') +
                 link('order.html#case-studies', 'Case Studies') + link('index.html#roi', 'ROI Calculator') + link('index.html#quote', 'Free quote') + link('order.html', 'Order') +
                 link('order.html#lookup', 'Check an order') + link('give.html', 'Give') +
-                link('memphis.html', 'AI help in Memphis') + link('gainesville.html', 'AI help in Gainesville') +
+                link('consult.html', 'Work With Me') +
+            '</ul>' +
+            '<h2 class="f-h f-legal">WHERE I WORK</h2><ul class="f-explore">' +
+                link('ai-consulting-memphis.html', 'Memphis') + link('ai-consulting-gainesville.html', 'Gainesville') +
+                link('ai-for-nonprofits.html', 'Nonprofits') + link('private-ai-tools.html', 'Private AI tools') + link('ai-questions.html', 'AI questions') +
             '</ul></div>' +
             '<div class="f-side"><h2 class="f-h">CONTACT</h2><ul>' +
                 '<li><a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a></li>' +

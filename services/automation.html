@@ -29,6 +29,42 @@
 
     <!-- Styles for this page only -->
     <link rel="stylesheet" href="detail.page.min.css">
+    <!-- FAQ drop-downs (shared with the guide pages) -->
+    <link rel="stylesheet" href="../guide.page.min.css">
+    <!-- Questions people ask, for search engines and AI search (data only, never run) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://abstraction-solutions.com/services/automation.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can a chatbot answer only from my documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It looks up the answer in your documents before it replies, shows where the answer came from, and says so when the answer isn't there instead of guessing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my documents stay private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I build private tools by default, and your documents aren't used to train public AI models. See private AI tools for how that works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kinds of busywork can be automated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Routine email replies, sorting incoming requests, filling in reports, cleaning up spreadsheets and sending reminders. A person approves anything that goes to a customer."
+      }
+    }
+  ]
+}
+    </script>
 </head>
 
 <!-- "services" keeps the Services link highlighted in the side nav -->
@@ -36,7 +72,7 @@
 
     <!-- Header, Menu tab and side nav (built by nav.js) -->
     <div id="site-nav"></div>
-    <noscript><nav class="nojs-nav" aria-label="Main" style="padding:16px 24px;text-align:center"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a></nav></noscript>
+    <noscript><nav class="nojs-nav" aria-label="Main" style="padding:16px 24px;text-align:center"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="/ai-for-nonprofits.html">Nonprofits</a> · <a href="/ai-questions.html">AI questions</a></nav></noscript>
     <script src="../nav.min.js"></script>
 
     <main>
@@ -58,7 +94,7 @@
         <hr class="divider">
 
         <section>
-            <h2>Chatbots trained on your documents</h2>
+            <h2>AI chatbots trained on your own documents</h2>
             <p>A chatbot that looks up the answer in your own documents before it replies, so it doesn't guess, and shows where the answer came from.</p>
             <h2>Automations that take busywork off your team</h2>
             <p>Automations that answer routine email, clean up data, and compute the back-office numbers your team does by hand today.</p>
@@ -66,6 +102,34 @@
             <p>We built the CBHS Information Chatbot: it answers from the school's own information, and all faculty have it deployed. See it with our other <a href="../order.html#case-studies">case studies</a>.</p>
             <h2>Get a free instant quote</h2>
             <p>Describe what you need and get an estimate in seconds. <a href="../index.html#quote">Get a free instant quote</a>. Every build includes 30 days of free bug fixes after delivery.</p>
+        </section>
+
+        <hr class="divider">
+
+        <section>
+            <h2>AI automation for local businesses</h2>
+            <p>Local businesses repeat the same tasks every day: answering the same questions, booking appointments, sending reminders and copying details from one place to another. AI automation takes on those steps, and a person approves anything that goes out. I meet businesses in person in Memphis and Gainesville, and by Zoom or Google Meet anywhere else. Each recipe below shows one concrete automation for a trade, step by step.</p>
+            <p><a href="../recipes/dental.html">Dental offices</a> · <a href="../recipes/plumbing-hvac.html">Plumbing and HVAC</a> · <a href="../recipes/property-management.html">Property management</a> · <a href="../recipes/vet.html">Veterinary clinics</a> · <a href="../recipes/salon.html">Salons</a> · <a href="../recipes/cpa.html">CPA and accounting firms</a> · <a href="../recipes/">All automation recipes</a></p>
+        </section>
+
+        <hr class="divider">
+
+        <section id="faq" aria-labelledby="autoFaqTitle">
+            <h2 id="autoFaqTitle">Chatbot and automation questions</h2>
+            <div class="guide-faq">
+                <details class="faq-item">
+                    <summary>Can a chatbot answer only from my documents?</summary>
+                    <p>Yes. It looks up the answer in your documents before it replies, shows where the answer came from, and says so when the answer isn't there instead of guessing.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Will my documents stay private?</summary>
+                    <p>Yes. I build private tools by default, and your documents aren't used to train public AI models. See <a href="../private-ai-tools.html">private AI tools</a> for how that works.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What kinds of busywork can be automated?</summary>
+                    <p>Routine email replies, sorting incoming requests, filling in reports, cleaning up spreadsheets and sending reminders. A person approves anything that goes to a customer.</p>
+                </details>
+            </div>
         </section>
 
         <hr class="divider">
