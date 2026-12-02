@@ -15,6 +15,8 @@
     --nav-line: #262626;
     --panel: #0b100c;        /* card backgrounds */
     --line: #1e2a20;         /* card borders */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* UI responses: hover, press, open */
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* things moving on screen */
     color-scheme: dark;      /* the browser's own parts (scrollbars, dropdown lists, date pickers, autofill) match the dark site */
 }
 
@@ -124,11 +126,11 @@ body {
     border-radius: 0 14px 14px 0;
     box-shadow: 4px 0 20px rgba(0, 0, 0, 0.6);
     cursor: pointer;
-    transition: padding 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    transition: translate 0.2s var(--ease-out), color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
 .side-tab:hover {
-    padding-left: 14px;               /* nudges out a little on hover */
+    translate: 6px 0;                 /* nudges out a little on hover (moved, not resized) */
     color: var(--green);
     border-color: var(--green-dim);
 }
@@ -225,7 +227,7 @@ body {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .close-btn:hover {
@@ -382,7 +384,7 @@ section {
     text-align: center;
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), box-shadow 0.25s var(--ease-out), translate 0.2s var(--ease-out);
 }
 
 .pill:hover {
@@ -536,7 +538,8 @@ p, li, figcaption, .section-sub { text-wrap: pretty; }
 
 /* 16. Tabular numbers: digits all the same width, so prices, counts and stats line up and don't jiggle */
 .tnum, table, .price, .cert-price, .cert-count, input[type=number], time, .stat, .stat-num,
-.count, .soc-bits, .watch-stats, .soc-side, .when, .meta, .stage-chips, .plan, .amount, code, kbd, #roi, #quote, .mini-roi {
+.count, .soc-bits, .watch-stats, .soc-side, .when, .stage-chips, .amount, code, kbd {
+    /* only on numbers themselves: in Schibsted Grotesk, tabular figures also widen commas and periods in running text */
     font-variant-numeric: tabular-nums;
 }
 
@@ -1068,7 +1071,7 @@ main a:not([data-af]):not(.pill):not([class*="btn"]):hover,
 }
 
 ::selection {
-    background: var(--paper);
+    background: rgba(126, 233, 111, 0.85);
     color: #000;
 }
 
@@ -1287,7 +1290,7 @@ af-w { display: inline-block; }
     position: absolute;
     left: 50%;
     bottom: calc(100% - 6px);
-    transform: translate(-50%, 30px) scale(0.7);
+    transform: translate(-50%, 10px) scale(0.96);   /* never from nothing: 96% and a short rise */
     transform-origin: 50% 100%;
     opacity: 0;
     pointer-events: none;
@@ -1815,7 +1818,7 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
 .rw-next { margin: 6px 0 0; color: #dfe7df; font-size: 0.95rem; }
 /* the bar: 0 to the top tier, a coin on each tier */
 .rw-track { position: relative; height: 8px; margin: 30px 14px 34px; border-radius: 8px; background: rgba(245, 248, 244, 0.14); }
-.rw-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--green); transition: width 0.6s cubic-bezier(.2, .8, .3, 1); }
+.rw-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--green); width: 100%; transform-origin: left center; transition: transform 0.6s var(--ease-out); }
 .rw-mark { position: absolute; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; }
 .rw-mark img { width: 100%; height: 100%; display: block; filter: grayscale(1) brightness(0.55); transition: filter 0.3s ease; }
 .rw-mark.is-reached img { filter: none; }
@@ -1850,7 +1853,7 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
     cursor: pointer;
     transition: scale 0.3s cubic-bezier(.34, 1.56, .64, 1), background-color 0.2s ease;
 }
-.rw-tier button:hover, .rw-confirm button:hover { scale: 1.05; }
+@media (hover: hover) and (pointer: fine) { .rw-tier button:hover, .rw-confirm button:hover { scale: 1.05; } }
 .rw-tier button:disabled { background: transparent; border-color: rgba(245, 248, 244, 0.2); color: #8d988e; cursor: default; scale: 1; }
 .rw-confirm button.rw-ghost { background: transparent; color: #fff; border-color: rgba(245, 248, 244, 0.35); }
 .rw-confirm, .rw-code {
@@ -1963,7 +1966,7 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
     transition: scale 0.3s cubic-bezier(.34, 1.56, .64, 1), background-color 0.2s ease, box-shadow 0.3s ease;
 }
 .qz-go { margin-left: 6px; min-height: 38px; padding: 0 16px; }
-.qz-go:hover, .qz-btn:hover { scale: 1.04; box-shadow: 0 0 26px -6px rgba(126, 233, 111, 0.8); }
+@media (hover: hover) and (pointer: fine) { .qz-go:hover, .qz-btn:hover { scale: 1.04; box-shadow: 0 0 26px -6px rgba(126, 233, 111, 0.8); } }
 .qz-btn.is-ghost { background: transparent; color: #fff; border-color: rgba(245, 248, 244, 0.35); }
 .qz-btn.is-ghost:hover { border-color: var(--green); color: var(--green); box-shadow: none; }
 .qz-btn:disabled { opacity: 0.4; cursor: default; scale: 1; box-shadow: none; }
@@ -1997,13 +2000,13 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
 .qz-mark::after { content: ""; position: absolute; left: 24px; top: 15px; width: 18px; height: 32px; border: solid #1e3a22; border-width: 0 7px 7px 0; transform: rotate(40deg); }
 .qz-mark.is-done { background: var(--green); border-color: #b9f5ad; box-shadow: 0 0 40px rgba(126, 233, 111, 0.7); animation: qz-pop 0.7s cubic-bezier(.34, 1.56, .64, 1); }
 .qz-mark.is-done::after { border-color: #041004; }
-@keyframes qz-pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes qz-pop { from { transform: scale(0.95); opacity: 0; } to { transform: none; opacity: 1; } }
 /* taking it */
 .qz-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-right: 44px; }
 .qz-top h2 { margin: 0; font-size: 1rem; color: #b9c4ba; font-weight: 650; }
 .qz-kind { color: var(--green); font-size: 0.85rem; font-weight: 700; }
 .qz-track { height: 6px; margin: 12px 0 22px; border-radius: 6px; background: rgba(245, 248, 244, 0.14); overflow: hidden; }
-.qz-fill { height: 100%; border-radius: 6px; background: var(--green); box-shadow: 0 0 12px rgba(126, 233, 111, 0.7); transition: width 0.4s cubic-bezier(.2, .8, .3, 1); }
+.qz-fill { height: 100%; border-radius: 6px; background: var(--green); box-shadow: 0 0 12px rgba(126, 233, 111, 0.7); width: 100%; transform-origin: left center; transition: transform 0.4s var(--ease-out); }
 .qz-q { border: 0; margin: 0; padding: 0; }
 .qz-q legend { padding: 0; margin: 0 0 16px; font-size: clamp(1.12rem, 2.8vw, 1.32rem); font-weight: 700; line-height: 1.4; color: #fff; }
 .qz-choice {
@@ -2214,17 +2217,17 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
 
 /* ---------- smooth drop-downs: <details> grows and shrinks instead of jumping (newer browsers; others open instantly) ---------- */
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-    .panel, .faq-item, .model-pill, .agree-read { interpolate-size: allow-keywords; }
-    .panel::details-content, .faq-item::details-content, .model-pill::details-content, .agree-read::details-content {
+    .panel, .faq-item, .ww-faq-item, .model-pill, .agree-read { interpolate-size: allow-keywords; }
+    .panel::details-content, .faq-item::details-content, .ww-faq-item::details-content, .model-pill::details-content, .agree-read::details-content {
         block-size: 0; overflow: clip; opacity: 0;
         transition: block-size 0.45s cubic-bezier(.22, 1, .36, 1), opacity 0.35s ease, content-visibility 0.45s allow-discrete;
     }
-    .panel[open]::details-content, .faq-item[open]::details-content, .model-pill[open]::details-content, .agree-read[open]::details-content {
+    .panel[open]::details-content, .faq-item[open]::details-content, .ww-faq-item[open]::details-content, .model-pill[open]::details-content, .agree-read[open]::details-content {
         block-size: auto; opacity: 1;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .panel::details-content, .faq-item::details-content, .model-pill::details-content, .agree-read::details-content { transition: none; }
+    .panel::details-content, .faq-item::details-content, .ww-faq-item::details-content, .model-pill::details-content, .agree-read::details-content { transition: none; }
     .side-nav, .nav-overlay { transition-duration: 0.01s; }
 }
 
@@ -2658,3 +2661,53 @@ html.resume-open { overflow: hidden; }
 .home-stay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 .home-stay .give-promo { margin: 0; }
 @media (max-width: 900px) { .home-stay { grid-template-columns: minmax(0, 1fr); } }
+
+/* =========================================================
+   Craft layer (December 2026): how the site answers what you do.
+   Quick, precise responses instead of ambient movement. Every curve is --ease-out or --ease-in-out above.
+   ========================================================= */
+html { caret-color: var(--green); scrollbar-color: #2b3d2d #030503; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #030503; }
+::-webkit-scrollbar-thumb { background: #2b3d2d; border-radius: 10px; border: 2px solid #030503; }
+::-webkit-scrollbar-thumb:hover { background: #3f5a42; }
+input, textarea, select { caret-color: var(--green); }
+.mini-roi-out strong, .quote-price, .quote-breakdown li span:last-child, .mini-roi-card input { font-variant-numeric: tabular-nums; }
+
+/* buttons: lift a pixel under the pointer (mouse and trackpad only, so a tap never sticks), give on press */
+@media (hover: hover) and (pointer: fine) {
+    .pill:hover, [data-af~="btn"]:hover { translate: 0 -1px; }
+}
+[data-af~="btn"] { transition-property: background-color, color, border-color, box-shadow, translate !important; }
+.pill:active, [data-af~="btn"]:active { translate: 0 0; }
+
+/* the three paths and the FAQ answer the pointer with light, not movement */
+.ww-faq-item { transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+    .ww-faq-item:hover { border-color: rgba(126, 233, 111, 0.4); }
+}
+.ww-faq-item[open] { border-color: rgba(126, 233, 111, 0.45); background-color: rgba(126, 233, 111, 0.035); }
+.ww-faq-item summary::after { transition: transform 0.25s var(--ease-out); }
+
+/* standalone text links (See how I work, Get a free instant estimate...): the underline draws in */
+.ff-more, .ww-link, .ff-path-go {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.3s var(--ease-out), color 0.2s var(--ease-out);
+}
+.ff-more:hover, .ww-link:hover, .ff-more:focus-visible, .ww-link:focus-visible,
+.ff-path:hover .ff-path-go, .ff-path:focus-visible .ff-path-go { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pill:hover, [data-af~="btn"]:hover { translate: none; }
+    .ff-more, .ww-link, .ff-path-go { transition: none; }
+}
+
+/* every drop-down (FAQ, details) opens to its real height smoothly, in browsers that can animate to auto */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    :root { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; transition: height 0.25s var(--ease-out), content-visibility 0.25s allow-discrete; }
+    details[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }

@@ -22,8 +22,8 @@
         });
 
         function val(id) {
-            const n = Number(document.getElementById(id).value);
-            return isFinite(n) && n > 0 ? n : 0;
+            const el = document.getElementById(id), n = Number(el.value), max = Number(el.max) || Infinity;
+            return isFinite(n) && n > 0 ? Math.min(n, max) : 0;   // never below 0 or above the box's own max
         }
 
         let counted = false;

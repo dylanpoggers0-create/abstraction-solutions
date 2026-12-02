@@ -215,10 +215,10 @@
         track.setAttribute('aria-label', 'Quiz progress');
         track.setAttribute('aria-valuemin', '0'); track.setAttribute('aria-valuemax', String(n));
         track.setAttribute('aria-valuenow', String(Object.keys(quiz.answers).length));
-        const fill = el('div', 'qz-fill'); fill.style.width = (100 * quiz.i / n) + '%';
+        const fill = el('div', 'qz-fill'); fill.style.transform = 'scaleX(' + (quiz.i / n) + ')';
         track.appendChild(fill);
         b.appendChild(track);
-        requestAnimationFrame(function () { fill.style.width = (100 * (quiz.i + (quiz.answers[q.id] != null ? 1 : 0)) / n) + '%'; });
+        requestAnimationFrame(function () { fill.style.transform = 'scaleX(' + ((quiz.i + (quiz.answers[q.id] != null ? 1 : 0)) / n) + ')'; });
 
         const fs = el('fieldset', 'qz-q');
         fs.appendChild(el('legend', null, q.question));
@@ -230,7 +230,7 @@
             input.addEventListener('change', function () {
                 quiz.answers[q.id] = c.k;
                 next.disabled = false;
-                fill.style.width = (100 * (quiz.i + 1) / n) + '%';
+                fill.style.transform = 'scaleX(' + ((quiz.i + 1) / n) + ')';
                 track.setAttribute('aria-valuenow', String(Object.keys(quiz.answers).length));
             });
             lab.appendChild(input);
@@ -239,13 +239,19 @@
             fs.appendChild(lab);
         });
         b.appendChild(fs);
+        // the next question slides in from the side you're heading: right for Next, left for Back
+        if (quiz.dir && fs.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            fs.animate([{ transform: 'translateX(' + (quiz.dir * 28) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+                       { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+        }
+        quiz.dir = 0;
         const row = el('div', 'qz-row qz-nav');
-        const back = btn('Back', function () { quiz.i--; ask(); }, true);
+        const back = btn('Back', function () { quiz.i--; quiz.dir = -1; ask(); }, true);
         back.disabled = quiz.i === 0;
         const last = quiz.i === n - 1;
         const next = btn(last ? 'See my score' : 'Next', function () {
             if (quiz.answers[q.id] == null) return;
-            if (last) submit(); else { quiz.i++; ask(); }
+            if (last) submit(); else { quiz.i++; quiz.dir = 1; ask(); }
         });
         next.disabled = quiz.answers[q.id] == null;
         row.appendChild(back); row.appendChild(next);

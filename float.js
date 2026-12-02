@@ -28,6 +28,21 @@
     const finePointer = window.matchMedia('(pointer: fine)').matches;
     const isAdmin = /\/admin(\.html)?$/.test(location.pathname);   // a work screen: styled, but kept still
 
+    /* Which effects run. The site keeps its lighting (the cursor light, the green aura, light across cards)
+       and answers what visitors do; ambient motion that moves text people are reading stays off, because
+       it makes the page look busy rather than made. Turn any of these back on with true. */
+    const FX = {
+        cardBob: false,       // cards bob like they're on water, and lag when you scroll
+        cardRise: false,      // cards below the first screen rise into place
+        cardTilt: false,      // cards tilt toward the cursor
+        buttonLean: false,    // buttons lean toward the cursor
+        headingDepth: false,  // headings drift at their own depth while scrolling
+        heroLean: false,      // the headline and hero photo lean with the cursor
+        wordRise: false,      // headings and intro text rise in word by word
+        titleLoop: false,     // the title glitches again every few seconds (it still decodes once on load and on hover)
+        wordSprinkle: false   // random words in paragraphs glitch now and then
+    };
+
     /* ---------- 1. tagging ---------- */
     const SKIP = '.side-nav, .side-tab, .acct-tab, .acct-backdrop, .coin-tab, .rw-backdrop, .vp-coin, .coin-toast, .header-wrapper, .chat-box, video, iframe, svg, canvas, [data-af-skip]';   // the chat window keeps its own solid look
 
@@ -197,19 +212,19 @@
                 b.el.__afBody = b;
                 if (b.kind === 'surface') {
                     const r = b.el.getBoundingClientRect();
-                    if (first && !b.still && r.top > vh() * 0.92) {
+                    if (FX.cardRise && first && !b.still && r.top > vh() * 0.92) {
                         b.waiting = true;
                         b.y = 46 + b.depth * 20;
                         b.x = (surfaces.indexOf(b) % 2 ? 1 : -1) * (10 + b.depth * 10);   // starts off to one side, so it rises on a curve
                         b.el.style.opacity = '0';
                         b.el.style.translate = b.x + 'px ' + b.y + 'px';
                     }
-                    if (!b.still && finePointer) {
+                    if (FX.cardTilt && !b.still && finePointer) {
                         const p = b.el.parentElement;
                         if (p && p !== document.body && !p.style.perspective) p.style.perspective = '1100px';
                     }
                     bindSurface(b);
-                } else if (finePointer) bindButton(b);
+                } else if (finePointer && FX.buttonLean) bindButton(b);
                 if (io) io.observe(b.el);
             });
         }
@@ -221,6 +236,7 @@
                 const lx = e.clientX - r.left, ly = e.clientY - r.top;
                 b.el.style.setProperty('--mx', lx + 'px');
                 b.el.style.setProperty('--my', ly + 'px');
+                if (!FX.cardTilt) return;
                 // tilt toward the cursor: up to about 5 degrees on a small card, less on a wide one
                 const k = Math.min(1, 320 / Math.max(r.width, r.height));
                 b.tiltX = ((ly / r.height) - 0.5) * -9 * k;
@@ -262,7 +278,7 @@
         /* section headings sit on a slightly deeper layer, so the page has depth as you scroll */
         const layers = [];
         document.querySelectorAll('h2, .section-title, .section-sub, .eyebrow').forEach(function (el) {
-            if (el.closest('[data-af~="surface"], ' + SKIP) || layers.length > 40) return;
+            if (!FX.headingDepth || el.closest('[data-af~="surface"], ' + SKIP) || layers.length > 40) return;
             // anything on the opening screen starts exactly where the page put it
             const r0 = el.getBoundingClientRect(), mid0 = r0.top + scrollY + r0.height / 2;
             layers.push({ el: el, depth: el.matches('.section-sub') ? 0.035 : el.matches('.eyebrow') ? 0.07 : 0.06, cur: 0,
@@ -272,7 +288,7 @@
         /* the opening headline and the hero's picture/video lean a little with the cursor */
         const hero = [];
         const h1 = document.querySelector('h1');
-        if (h1 && finePointer) {
+        if (h1 && finePointer && FX.heroLean) {
             hero.push({ el: h1, f: -10, x: 0, y: 0, vx: 0, vy: 0 });
             const media = document.querySelector('.hero video, .hero img, .hero-video, .hero [data-af~="surface"]');
             if (media && !media.closest('.header-wrapper')) hero.push({ el: media.closest('[data-af~="surface"]') || media, f: 14, x: 0, y: 0, vx: 0, vy: 0, skipTranslate: true });
@@ -330,7 +346,7 @@
             // read first, write after: measuring between writes makes the browser redo layout
             for (let i = 0; i < layers.length; i++) layers[i].r = layers[i].el.getBoundingClientRect();
 
-            for (let i = 0; i < surfaces.length; i++) {
+            for (let i = 0; i < surfaces.length && (FX.cardBob || FX.cardRise || FX.cardTilt); i++) {
                 const b = surfaces[i];
                 if (b.still || b.waiting) continue;
                 if (!b.visible && !b.riseAt) continue;
@@ -343,7 +359,7 @@
                     const o = Math.max(0, Math.min(1, 1 - b.y / 60));
                     b.el.style.opacity = o > 0.995 ? '' : o.toFixed(3);
                     if (Math.abs(b.y) < 0.6 && Math.abs(b.vy) < 0.05) { b.riseAt = 0; b.el.style.opacity = ''; }
-                } else {
+                } else if (FX.cardBob) {
                     // the slow bob: two sine waves at odd periods, so it never looks looped
                     const bob = Math.sin(now * b.w1 + b.p1) * b.amp + Math.sin(now * b.w2 + b.p2) * b.amp * 0.5;
                     const drift = Math.sin(now * b.w2 * 0.7 + b.p1) * b.amp * 0.6;
@@ -513,9 +529,9 @@
             });
             const logo = header && header.querySelector('img');
             if (logo && logo.animate) logo.animate([
-                { opacity: 0, transform: 'scale(.6) rotate(-20deg)' },
+                { opacity: 0, transform: 'scale(.92)' },
                 { opacity: 1, transform: 'none' }
-            ], { duration: 1000, easing: 'cubic-bezier(.34, 1.56, .64, 1)', fill: 'backwards' });
+            ], { duration: 700, easing: OUT, fill: 'backwards' });
 
             // everything else: words rise as each block comes on screen (the first screen follows the title)
             const seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
@@ -527,7 +543,7 @@
                     reveal(e.target, (top ? 420 : 0) + order++ * 120);
                 });
             }, { rootMargin: '0px' }) : null;
-            if (!seen) return;
+            if (!seen || !FX.wordRise) return;
             texts.forEach(function (el) {
                 const r = el.getBoundingClientRect();
                 if (!firstScreen && r.bottom < vh()) return;   // came back scrolled down: leave what's already in view alone
@@ -671,7 +687,7 @@
            (they glitch on their own) or anything being selected. The word is only split into letters while
            it glitches, and its letters are sized to the word's exact width, so the line never shifts. */
         function sprinkle() {
-            if (isAdmin || /^\/hydro/i.test(location.pathname)) return;
+            if (!FX.wordSprinkle || isAdmin || /^\/hydro/i.test(location.pathname)) return;
             const ROOT = document.querySelector('main') || document.body;
             const IN = 'p, li, td, dd, h2, h3, figcaption, .lead, .section-sub';
             const SKIP = 'header, .header-wrapper, .side-nav, nav, footer, form, button, a, label, code, pre, svg, canvas, ' +
@@ -796,7 +812,7 @@
                 setTimeout(function () {
                     lockWidths();
                     round('decode');                                 // the first one always decodes
-                    every();
+                    if (FX.titleLoop) every();
                 }, 2300);                                            // after the letters have risen in
                 let rt = null;
                 window.addEventListener('resize', function () {

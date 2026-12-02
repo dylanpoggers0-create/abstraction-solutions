@@ -207,7 +207,7 @@ function navLink(p) {
     return '<a href="' + BASE + p.href + '"' + active + '>' + svg(p.icon) + p.label + '</a>';
 }
 const links = PAGES.filter(function (p) { return !p.group && !p.hidden; }).map(navLink).join('') +
-    '<small style="margin-top:14px">LEGAL</small>' +
+    '<small style="margin-top:14px">Legal</small>' +
     PAGES.filter(function (p) { return p.group === 'legal'; }).map(navLink).join('');
 
 document.getElementById('site-nav').innerHTML =
@@ -377,7 +377,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
         '.site-footer .f-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:bold;letter-spacing:2px;font-size:.85rem}' +
         '.site-footer .f-brand img{width:34px;height:34px;border-radius:8px}' +
         '.site-footer p{margin:10px 0 0;max-width:280px;line-height:1.5}' +
-        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.75rem;font-weight:700;letter-spacing:2px}' +
+        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.85rem;font-weight:700;letter-spacing:0}' +
         '.site-footer ul{list-style:none;margin:0;padding:0}' +
         '.site-footer li{margin:0 0 8px}' +
         '.site-footer .f-explore{columns:2;column-gap:32px}' +
@@ -413,17 +413,17 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
                 '<div class="f-brand"><img src="' + BASE + 'logo-small.jpg" alt="">ABSTRACTION SOLUTIONS</div>' +
                 '<p>AI made simple: plain-language AI education, automations and custom AI tools.</p>' +
             '</div>' +
-            '<div><h2 class="f-h">EXPLORE</h2><ul class="f-explore">' +
+            '<div><h2 class="f-h">Explore</h2><ul class="f-explore">' +
                 link('services.html', 'Services') + link('services/education.html', 'AI Education') + link('recipes/', 'Automation Recipes') + link('aboutus.html', 'About Us') +
                 link('order.html#case-studies', 'Case Studies') + link('index.html#roi', 'ROI Calculator') + link('index.html#quote', 'Free quote') + link('order.html', 'Order') +
                 link('order.html#lookup', 'Check an order') + link('give.html', 'Give') +
                 link('consult.html', 'Work With Me') +
             '</ul>' +
-            '<h2 class="f-h f-legal">WHERE I WORK</h2><ul class="f-explore">' +
+            '<h2 class="f-h f-legal">Where I work</h2><ul class="f-explore">' +
                 link('ai-consulting-memphis.html', 'Memphis') + link('ai-consulting-gainesville.html', 'Gainesville') +
                 link('ai-for-nonprofits.html', 'Nonprofits') + link('private-ai-tools.html', 'Private AI tools') + link('ai-questions.html', 'AI questions') +
             '</ul></div>' +
-            '<div class="f-side"><h2 class="f-h">CONTACT</h2><ul>' +
+            '<div class="f-side"><h2 class="f-h">Contact</h2><ul>' +
                 '<li><a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a></li>' +
                 '<li><a href="tel:' + PHONE_TEL + '">Call or book: ' + PHONE + '</a></li>' +   // fixed text, never user input
                 '<li><a href="https://www.youtube.com/@abstractionsolutions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/></svg>@abstractionsolutions</a></li>' +
@@ -431,7 +431,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
                 '<li><a href="https://www.tiktok.com/@abstraction.soluti" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.6 4.3 5 4.5"/></svg>@abstraction.soluti</a></li>' +
                 '<li><a href="https://www.linkedin.com/company/abstraction-solutions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/><path d="M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a></li>' +
             '</ul>' +
-            '<h2 class="f-h f-legal">LEGAL</h2><ul>' +
+            '<h2 class="f-h f-legal">Legal</h2><ul>' +
                 link('privacy.html', 'Privacy Policy') + link('returns.html', 'Returns &amp; Refunds') +
                 link('terms.html', 'Terms of Service') +
                 link('dpa.html', 'DPA &amp; Subprocessors') +
@@ -640,7 +640,7 @@ const CHAT_ON = true;
             'max-height:calc(100vh - 36px);display:flex;flex-direction:column;background:#0b100c;border:1px solid var(--line,#1e2a20);' +
             'border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.7);overflow:hidden}' +
         '.chat-box[hidden]{display:none}' +
-        '.chat-box{transform-origin:bottom right;transition:opacity .2s ease,transform .22s ease}' +
+        '.chat-box{transform-origin:bottom right;transition:opacity .2s cubic-bezier(0.23,1,0.32,1),transform .25s cubic-bezier(0.23,1,0.32,1)}' +
         '.chat-box.closed{opacity:0;transform:translateY(14px) scale(.97);pointer-events:none}' +
         '@media(prefers-reduced-motion:reduce){.chat-box{transition:none}}' +
         '.chat-grab{display:none}' +
@@ -1019,7 +1019,9 @@ const CHAT_ON = true;
         }, { passive: true });
         head.addEventListener('touchmove', function (e) {
             if (y0 === null) return;
-            dy = Math.max(0, e.touches[0].clientY - y0);
+            // down follows your finger; up meets resistance (rubber band) instead of a hard stop
+            const raw = e.touches[0].clientY - y0;
+            dy = raw >= 0 ? raw : -Math.min(28, Math.sqrt(-raw) * 3);
             box.style.transition = 'none';
             box.style.transform = 'translateY(' + dy + 'px)';
         }, { passive: true });
@@ -1027,7 +1029,7 @@ const CHAT_ON = true;
             if (y0 === null) return;
             const fast = dy / Math.max(1, performance.now() - t0) > 0.5;
             box.style.transition = '';
-            if (dy > innerHeight * 0.25 || (fast && dy > 30)) closeChat(); else box.style.transform = '';
+            if (dy > innerHeight * 0.25 || (fast && dy > 30)) closeChat(); else box.style.transform = '';   // springs back
             y0 = null;
         }
         head.addEventListener('touchend', end); head.addEventListener('touchcancel', end);

@@ -452,10 +452,12 @@
 .bt-thumbs img {
     width: 56px; height: 56px; margin-left: -14px; border-radius: 50%; object-fit: cover; object-position: 50% 60%;
     border: 2px solid #040704; background: #0b120b; box-shadow: 0 0 0 1px rgba(126, 233, 111, 0.35);
-    transition: margin 0.3s ease, transform 0.3s ease;
+    transition: translate 0.3s cubic-bezier(0.23, 1, 0.32, 1), transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.built-teaser:hover .bt-thumbs img { margin-left: -6px; }
-.built-teaser:hover .bt-thumbs img:nth-child(2) { transform: translateY(-4px); }
+/* the photos fan out (moved with translate, so nothing re-lays out) */
+.built-teaser:hover .bt-thumbs img:nth-child(2) { translate: 8px 0; transform: translateY(-4px); }
+.built-teaser:hover .bt-thumbs img:nth-child(3) { translate: 16px 0; }
+.built-teaser:hover .bt-thumbs img:nth-child(4) { translate: 24px 0; }
 .bt-text { flex: 1; min-width: 0; }
 .bt-title { display: block; font-size: 1.2rem; font-weight: 800; }
 .bt-sub { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.4; }

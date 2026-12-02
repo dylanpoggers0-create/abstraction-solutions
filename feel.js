@@ -3,10 +3,9 @@
    (float.js handles the look and the ambient movement; this file is about responses to what you do.)
 
    Built around the classic animation and UX principles:
-     squash & stretch, anticipation   buttons wind up when pressed and stretch back when released
-     follow through, slow in/out      every release overshoots a touch and settles (springs, never linear)
-     secondary action                 the main buttons throw a small ring and sparks from where you clicked
-     staging                          hovering a card softly dims its neighbours; the open menu blurs the page
+     press feedback                   buttons give a little (97%) the moment you press, and come back in 200 ms
+     secondary action (off: FX)       the main buttons can throw a small ring and sparks from where you clicked
+     staging                          the open menu blurs the page (card dimming is off: FX)
      moving in arcs                   menu links swing in on a curve, one after another
      exaggerated feedback             a field you missed shakes and turns red, instead of a quiet message
      snappy timing / Doherty          anything you press reacts in under 100 ms; page changes and form sends
@@ -30,6 +29,12 @@
     const fine = window.matchMedia('(pointer: fine)').matches;
     const SPRING = 'cubic-bezier(.34, 1.56, .64, 1)';
     const OUT = 'cubic-bezier(.16, 1, .3, 1)';
+    const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';   // strong ease-out for UI responses (same as --ease-out in style.css)
+    /* Which responses run (true = on). Press feedback, the field shake, shortcuts and forgiving forms always run. */
+    const FX = {
+        sparks: false,     // the main buttons throw a ring and sparks where you click
+        dimPeers: false    // hovering a card dims the others in its row
+    };
     const PRESSABLE = '[data-af~="btn"], .side-tab, .acct-tab, .coin-tab, button:not([disabled]), [role="button"], .cmdk-item, summary';
 
     function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
@@ -46,8 +51,8 @@
         pressed = el;
         el.__press = reduce
             ? anim(el, [{ filter: 'brightness(1)' }, { filter: 'brightness(0.85)' }], { duration: 80, fill: 'forwards' })
-            // wind-up: it squashes down a little before anything happens
-            : anim(el, [sq(el, 1, 1), sq(el, 1.03, 0.9)], { duration: 90, easing: 'ease-out', fill: 'forwards' });
+            // press: it gives a little under your finger, straight away
+            : anim(el, [sq(el, 1, 1), sq(el, 0.97, 0.97)], { duration: 120, easing: EASE_OUT, fill: 'forwards' });
     }, { passive: true });
 
     function release() {
@@ -56,16 +61,15 @@
         if (!el) return;
         if (el.__press) { el.__press.cancel(); el.__press = null; }
         if (reduce) return;
-        // stretch past normal, then settle (follow through)
-        const k = function (x, y, o) { const f = sq(el, x, y); if (o) f.offset = o; return f; };
-        anim(el, [k(1.03, 0.9), k(0.97, 1.06, 0.35), k(1.01, 0.99, 0.7), k(1, 1)], { duration: 420, easing: 'ease-out' });
+        // release: back to rest, quick and without wobble
+        anim(el, [sq(el, 0.97, 0.97), sq(el, 1, 1)], { duration: 200, easing: EASE_OUT });
     }
     document.addEventListener('pointerup', release, { passive: true });
     document.addEventListener('pointercancel', release, { passive: true });
 
     /* ---------- secondary action: a ring and a few sparks behind the main buttons ---------- */
     function burst(x, y, dark) {
-        if (reduce) return;
+        if (reduce || !FX.sparks) return;
         const ring = document.createElement('div');
         ring.className = 'af-ring' + (dark ? ' af-dark' : '');
         ring.style.left = x + 'px';
@@ -135,7 +139,7 @@
     });
 
     /* ---------- staging: hovering one card softly dims the others in its row ---------- */
-    if (fine) {
+    if (fine && FX.dimPeers) {
         document.addEventListener('pointerover', function (e) {
             const card = e.target.closest && e.target.closest('[data-af~="surface"]');
             const group = card && card.parentElement;

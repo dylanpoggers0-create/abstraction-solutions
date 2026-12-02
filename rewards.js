@@ -108,7 +108,7 @@
         track.setAttribute('aria-valuemax', String(top));
         track.setAttribute('aria-valuenow', String(Math.min(bal, top)));
         const fill = el('div', 'rw-fill');
-        fill.style.width = Math.min(100, bal / top * 100) + '%';
+        fill.style.transform = 'scaleX(' + Math.min(1, bal / top) + ')';   // scaled, not resized: smoother
         track.appendChild(fill);
         tiers.forEach(function (t) {
             const m = el('div', 'rw-mark' + (bal >= t.coins ? ' is-reached' : ''));
