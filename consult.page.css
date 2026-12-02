@@ -5,7 +5,7 @@
 }
 .hero .ww-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 28vw, 340px);
     gap: 40px;
     align-items: center;
     max-width: 1000px;
@@ -64,3 +64,10 @@
 .ww-end .ff-cta .pill { margin: 4px 5px; }
 .ww-end .ww-phone { display: block; width: fit-content; margin: 16px auto 0; color: var(--green); font-weight: bold; }
 .ww-end .ww-email { margin-top: 8px; }
+/* the photo fills its column (bigger than the shared 260px), centered beside the text */
+.hero .ww-intro .resume-photo { justify-self: center; width: 100%; }
+.hero .ww-intro .ff-photo { max-width: none; }
+@media (max-width: 760px) {
+    .hero .ww-intro .resume-photo { justify-self: start; width: auto; }
+    .hero .ww-intro .ff-photo { max-width: 230px; }
+}

@@ -2275,11 +2275,18 @@ h1, h2, h3, h4, p, li, label, strong, dd, td, th, .eyebrow, .pill, .section-note
     border-radius: 18px;
     border: 1px solid var(--line);
 }
-/* home hero: text left, photo right; stacked on phones */
-.hero-split.ff-hero { grid-template-columns: minmax(0, 1fr) auto; }
+/* home hero: text and photo as one centered group, the photo sized to the column and lined up with the text's middle */
+.hero-split.ff-hero {
+    grid-template-columns: minmax(0, 860px) clamp(260px, 24vw, 350px);
+    justify-content: center;
+    column-gap: clamp(40px, 4.5vw, 72px);
+}
+.ff-hero .resume-photo { justify-self: center; width: 100%; }
+.ff-hero .ff-photo { max-width: none; }
 @media (max-width: 860px) {
     .hero-split.ff-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .ff-hero .ff-photo { max-width: 180px; }
+    .ff-hero .resume-photo { justify-self: start; width: auto; }
+    .ff-hero .ff-photo { max-width: 230px; }
 }
 /* "Request a free consultation" + the line that says what's free and what's billed */
 .ff-cta { margin: 26px 0 0; max-width: 560px; }
