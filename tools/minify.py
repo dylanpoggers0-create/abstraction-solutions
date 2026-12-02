@@ -7,7 +7,7 @@ and commits the results, so you only ever edit the readable files:
     ux.js      ->  ux.min.js            float.js  ->  float.min.js
     feel.js    ->  feel.min.js          gideon.js ->  gideon.min.js
     account.js ->  account.min.js     rewards.js ->  rewards.min.js
-    resume.js  ->  resume.min.js
+    resume.js  ->  resume.min.js     testimonials.js -> testimonials.min.js
 
 Pages load the .min files. The readable files stay in the repo (and admin.html and hydrocart.html still use them).
 Each .min file starts with a line naming its source and a fingerprint of it; tools/check_site.py uses that
@@ -17,7 +17,7 @@ import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TERSER = "terser@5.36.0"
 CSSO = "csso-cli@4.0.2"
-JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js"]
+JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js"]
 CSS = ["style.css",
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",

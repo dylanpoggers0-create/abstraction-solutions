@@ -16,3 +16,24 @@ Every new video needs all of these, or coins and certification picks won't work 
 4. Run the quote-engine tests (`python tools/run_tests.py`): `test_progress` fails if a video is missing any of these,
    and `test_quiz` fails if it has no question.
 5. Push quote-engine first, then the site.
+
+
+## Testimonials
+
+The "What clients say" section on the home page and Work With Me stays hidden until `testimonials.json` has at
+least one approved quote. Only add a client after they agree **in writing** (an email is fine) to be quoted by
+name. Keep that email. Then add an entry and push:
+
+```json
+[
+  {
+    "quote": "Their exact words, unedited except for typos.",
+    "name": "First Last",
+    "role": "Owner",
+    "organization": "Their Business",
+    "permission_date": "2027-01-15"
+  }
+]
+```
+
+Entries without a `permission_date` (YYYY-MM-DD) are never shown. The first three are shown.

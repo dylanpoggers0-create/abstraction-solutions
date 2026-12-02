@@ -249,7 +249,7 @@
             const btn = el('button', 'resume-photo ' + (img.getAttribute('data-resume') || ''));
             btn.type = 'button';
             btn.setAttribute('aria-haspopup', 'dialog');
-            btn.setAttribute('aria-label', 'Open Dylan Pogue’s resume');
+            btn.setAttribute('aria-label', 'View resume: Dylan Pogue');   // starts with the words the label shows
             img.parentNode.insertBefore(btn, img);
             btn.append(img);
             if (img.getAttribute('data-resume') !== 'small') btn.append(el('span', 'resume-tag', 'View resume'));

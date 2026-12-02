@@ -493,3 +493,18 @@ video {
         font-size: 1.8rem;
     }
 }
+
+/* "Email me this estimate", under the quote result */
+.estimate-mail { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+.estimate-mail h3 { margin: 0 0 12px; font-size: 1.05rem; color: white; }
+.estimate-mail-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.estimate-mail-row input {
+    flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: #050805; color: white; font: inherit;
+}
+.estimate-mail-row input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.estimate-mail-row .pill { padding: 12px 22px; }
+.estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #d6ddd7; font-size: 0.92rem; line-height: 1.45; cursor: pointer; }
+.estimate-consent input { margin-top: 3px; accent-color: var(--green); }
+.estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--green); font-size: 0.92rem; }
+.estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 0.82rem; }

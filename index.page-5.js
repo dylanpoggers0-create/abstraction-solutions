@@ -146,4 +146,39 @@
             result.hidden = false;
             result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
-    
+
+        // "Email me this estimate": the server works the estimate out again from the same description,
+        // so the email always matches what the quote engine gave (nothing typed here can change the numbers).
+        const mailForm = document.getElementById('estimateMail');
+        if (mailForm) mailForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const status = document.getElementById('estimateStatus');
+            const send = document.getElementById('estimateSend');
+            const email = document.getElementById('estimateEmail').value.trim();
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Please enter a valid email address.'; return; }
+            send.disabled = true; status.textContent = 'Sending...';
+            try {
+                const response = await fetchWithWake(API_BASE + '/estimate/email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: email,
+                        description: document.getElementById('quoteText').value.trim(),
+                        follow_up: document.getElementById('estimateFollow').checked,
+                        website: document.getElementById('estimateWebsite').value
+                    })
+                });
+                if (response.status === 429) {
+                    const data = await response.json().catch(function () { return {}; });
+                    throw new Error(data.detail || 'Too many emails. Please try again later.');
+                }
+                if (!response.ok) throw new Error('That didn\u2019t go through. Please check the address and try again.');
+                status.textContent = 'Sent. Check your inbox (and spam folder) for your estimate.';
+                window.trackEvent && trackEvent('estimate-emailed');
+            } catch (error) {
+                status.textContent = (error instanceof TypeError || error.name === 'TimeoutError')
+                    ? 'The quote engine is offline right now. Please try again in a minute.' : error.message;
+            } finally {
+                send.disabled = false;
+            }
+        });

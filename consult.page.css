@@ -71,3 +71,26 @@
     .hero .ww-intro .resume-photo { justify-self: start; width: auto; }
     .hero .ww-intro .ff-photo { max-width: 230px; }
 }
+/* Questions people ask (plain <details>, no script) */
+.ww-faq { display: grid; gap: 10px; max-width: 760px; }
+.ww-faq-item { border: 1px solid var(--line); border-radius: 14px; background-color: var(--panel); }
+.ww-faq-item summary {
+    cursor: pointer; list-style: none; padding: 16px 48px 16px 18px; position: relative;
+    color: white; font-weight: bold; font-size: 1.05rem;
+}
+.ww-faq-item summary::-webkit-details-marker { display: none; }
+.ww-faq-item summary::after {
+    content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+    color: var(--green); font-size: 1.4rem; line-height: 1; transition: transform 0.25s ease;
+}
+.ww-faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.ww-faq-item summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 14px; }
+.ww-faq-item p { margin: 0; padding: 0 18px 18px; color: #e3e9e4; font-size: 1rem; line-height: 1.65; }
+.ww-faq-item a { color: var(--green); font-weight: bold; }
+.ww-block .ff-quotes { padding: 0; margin: 18px 0 0; max-width: none; }
+/* Memphis / Gainesville pages */
+.ww-list { margin: 0 0 14px; padding-left: 1.2em; color: #e3e9e4; font-size: 1.05rem; line-height: 1.7; max-width: 760px; }
+.ww-list li { margin-bottom: 6px; }
+.ww-list a { color: var(--green); font-weight: bold; }
+.ww-end .ww-other { margin: 18px 0 0; color: var(--text-muted); font-size: 0.92rem; }
+.ww-end .ww-other a { color: var(--green); }

@@ -213,7 +213,7 @@ document.getElementById('site-nav').innerHTML =
         '<a href="' + BASE + '" class="header-container" title="Home" aria-label="Abstraction Solutions home">' +
             '<span class="brand-box">' +
                 '<span class="brand-name">Abstraction Solutions</span>' +
-                '<img src="' + BASE + 'logo-small.jpg" alt="Abstraction Solutions logo">' +
+                '<img src="' + BASE + 'logo-small.jpg" alt="">' +
             '</span>' +
         '</a>' +
     '</div>' +
@@ -371,7 +371,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
         '.site-footer .f-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:bold;letter-spacing:2px;font-size:.85rem}' +
         '.site-footer .f-brand img{width:34px;height:34px;border-radius:8px}' +
         '.site-footer p{margin:10px 0 0;max-width:280px;line-height:1.5}' +
-        '.site-footer h4{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.75rem;letter-spacing:2px}' +
+        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.75rem;font-weight:700;letter-spacing:2px}' +
         '.site-footer ul{list-style:none;margin:0;padding:0}' +
         '.site-footer li{margin:0 0 8px}' +
         '.site-footer .f-explore{columns:2;column-gap:32px}' +
@@ -407,12 +407,13 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
                 '<div class="f-brand"><img src="' + BASE + 'logo-small.jpg" alt="">ABSTRACTION SOLUTIONS</div>' +
                 '<p>AI made simple: plain-language AI education, automations and custom AI tools.</p>' +
             '</div>' +
-            '<div><h4>EXPLORE</h4><ul class="f-explore">' +
+            '<div><h2 class="f-h">EXPLORE</h2><ul class="f-explore">' +
                 link('services.html', 'Services') + link('services/education.html', 'AI Education') + link('recipes/', 'Automation Recipes') + link('aboutus.html', 'About Us') +
                 link('order.html#case-studies', 'Case Studies') + link('index.html#roi', 'ROI Calculator') + link('index.html#quote', 'Free quote') + link('order.html', 'Order') +
                 link('order.html#lookup', 'Check an order') + link('give.html', 'Give') +
+                link('memphis.html', 'AI help in Memphis') + link('gainesville.html', 'AI help in Gainesville') +
             '</ul></div>' +
-            '<div class="f-side"><h4>CONTACT</h4><ul>' +
+            '<div class="f-side"><h2 class="f-h">CONTACT</h2><ul>' +
                 '<li><a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a></li>' +
                 '<li><a href="tel:' + PHONE_TEL + '">Call or book: ' + PHONE + '</a></li>' +   // fixed text, never user input
                 '<li><a href="https://www.youtube.com/@abstractionsolutions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/></svg>@abstractionsolutions</a></li>' +
@@ -420,7 +421,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
                 '<li><a href="https://www.tiktok.com/@abstraction.soluti" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.6 4.3 5 4.5"/></svg>@abstraction.soluti</a></li>' +
                 '<li><a href="https://www.linkedin.com/company/abstraction-solutions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/><path d="M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a></li>' +
             '</ul>' +
-            '<h4 class="f-legal">LEGAL</h4><ul>' +
+            '<h2 class="f-h f-legal">LEGAL</h2><ul>' +
                 link('privacy.html', 'Privacy Policy') + link('returns.html', 'Returns &amp; Refunds') +
                 link('terms.html', 'Terms of Service') +
                 link('dpa.html', 'DPA &amp; Subprocessors') +
@@ -449,6 +450,23 @@ window.trackEvent = function (name) {
         }
     } catch (e) {}
 };
+
+// Taps that matter for landing clients, counted from one listener (no inline handlers, no personal data).
+// Each event is named "<what>/<page>", e.g. "call-tap/consult", so GoatCounter shows which page brought it.
+document.addEventListener('click', function (e) {
+    const t = e.target.closest && e.target.closest('a, button');
+    if (!t) return;
+    const page = (document.body && document.body.dataset.page) || 'page';
+    const href = t.getAttribute('href') || '';
+    let name = null;
+    if (/^mailto:/i.test(href)) name = /Free%20consultation/i.test(href) ? 'consult-email' : 'email-tap';
+    else if (/^tel:/i.test(href)) name = 'call-tap';
+    else if (t.classList.contains('ff-tier')) name = 'tier-' + ((href.split('#')[1] || 'open').replace(/[^a-z]/gi, '') || 'open');
+    else if (/#quote$/.test(href)) name = 'estimate-cta';
+    else if (t.classList.contains('resume-photo')) name = 'resume-open';
+    else if (/(^|\/)consult\.html(#|$)/.test(href)) name = 'work-with-me';
+    if (name) window.trackEvent(name + '/' + page);
+}, true);
 
 (function () {
     if (!GOATCOUNTER_CODE) return;
