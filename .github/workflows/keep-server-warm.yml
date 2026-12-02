@@ -1,30 +1,58 @@
 # Keeps the quote engine awake during the day so visitors don't wait ~30-60 s for it to wake up.
-# Render's free plan puts the server to sleep after 15 minutes with no visits; this pings /health every 10 minutes
-# from 6 AM to 11 PM Chicago time (12:00-04:59 UTC). Overnight it's allowed to sleep, which keeps the free plan's
-# monthly hours well under the limit. Nothing secret is sent: /health is public.
+# Render's free plan puts the server to sleep after 15 minutes with no visits.
+#
+# Why it works this way: GitHub only runs scheduled workflows when it has spare capacity. The old version asked for
+# a run every 10 minutes but actually ran about 3 times a day, so the server was asleep most of the time.
+# Now ONE run stays on for almost 6 hours (GitHub's limit for a job), pinging /health every 5 minutes, and just
+# before it ends it starts the next run itself. The schedule below is only a backup that restarts the chain if it
+# ever breaks. The concurrency group means at most one run pings at a time (one more can wait its turn).
+#
+# Pings only from 6 AM to 11 PM Chicago time; overnight the server is allowed to sleep, which keeps the free plan's
+# monthly hours (750 for the whole Render account) well under the limit. Nothing secret is sent: /health is public.
+# Public repository, so these minutes are free.
 name: Keep server warm
 
 on:
   schedule:
-    - cron: "*/10 12-23 * * *"
-    - cron: "*/10 0-4 * * *"
+    - cron: "7 */3 * * *"        # backup restarter only (GitHub may run it late; that's fine)
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  actions: write                # lets a run start the next one
+
+concurrency:
+  group: keep-server-warm
+  cancel-in-progress: false
 
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 355
     steps:
-      # If the server still doesn't answer after ~4 minutes of retries, this run fails, and GitHub emails you
-      # (Settings -> Notifications -> Actions: "Send notifications for failed workflows only" should be on).
-      - name: Ping the quote engine
+      - name: Ping the quote engine every 5 minutes for about 5.75 hours
         run: |
-          for i in 1 2 3 4; do
-            if curl -fsS --max-time 90 https://abstraction-quote-engine.onrender.com/health; then echo; echo "Server is up."; exit 0; fi
-            echo "No answer (try $i of 4); waiting 30 s..."; sleep 30
+          end=$(( $(date +%s) + 345*60 ))
+          down=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            hour=$(TZ=America/Chicago date +%-H)
+            if [ "$hour" -ge 6 ] && [ "$hour" -lt 23 ]; then
+              if curl -fsS --max-time 90 -o /dev/null https://abstraction-quote-engine.onrender.com/health; then
+                down=0
+              else
+                down=$((down + 1))
+                echo "No answer at $(date -u +%H:%M) UTC ($down in a row)"
+              fi
+            fi
+            sleep 300
           done
-          echo "## Server is DOWN" >> "$GITHUB_STEP_SUMMARY"
-          echo "The quote engine didn't answer /health for about 4 minutes. Check the Render dashboard (Logs and Events)." >> "$GITHUB_STEP_SUMMARY"
-          exit 1
+          echo "pings done; last $down in a row failed"
+          if [ "$down" -ge 3 ]; then
+            echo "## Server may be DOWN" >> "$GITHUB_STEP_SUMMARY"
+            echo "The quote engine missed its last $down health checks. Check the Render dashboard (Logs and Events)." >> "$GITHUB_STEP_SUMMARY"
+            exit 1    # a failed run makes GitHub email you; the next run still starts (step below)
+          fi
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run keep-server-warm.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
