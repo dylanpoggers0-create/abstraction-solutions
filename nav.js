@@ -9,6 +9,9 @@ if (window.top !== window.self) {
   }
 }
 
+// The business phone (an AI receptionist answers it and can book free consultations). Shown in the footer and chat.
+const PHONE = '(901) 203-7209', PHONE_TEL = '+19012037209';
+
 // Bad connection: a request on a weak signal can hang forever with the button stuck on "Sending...".
 // Every request to our server without its own time limit gets one (60 s: long enough for the free server to
 // wake up), so it fails, the page shows its "couldn't reach us" message, and what was typed stays on the page.
@@ -411,6 +414,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
             '</ul></div>' +
             '<div class="f-side"><h4>CONTACT</h4><ul>' +
                 '<li><a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a></li>' +
+                '<li><a href="tel:' + PHONE_TEL + '">Call or book: ' + PHONE + '</a></li>' +   // fixed text, never user input
                 '<li><a href="https://www.youtube.com/@abstractionsolutions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/></svg>@abstractionsolutions</a></li>' +
                 '<li><a href="https://www.instagram.com/abstraction.solutions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>@abstraction.solutions</a></li>' +
                 '<li><a href="https://www.tiktok.com/@abstraction.soluti" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.6 4.3 5 4.5"/></svg>@abstraction.soluti</a></li>' +
@@ -662,7 +666,7 @@ const CHAT_ON = true;
         'why about have has had will would should shall may might must any some there their they them as if so not no ' +
         'yes just also into than then too very get got make made want need tell know please hi hello thanks thank ' +
         'offer offers offered provide provides available use using used work works anything something').split(' '));
-    const ALIAS = { contact: ['email'], reach: ['email'], phone: ['email'], call: ['email'], calls: ['email'],
+    const ALIAS = { contact: ['email'], reach: ['email'], phone: ['email', 'call'], call: ['email', 'call'], calls: ['email', 'call'],
                     cancel: ['refund'], money: ['refund'], ml: ['machine', 'learning'], data: ['information', 'privacy'],
                     payment: ['pay', 'stripe'], payments: ['pay', 'stripe'], pay: ['payment'], founded: ['founder'],
                     owner: ['founder'], who: ['founder'], located: ['memphis', 'tennessee'], where: ['memphis'],
@@ -867,7 +871,8 @@ const CHAT_ON = true;
         if (/\b(price|prices|pricing|cost|costs|how much|charge|rate|rates|fee|fees|expensive|cheap|budget)\b/i.test(q))
             notes.push({ text: 'We don\'t list prices. The free instant quote gives you an estimate in seconds.', href: BASE + 'index.html#quote', link: 'Get a free quote' });
         if (/\b(call|calls|phone|meeting|meet|zoom)\b/i.test(q))
-            notes.push({ text: 'We work by email and through this website, no calls needed: ' + EMAIL + '.' });
+            notes.push({ text: 'Call or book: ' + PHONE + '. An AI receptionist answers and can book a free consultation. Or email ' + EMAIL + '.',
+                         href: 'tel:' + PHONE_TEL, link: 'Call ' + PHONE });
         return { hits: hits.map(function (h) { return chunks[h.i]; }), notes: notes };   // chunk objects, best first
     }
 

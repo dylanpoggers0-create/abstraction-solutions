@@ -59,3 +59,8 @@
     .ww-tier { padding: 22px; }
 }
 .ww-block .ff-values { max-width: none; margin: 18px 0 0; padding: 0; }
+/* the Call button sits beside the email button and wraps under it on narrow screens */
+.ff-cta .pill { margin: 4px 10px 4px 0; }
+.ww-end .ff-cta .pill { margin: 4px 5px; }
+.ww-end .ww-phone { display: block; width: fit-content; margin: 16px auto 0; color: var(--green); font-weight: bold; }
+.ww-end .ww-email { margin-top: 8px; }

@@ -9,7 +9,7 @@
     if (window.__resumeCarousel) return;
     window.__resumeCarousel = true;
 
-    const CONSULT = 'mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20or%20by%20Zoom%20%2F%20Google%20Meet%3F%0A';
+    const CONSULT = 'mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20by%20phone%2C%20or%20by%20Zoom%20%2F%20Google%20Meet%3F%0A';
     const CLARIFIER = "The visit is free: I'll come to you in Memphis or Gainesville, or we'll meet by Zoom or Google Meet, and I'll explain how AI could help. If we go further and design solutions around your workflows, that work is billed by the hour. I'll send the rate by email before it starts.";
 
     // Each slide: a label, a heading, and blocks. A block is {title, meta, points[]} or {chips[]} or {lines[]}.

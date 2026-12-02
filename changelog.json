@@ -191,5 +191,13 @@
             "Click Dylan's photo to flip through his resume.",
             "Removed the expired November promo."
         ]
+    },
+    {
+        "date": "2026-12-01",
+        "title": "You can call us now",
+        "items": [
+            "Call or book a free consultation at (901) 203-7209. An AI receptionist answers and can book your visit.",
+            "Every phone number on the site is a tap-to-call link."
+        ]
     }
 ]
