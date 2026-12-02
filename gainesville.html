@@ -32,16 +32,15 @@
     <noscript><nav class="nojs-nav" aria-label="Main"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a></nav></noscript>
     <script src="nav.min.js"></script>
 
-    <section class="hero">
+    <section class="hero" data-motion="hero" data-af-skip>
         <div class="ww-intro">
             <div>
-                <div class="eyebrow">GAINESVILLE, FL</div>
                 <h1>AI consulting in Gainesville</h1>
                 <p class="ww-sub">I'm Dylan Pogue, a University of Florida computer science student and the founder of Abstraction Solutions. I help Gainesville businesses and nonprofits understand AI, pick the right tools, and build private ones when an off-the-shelf product isn't enough.</p>
                 <div class="ff-cta">
                     <a class="pill primary" href="mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20by%20phone%2C%20or%20by%20Zoom%20%2F%20Google%20Meet%3F%0A">Request a free consultation</a>
                     <a class="pill" href="tel:+19012037209">Call (901) 203-7209</a>
-                    <p class="ff-clarifier">The visit is free: I'll come to you in Memphis or Gainesville, or we'll meet by Zoom or Google Meet, and I'll explain how AI could help. If we go further and design solutions around your workflows, that work is billed by the hour. I'll send the rate by email before it starts.</p>
+                    <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
                     <a class="ff-more" href="consult.html">See how I work</a>
                 </div>
             </div>
@@ -67,16 +66,37 @@
             <p>I also meet in person in Memphis, and by Zoom or Google Meet anywhere else in the country. <a href="memphis.html">AI help in Memphis</a>.</p>
         </section>
 
-        <section class="ww-block" aria-labelledby="tiersTitle">
-            <h2 id="tiersTitle">Three ways to work with me</h2>
-        </section>
     </main>
 
-    <div class="ff-tiers">
-        <a class="ff-tier" href="consult.html#learn"><span class="ff-label">LEARN</span><h3>AI explained simply</h3><p>Understand how AI works, in plain English.</p></a>
-        <a class="ff-tier" href="consult.html#consult"><span class="ff-label">CONSULT</span><h3>Find out where AI helps</h3><p>A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p></a>
-        <a class="ff-tier" href="consult.html#build"><span class="ff-label">BUILD</span><h3>Private AI tools</h3><p>Custom AI tools, private to you.</p></a>
+    <section class="ff-paths-band" data-motion="paths" data-af-skip aria-labelledby="tiersTitle">
+    <div class="ff-paths-head">
+        <h2 id="tiersTitle">Three ways to work with me</h2>
+        <p>Start wherever you are.</p>
     </div>
+    <div class="ff-paths-wrap">
+        <span class="ff-paths-rule" aria-hidden="true"></span>
+        <div class="ff-paths">
+            <a class="ff-path" href="consult.html#learn">
+                <span class="ff-path-name">Learn</span>
+                <h3 class="ff-path-title">AI explained simply</h3>
+                <p class="ff-path-text">Understand how AI works, in plain English.</p>
+                <span class="ff-path-go">See how I teach</span>
+            </a>
+            <a class="ff-path" href="consult.html#consult">
+                <span class="ff-path-name">Consult</span>
+                <h3 class="ff-path-title">Find out where AI helps</h3>
+                <p class="ff-path-text">A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p>
+                <span class="ff-path-go">What the free visit includes</span>
+            </a>
+            <a class="ff-path" href="consult.html#build">
+                <span class="ff-path-name">Build</span>
+                <h3 class="ff-path-title">Private AI tools</h3>
+                <p class="ff-path-text">Custom AI tools, private to you, built around how you already work.</p>
+                <span class="ff-path-go">See what I build</span>
+            </a>
+        </div>
+    </div>
+    </section>
 
     <section class="ww-end" aria-label="Request a free consultation">
         <div class="ff-cta centered">
@@ -91,6 +111,8 @@
 
     <footer>© 2026 Abstraction Solutions</footer>
     <script src="resume.min.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="motion.min.js"></script>
 
     <noscript><nav class="nojs-foot" aria-label="Footer"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a> · <a href="tel:+19012037209">(901) 203-7209</a></nav></noscript>
 </body>

@@ -847,7 +847,8 @@ p, li { text-wrap: pretty; }
 }
 
 /* ---------- brand mark at the top: large, not sticky, scrolls away with the page ---------- */
-/* Unbounded is cut down to the letters it shows ("Abstraction Solutions", "Ask Gideon!"): 5 KB instead of 51 KB.
+/* Unbounded is cut down to the letters it shows ("Abstraction Solutions", "Ask Gideon!", the path names Learn, Consult,
+   Build, Aprender, Consultar, Construir): about 10 KB instead of 51 KB.
    Any other letter falls back to Schibsted Grotesk. To use it for new text, re-cut it with pyftsubset. */
 @font-face {
     font-family: "Unbounded";
@@ -2578,3 +2579,82 @@ html.resume-open { overflow: hidden; }
 .lang-switch:hover, .lang-switch:focus-visible { border-color: var(--green); color: var(--green); }
 /* the logo file isn't perfectly square: keep its shape in the small round spots */
 .side-brand img, footer.site-footer .f-brand img { object-fit: contain; }
+
+/* ============================================================
+   THE THREE PATHS: Learn / Consult / Build as one wide band split by thin lines (not three boxes).
+   The path names are set in Unbounded, the logo's typeface, so they read as the site's signature.
+   Hover or keyboard focus lights a path the way Dylan's photo lights: white to green.
+   motion.js draws the top rule and brings the paths in once, the first time the band is on screen.
+   ============================================================ */
+.ff-paths-head { max-width: 1180px; margin: 80px auto 0; padding: 0 24px; }
+.ff-paths-head h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 3.2vw, 2.5rem); text-align: left; }
+.ff-paths-head p { margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 640px; }
+.ff-paths-wrap { max-width: 1180px; margin: 28px auto 0; padding: 0 24px; }
+.ff-paths-rule { display: block; height: 1px; background-color: var(--green-dim); transform-origin: left center; }
+.ff-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.ff-path {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 34px 30px 30px;
+    border-left: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.45s ease;
+}
+.ff-path:first-child { border-left: 0; padding-left: 0; }
+.ff-path::before {               /* the lit edge along the top of the hovered path */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -1px;
+    height: 2px;
+    background-color: var(--green);
+    box-shadow: 0 0 18px rgba(126, 233, 111, 0.6);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+.ff-path:hover, .ff-path:focus-visible { background-color: rgba(126, 233, 111, 0.035); }
+.ff-path:hover::before, .ff-path:focus-visible::before { transform: scaleX(1); }
+.ff-path:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+.ff-path-name {
+    font-family: "Unbounded", "Schibsted Grotesk", sans-serif;
+    font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #f5f8f4;
+    text-shadow: 0 0 22px rgba(245, 248, 244, 0.18);
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+.ff-path:hover .ff-path-name, .ff-path:focus-visible .ff-path-name { color: var(--green); text-shadow: 0 0 26px rgba(126, 233, 111, 0.5); }
+.ff-path-title { margin: 8px 0 0; color: white; font-size: 1.18rem; font-weight: 650; }
+.ff-path-text { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.6; max-width: 34ch; }
+.ff-path-go { margin-top: auto; padding-top: 14px; color: var(--green); font-weight: bold; }
+.ff-paths-more { max-width: 1180px; margin: 18px auto 0; padding: 0 24px; color: var(--text-muted); font-size: 0.95rem; }
+.ff-paths-more a { color: var(--green); }
+@media (max-width: 860px) {
+    .ff-paths { grid-template-columns: minmax(0, 1fr); }
+    .ff-path, .ff-path:first-child { border-left: 0; border-top: 1px solid var(--line); padding: 26px 0; }
+    .ff-path:first-child { border-top: 0; }
+    .ff-path:hover, .ff-path:focus-visible { background-color: transparent; }
+    .ff-paths-head { margin-top: 56px; }
+}
+@media (max-width: 520px) {
+    .ff-paths-head, .ff-paths-wrap, .ff-paths-more { padding: 0 20px 0 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ff-path, .ff-path::before, .ff-path-name { transition: none; }
+}
+
+/* the four values as a quiet line of text, not boxes */
+.ff-values { gap: 0 28px; }
+.ff-values a { padding: 16px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.ff-values a:hover, .ff-values a:focus-visible { border-top-color: var(--green); }
+.ff-values strong { color: var(--green); }
+
+/* Home: giving back and the mailing list share one row */
+.home-stay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px; align-items: start; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.home-stay .give-promo { margin: 0; }
+@media (max-width: 900px) { .home-stay { grid-template-columns: minmax(0, 1fr); } }

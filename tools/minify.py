@@ -17,7 +17,7 @@ import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TERSER = "terser@5.36.0"
 CSSO = "csso-cli@4.0.2"
-JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js"]
+JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js", "motion.js"]
 CSS = ["style.css",
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",

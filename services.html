@@ -40,17 +40,36 @@
     <script src="nav.min.js"></script>
 
     <section class="hero">
-        <div class="eyebrow">SERVICES</div>
         <h1>Three ways to work with me</h1>
         <p class="section-sub">Learn how AI works, find out where it helps, or have a private tool built. Each card opens the details on the Work With Me page.</p>
     </section>
 
-    <!-- LEARN / CONSULT / BUILD: each opens its part of consult.html -->
-    <div class="ff-tiers">
-        <a class="ff-tier" href="consult.html#learn"><span class="ff-label">LEARN</span><h2>AI explained simply</h2><p>Understand how AI works, in plain English.</p></a>
-        <a class="ff-tier" href="consult.html#consult"><span class="ff-label">CONSULT</span><h2>Find out where AI helps</h2><p>A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p></a>
-        <a class="ff-tier" href="consult.html#build"><span class="ff-label">BUILD</span><h2>Private AI tools</h2><p>Custom AI tools, private to you.</p></a>
+    <!-- LEARN / CONSULT / BUILD: one band, three paths (each opens its part of consult.html) -->
+    <section class="ff-paths-band" data-motion="paths" data-af-skip aria-label="Three ways to work with me">
+    <div class="ff-paths-wrap">
+        <span class="ff-paths-rule" aria-hidden="true"></span>
+        <div class="ff-paths">
+            <a class="ff-path" href="consult.html#learn">
+                <span class="ff-path-name">Learn</span>
+                <h2 class="ff-path-title">AI explained simply</h2>
+                <p class="ff-path-text">Understand how AI works, in plain English.</p>
+                <span class="ff-path-go">See how I teach</span>
+            </a>
+            <a class="ff-path" href="consult.html#consult">
+                <span class="ff-path-name">Consult</span>
+                <h2 class="ff-path-title">Find out where AI helps</h2>
+                <p class="ff-path-text">A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p>
+                <span class="ff-path-go">What the free visit includes</span>
+            </a>
+            <a class="ff-path" href="consult.html#build">
+                <span class="ff-path-name">Build</span>
+                <h2 class="ff-path-title">Private AI tools</h2>
+                <p class="ff-path-text">Custom AI tools, private to you, built around how you already work.</p>
+                <span class="ff-path-go">See what I build</span>
+            </a>
+        </div>
     </div>
+    </section>
 
     <h2 class="section-title" id="what-i-can-build">What I can build</h2>
 
@@ -132,5 +151,7 @@
     <footer>© 2026 Abstraction Solutions</footer>
 
     <noscript><nav class="nojs-foot" aria-label="Footer" style="padding:16px 24px 32px;text-align:center;font-size:.9rem"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a> · <a href="tel:+19012037209">(901) 203-7209</a></nav></noscript>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="motion.min.js"></script>
 </body>
 </html>

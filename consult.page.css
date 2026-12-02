@@ -94,3 +94,5 @@
 .ww-list a { color: var(--green); font-weight: bold; }
 .ww-end .ww-other { margin: 18px 0 0; color: var(--text-muted); font-size: 0.92rem; }
 .ww-end .ww-other a { color: var(--green); }
+/* Learn / Consult / Build at the top of each detailed section: the logo's typeface, in green */
+.ww-name { display: block; margin-bottom: 10px; font-family: "Unbounded", "Schibsted Grotesk", sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; color: var(--green); }

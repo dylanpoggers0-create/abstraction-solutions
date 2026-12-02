@@ -129,10 +129,9 @@
     <script src="nav.min.js"></script>
 
     <!-- HERO: what we do + the main buttons, over the background loop -->
-    <section class="hero-split ff-hero" id="home">
+    <section class="hero-split ff-hero" id="home" data-motion="hero" data-af-skip>
         <div class="hero-text">
             <a class="lang-switch" href="es/" hreflang="es" lang="es">Español</a>
-            <div class="eyebrow">AI EDUCATION &amp; CUSTOM AI TOOLS</div>
             <h1>AI Made <span>Simple.</span></h1>
             <p>Hi, I'm Dylan Pogue. I help small businesses and nonprofits understand AI in plain English, choose the right tools, and build private ones when they need them.</p>
             <div class="ff-cta">
@@ -144,14 +143,36 @@
         <img class="ff-photo" data-resume src="dylan.jpg" srcset="dylan-360.jpg 360w, dylan.jpg 560w" sizes="(max-width: 860px) 230px, 350px" width="560" height="560" alt="Dylan Pogue, founder of Abstraction Solutions">
     </section>
 
-    <!-- THREE WAYS TO WORK WITH ME: each card opens its part of consult.html -->
-    <section id="work-with-me" aria-labelledby="tiersTitle">
-        <h2 class="section-title" id="tiersTitle">Three ways to work with me</h2>
-        <div class="ff-tiers">
-            <a class="ff-tier" href="consult.html#learn"><span class="ff-label">LEARN</span><h3>AI explained simply</h3><p>Understand how AI works, in plain English.</p></a>
-            <a class="ff-tier" href="consult.html#consult"><span class="ff-label">CONSULT</span><h3>Find out where AI helps</h3><p>A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p></a>
-            <a class="ff-tier" href="consult.html#build"><span class="ff-label">BUILD</span><h3>Private AI tools</h3><p>Custom AI tools, private to you.</p></a>
+    <!-- THREE WAYS TO WORK WITH ME: one band, three paths (each opens its part of consult.html) -->
+    <section class="ff-paths-band" data-motion="paths" data-af-skip aria-labelledby="tiersTitle">
+    <div class="ff-paths-head">
+        <h2 id="tiersTitle">Three ways to work with me</h2>
+        <p>Learn how AI works, find out where it helps, or have a private tool built. Start wherever you are.</p>
+    </div>
+    <div class="ff-paths-wrap">
+        <span class="ff-paths-rule" aria-hidden="true"></span>
+        <div class="ff-paths">
+            <a class="ff-path" href="consult.html#learn">
+                <span class="ff-path-name">Learn</span>
+                <h3 class="ff-path-title">AI explained simply</h3>
+                <p class="ff-path-text">Understand how AI works, in plain English.</p>
+                <span class="ff-path-go">See how I teach</span>
+            </a>
+            <a class="ff-path" href="consult.html#consult">
+                <span class="ff-path-name">Consult</span>
+                <h3 class="ff-path-title">Find out where AI helps</h3>
+                <p class="ff-path-text">A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p>
+                <span class="ff-path-go">What the free visit includes</span>
+            </a>
+            <a class="ff-path" href="consult.html#build">
+                <span class="ff-path-name">Build</span>
+                <h3 class="ff-path-title">Private AI tools</h3>
+                <p class="ff-path-text">Custom AI tools, private to you, built around how you already work.</p>
+                <span class="ff-path-go">See what I build</span>
+            </a>
         </div>
+    </div>
+    <p class="ff-paths-more">Or go straight to a service: <a href="services/education.html">AI Education</a>, <a href="services/automation.html">AI Automation</a>, <a href="services/workflows.html">Custom Workflows</a>, <a href="services/models.html">Models, tools and code</a>.</p>
     </section>
 
     <!-- WHAT CLIENTS SAY: stays hidden until testimonials.json has a quote the client approved in writing -->
@@ -160,18 +181,6 @@
         <div class="ff-quotes"></div>
     </section>
 
-    <!-- VALUES: each links to where it shows -->
-    <section id="values" aria-labelledby="valuesTitle">
-        <h2 class="section-title" id="valuesTitle">What I stand for</h2>
-        <ul class="ff-values">
-            <li><a href="privacy.html#ai"><strong>Trust</strong><span>Your data stays yours. Private tools by default, and a person reviews every quote.</span></a></li>
-            <li><a href="services/education.html"><strong>Education</strong><span>The Playground, the shorts and the weekly news are free for everyone.</span></a></li>
-            <li><a href="privacy.html#ai"><strong>Transparency</strong><span>Scope and price in writing before work starts. See how we use AI.</span></a></li>
-            <li><a href="give.html"><strong>Generosity</strong><span>50% off for registered nonprofits, and giving through Pledge.</span></a></li>
-        </ul>
-    </section>
-
-    <hr>
 
     <!-- QUOTE: the form sends the description to the Python quote engine (quote-engine/main.py) -->
     <section class="quote" id="quote">
@@ -266,37 +275,55 @@
         </div>
     </section>
 
-    <!-- WHAT WE DO: the 4 services (left) share the row with the mailing-list signup (right) -->
-    <section id="services">
-        <h2 class="section-title">What we do</h2>
-        <p class="section-sub">AI education, ethical AI, and custom tools for people, researchers and companies.</p>
-        <div class="wwd-row">
-            <div class="wwd-left">
-            <div class="wwd-cards">
-                <a class="service-card" href="services/education.html">
-                    <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <h3>AI Education</h3>
-                    <p>How AI works and what's new, in plain language.</p>
-                </a>
-                <a class="service-card" href="services/automation.html">
-                    <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-                    <h3>AI Automation</h3>
-                    <p>Hand reports, data entry and busywork to AI.</p>
-                </a>
-                <a class="service-card" href="services/workflows.html">
-                    <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></svg></div>
-                    <h3>Custom Workflows</h3>
-                    <p>Connect the tools you already use, step to step.</p>
-                </a>
-                <a class="service-card" href="services/models.html">
-                    <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-                    <h3>Models, Tools &amp; Code</h3>
-                    <p>Custom models, tools and code built for you.</p>
-                </a>
-            </div>
-            <a class="wwd-cta" href="#quote">Get Started</a>
-            </div>
+    <!-- VALUES: each links to where it shows -->
+    <section id="values" class="home-values" aria-labelledby="valuesTitle">
+        <h2 class="section-title" id="valuesTitle">What I stand for</h2>
+        <ul class="ff-values">
+            <li><a href="privacy.html#ai"><strong>Trust</strong><span>Your data stays yours. Private tools by default, and a person reviews every quote.</span></a></li>
+            <li><a href="services/education.html"><strong>Education</strong><span>The Playground, the shorts and the weekly news are free for everyone.</span></a></li>
+            <li><a href="privacy.html#ai"><strong>Transparency</strong><span>Scope and price in writing before work starts. See how we use AI.</span></a></li>
+            <li><a href="give.html"><strong>Generosity</strong><span>50% off for registered nonprofits, and giving through Pledge.</span></a></li>
+        </ul>
+    </section>
 
+    <hr>
+
+    <!-- MINI ROI: quick version of roi.html (full calculator has more options) -->
+    <section class="mini-roi" id="roi">
+        <h2 class="section-title">What could AI save you?</h2>
+        <p class="section-sub">Two numbers, one quick estimate.</p>
+        <div class="mini-roi-card">
+            <label>HOURS A WEEK ON A REPETITIVE TASK
+                <input id="miniHours" type="number" min="0" max="1000" value="10">
+            </label>
+            <label>COST OF AN HOUR OF THAT TIME ($)
+                <input id="miniRate" type="number" min="0" max="10000" value="25">
+            </label>
+            <div class="mini-roi-out" aria-live="polite">
+                <strong id="miniMonth">$0</strong>
+                <span>a month back, assuming about 60% of that task gets automated</span>
+            </div>
+        </div>
+        <p class="mini-roi-note">An estimate from your numbers, not a promise. It uses the same 60% default as the
+            full calculator.
+            <a id="miniLink" href="roi.html">Open the full ROI calculator &rarr;</a></p>
+    </section>
+
+    <hr>
+
+
+    <!-- CONTACT -->
+
+    <!-- STAY IN TOUCH: giving back and the mailing list, side by side -->
+    <section class="home-stay" id="stay" aria-label="Giving back and mailing list">
+        <!-- GIVING BACK: a small pointer to the Give page (not in the hero) -->
+        <aside class="give-promo" aria-labelledby="givePromoTitle">
+            <div class="give-promo-text">
+                <h2 id="givePromoTitle">Giving back</h2>
+                <p>AI runs on data centers that use water and power, and it learns from artists' work. We picked six charities that help with that, and you can donate to them right here on our site, once or monthly. Pledge processes every gift, so we never touch the money.</p>
+            </div>
+            <a class="pill" href="give.html" data-track="home-give">See the charities</a>
+        </aside>
             <!-- NEWSLETTER SIGNUP: saved to our database by the quote engine (POST /newsletter) -->
             <div class="wwd-signup" id="newsletter">
     <link rel="stylesheet" href="index.page-2.min.css">
@@ -337,45 +364,8 @@
                 <p class="signup-status" id="signupStatus" role="status" aria-live="polite"></p>
             </form>
             </div>
-        </div>
     </section>
 
-    <hr>
-
-    <!-- MINI ROI: quick version of roi.html (full calculator has more options) -->
-    <section class="mini-roi" id="roi">
-        <h2 class="section-title">What could AI save you?</h2>
-        <p class="section-sub">Two numbers, one quick estimate.</p>
-        <div class="mini-roi-card">
-            <label>HOURS A WEEK ON A REPETITIVE TASK
-                <input id="miniHours" type="number" min="0" max="1000" value="10">
-            </label>
-            <label>COST OF AN HOUR OF THAT TIME ($)
-                <input id="miniRate" type="number" min="0" max="10000" value="25">
-            </label>
-            <div class="mini-roi-out" aria-live="polite">
-                <strong id="miniMonth">$0</strong>
-                <span>a month back, assuming about 60% of that task gets automated</span>
-            </div>
-        </div>
-        <p class="mini-roi-note">An estimate from your numbers, not a promise. It uses the same 60% default as the
-            full calculator.
-            <a id="miniLink" href="roi.html">Open the full ROI calculator &rarr;</a></p>
-    </section>
-
-    <hr>
-
-
-    <!-- CONTACT -->
-
-    <!-- GIVING BACK: a small pointer to the Give page (not in the hero) -->
-    <aside class="give-promo" aria-labelledby="givePromoTitle">
-        <div class="give-promo-text">
-            <h2 id="givePromoTitle">Giving back</h2>
-            <p>AI runs on data centers that use water and power, and it learns from artists' work. We picked six charities that help with that, and you can donate to them right here on our site, once or monthly. Pledge processes every gift, so we never touch the money.</p>
-        </div>
-        <a class="pill" href="give.html" data-track="home-give">See the charities</a>
-    </aside>
 
     <section class="contact" id="contact">
         <h2 class="section-title">Let's build something</h2>
@@ -408,6 +398,8 @@
     <script src="index.page-6.js"></script>
     <script src="resume.min.js"></script>
     <script src="testimonials.min.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="motion.min.js"></script>
 
     <noscript><nav class="nojs-foot" aria-label="Footer" style="padding:16px 24px 32px;text-align:center;font-size:.9rem"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a> · <a href="tel:+19012037209">(901) 203-7209</a></nav></noscript>
 </body>
