@@ -309,29 +309,50 @@ window.uxReady.catch(function () {});
 (function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const conn = navigator.connection || {};
-    const slow = conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '');
+    const slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');   // phones on mobile data often report "3g": they still get the loop
+    const small = window.matchMedia('(max-width: 900px)').matches;
 
     // A still frame (22 KB) shows right away, like a saved snapshot of the screen,
     // so the page looks finished before the moving version arrives.
     const bg = document.createElement('video');
     bg.className = 'bg-loop';
     bg.poster = BASE + 'videos/ml-loop-poster.jpg';
-    bg.muted = true;          // must be muted, or browsers won't autoplay it
+    // muted + playsinline as attributes too: iPhones only autoplay a video that is marked muted in the page itself
+    bg.muted = true; bg.defaultMuted = true; bg.setAttribute('muted', '');
     bg.loop = true;
-    bg.playsInline = true;    // stops iPhones from opening it fullscreen
+    bg.playsInline = true; bg.setAttribute('playsinline', ''); bg.setAttribute('webkit-playsinline', '');   // no fullscreen on iPhones
+    bg.setAttribute('autoplay', '');
     bg.preload = 'none';
+    bg.disablePictureInPicture = true;
     bg.setAttribute('aria-hidden', 'true');
+    bg.setAttribute('tabindex', '-1');
     document.body.prepend(bg);
     if (reduceMotion || slow) return;          // still frame only: no motion, nothing extra to download
 
-    // The moving loop (about 1.3 MB: gradient descent, a neural network, a classifier, clustering, a loss curve) only starts after the page itself has finished loading,
-    // so it never competes with the text, pictures and buttons people came for.
-    function start() {
-        bg.src = BASE + 'videos/ml-loop.mp4';
-        bg.currentTime = 1;   // the poster is the frame at 1s, so the switch is seamless
-        bg.play().catch(function () {});
+    // The moving loop (gradient descent, a neural network, a classifier, clustering, a loss curve) only starts after
+    // the page itself has finished loading, so it never competes with the text, pictures and buttons people came for.
+    // Phones get a 720p copy (about half the size).
+    function play() { const p = bg.play(); if (p && p.catch) p.catch(retry); }
+    // Low Power Mode (iPhone) or Data Saver (Android) can refuse to autoplay: try again on the visitor's first touch or scroll
+    let waiting = false;
+    function retry() {
+        if (waiting) return;
+        waiting = true;
+        const go = function () {
+            ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (t) { window.removeEventListener(t, go); });
+            waiting = false;
+            if (bg.paused) bg.play().catch(function () {});
+        };
+        ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (t) { window.addEventListener(t, go, { passive: true }); });
     }
-    function later() { (window.requestIdleCallback || setTimeout)(start, { timeout: 2000 }); }
+    function start() {
+        bg.src = BASE + (small ? 'videos/ml-loop-720.mp4' : 'videos/ml-loop.mp4');
+        bg.addEventListener('loadedmetadata', function () { try { bg.currentTime = 1; } catch (e) {} }, { once: true });   // the poster is the frame at 1s
+        play();
+    }
+    // coming back to the tab (phones pause background video when you switch apps)
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && bg.src && bg.paused) play(); });
+    function later() { if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 2000 }); else setTimeout(start, 300); }
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
 })();
 
