@@ -7,8 +7,10 @@
 # before it ends it starts the next run itself. The schedule below is only a backup that restarts the chain if it
 # ever breaks. The concurrency group means at most one run pings at a time (one more can wait its turn).
 #
-# Pings only from 6 AM to 11 PM Chicago time; overnight the server is allowed to sleep, which keeps the free plan's
-# monthly hours (750 for the whole Render account) well under the limit. Nothing secret is sent: /health is public.
+# Pings around the clock (24/7). Render's free plan gives the whole account 750 server hours a month, and one server
+# running nonstop uses 720-744, so this only fits while the quote engine is the account's ONLY free service: a second
+# free service would run both out mid-month. To let it sleep overnight again, set NIGHT_PAUSE: "on" below.
+# Nothing secret is sent: /health is public and touches neither the AI nor the database.
 # Public repository, so these minutes are free.
 name: Keep server warm
 
@@ -30,12 +32,14 @@ jobs:
     timeout-minutes: 355
     steps:
       - name: Ping the quote engine every 5 minutes for about 5.75 hours
+        env:
+          NIGHT_PAUSE: "off"          # "on" = no pings 11 PM-6 AM Chicago time (saves free hours)
         run: |
           end=$(( $(date +%s) + 345*60 ))
           down=0
           while [ "$(date +%s)" -lt "$end" ]; do
             hour=$(TZ=America/Chicago date +%-H)
-            if [ "$hour" -ge 6 ] && [ "$hour" -lt 23 ]; then
+            if [ "$NIGHT_PAUSE" != "on" ] || { [ "$hour" -ge 6 ] && [ "$hour" -lt 23 ]; }; then
               if curl -fsS --max-time 90 -o /dev/null https://abstraction-quote-engine.onrender.com/health; then
                 down=0
               else
