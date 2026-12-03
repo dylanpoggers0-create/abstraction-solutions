@@ -1,0 +1,103 @@
+/* The booking form on consult.html (#book). Behaviour: book.page.js. Edit this file, then run python3 tools/minify.py. */
+/* anything marked hidden stays hidden, whatever display a class gives it */
+.bk [hidden] { display: none !important; }
+.bk-form { display: grid; gap: 22px; margin-top: 18px; }
+.bk-step { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background-color: var(--panel); display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; min-width: 0; }
+.bk-step legend { padding: 0 8px; color: #fff; font-weight: bold; font-size: 1.05rem; }
+.bk-field { display: grid; gap: 6px; min-width: 0; }
+.bk-wide, .bk-place, .bk-mode, .bk-step > .bk-help, .bk-when, .bk-slots, .bk-step > .bk-err { grid-column: 1 / -1; }
+.bk-field label { color: #e6ece6; font-weight: bold; font-size: 0.95rem; }
+.bk-help { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="date"], .bk-form select, .bk-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #2b3a2e;
+    border-radius: 12px;
+    background-color: #050806;
+    color: #fff;
+    font: inherit;
+    color-scheme: dark;
+    transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+}
+.bk-form textarea { resize: vertical; min-height: 84px; }
+.bk-form input:focus-visible, .bk-form select:focus-visible, .bk-form textarea:focus-visible { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(126, 233, 111, 0.25); }
+.bk-form [aria-invalid="true"] { border-color: #ff8a7a; }
+.bk-err { margin: 0; min-height: 0; color: #ffb0a5; font-size: 0.9rem; }
+.bk-err:empty { display: none; }
+
+/* address suggestions */
+.bk-combo { position: relative; }
+.bk-suggest {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5;
+    margin: 0; padding: 6px; list-style: none;
+    border: 1px solid rgba(126, 233, 111, 0.35); border-radius: 12px; background: #070b08;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+.bk-suggest li { padding: 10px 12px; border-radius: 8px; color: #e6ece6; cursor: pointer; line-height: 1.4; }
+.bk-suggest li[aria-selected="true"], .bk-suggest li:hover { background: rgba(126, 233, 111, 0.12); color: #fff; }
+/* the button sits beside the address box, so the suggestion list (which drops below the box) never covers it */
+.bk-addr-row { display: flex; gap: 10px; align-items: stretch; }
+.bk-addr-row .bk-combo { flex: 1 1 auto; min-width: 0; }
+.bk-find { flex: 0 0 auto; white-space: nowrap; }
+
+/* the satellite picture and the confirm step */
+.bk-place { display: grid; gap: 10px; }
+.bk-sat { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: 16px; background-color: #0b120d; }
+.bk-place-addr { margin: 0; color: #fff; font-weight: bold; }
+.bk-place-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bk-confirmed { margin: 0; padding: 10px 14px; border: 1px solid rgba(126, 233, 111, 0.4); border-radius: 12px; background: rgba(126, 233, 111, 0.08); color: #dff7da; font-weight: bold; }
+.bk-confirmed::before { content: ""; display: inline-block; width: 0.55em; height: 0.95em; margin: 0 10px -0.1em 4px; border: solid var(--green); border-width: 0 3px 3px 0; transform: rotate(45deg) translateY(-2px); }
+.bk-confirmed:focus { outline: none; }
+
+/* in person or Zoom */
+.bk-mode { display: grid; gap: 10px; }
+.bk-mode-msg { margin: 0; color: #e6ece6; line-height: 1.55; }
+.bk-radios { display: flex; flex-wrap: wrap; gap: 10px; }
+.bk-radio, .bk-slot {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 44px; padding: 8px 16px;
+    border: 1px solid #2b3a2e; border-radius: 999px; background-color: #050806; color: #fff; cursor: pointer;
+    transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+.bk-radio input, .bk-slot input { accent-color: var(--green); width: 18px; height: 18px; margin: 0; }
+.bk-radio:has(input:checked), .bk-slot:has(input:checked) { border-color: var(--green); background-color: rgba(126, 233, 111, 0.1); }
+.bk-radio:has(input:focus-visible), .bk-slot:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(126, 233, 111, 0.3); }
+
+/* when */
+.bk-when { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.bk-slots { display: grid; gap: 10px; }
+.bk-slots:empty { display: none; }
+.bk-slots-intro { margin: 0; color: #e6ece6; }
+.bk-slot-list { display: grid; gap: 8px; }
+.bk-slot { border-radius: 14px; justify-content: flex-start; }
+
+/* bots only: off-screen, never seen or reached by people */
+.bk-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.bk-why { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+.bk-why:empty { display: none; }
+.bk-error { margin: 0; color: #ffb0a5; font-weight: bold; }
+.bk-error:empty { display: none; }
+.bk-submit { justify-self: start; }
+.bk-submit[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+.bk-done { margin-top: 18px; padding: 24px; border: 1px solid rgba(126, 233, 111, 0.4); border-radius: 20px; background: rgba(126, 233, 111, 0.06); }
+.bk-done:focus { outline: none; }
+.bk-done h3 { margin: 0 0 8px; color: #fff; font-size: 1.4rem; }
+.bk-done p { margin: 0 0 8px; color: #e6ece6; }
+.bk-done-when { color: #fff; font-weight: bold; }
+.bk-done a { color: var(--green); font-weight: bold; }
+
+@media (max-width: 700px) {
+    .bk-step { grid-template-columns: 1fr; padding: 16px; }
+    .bk-when { grid-template-columns: 1fr; }
+    .bk-addr-row { flex-direction: column; }
+    .bk-suggest { position: static; margin-top: 6px; box-shadow: none; }   /* pushes the button down instead of covering it */
+    .bk-check, .bk-submit { justify-self: stretch; }
+    .bk-place-actions .pill { flex: 1 1 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bk-form input, .bk-form select, .bk-form textarea, .bk-radio, .bk-slot { transition: none; }
+}

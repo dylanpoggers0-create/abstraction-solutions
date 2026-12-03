@@ -1,0 +1,10 @@
+{
+  "name": "abstraction-booking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/booking.test.mjs",
+    "dev": "node test/dev-server.mjs",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}

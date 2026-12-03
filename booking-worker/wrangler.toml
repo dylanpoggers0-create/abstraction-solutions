@@ -1,0 +1,26 @@
+# Cloudflare Worker for the consultation booking form on consult.html.
+# Secrets are NOT here: set them with `npx wrangler secret put NAME` (see README.md).
+name = "abstraction-booking"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+# Who may call the API (comma-separated). Local testing uses the dev server in test/dev-server.mjs.
+ALLOWED_ORIGINS = "https://abstraction-solutions.com,https://www.abstraction-solutions.com"
+CALENDAR_ID = "primary"
+
+# Rate limits (per Cloudflare location, per visitor IP key). Periods must be 10 or 60 seconds.
+[[ratelimits]]
+name = "LOOKUP_LIMIT"        # address suggestions, lookups, satellite pictures, availability checks
+namespace_id = "7301"
+  [ratelimits.simple]
+  limit = 40
+  period = 60
+
+[[ratelimits]]
+name = "BOOK_LIMIT"          # booking attempts
+namespace_id = "7302"
+  [ratelimits.simple]
+  limit = 4
+  period = 60

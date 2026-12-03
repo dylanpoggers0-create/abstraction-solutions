@@ -17,12 +17,14 @@ import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TERSER = "terser@5.36.0"
 CSSO = "csso-cli@4.0.2"
-JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js", "motion.js"]
+JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js", "motion.js", "office-map.page.js", "book.page.js"]
 CSS = ["style.css",
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",
        "consult.page.css",
-       "guide.page.css",          # the plain-English guide pages (city, nonprofits, private AI, AI questions)
+       "guide.page.css",
+       "office-map.page.css",     # the office tour (office.html)
+       "book.page.css",           # the booking form on consult.html (#book)          # the plain-English guide pages (city, nonprofits, private AI, AI questions)
        "changelog.page.css",
        "dpa.page.css",
        "give.page.css",
