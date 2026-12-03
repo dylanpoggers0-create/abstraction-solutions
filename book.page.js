@@ -38,6 +38,8 @@
     const track = function (n) { if (typeof window.trackEvent === 'function') window.trackEvent(n); };
 
     // ---------- turn the form on only when the backend answers ----------
+    // no backend address yet (tools/set_booking_api.py fills it in): keep the email link and make no request
+    if (!API) return;
     api('/api/health').then(function (d) {
         if (!d.ok) return;
         form.hidden = false;

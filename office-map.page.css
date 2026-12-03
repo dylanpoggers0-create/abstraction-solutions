@@ -6,9 +6,20 @@
 
 /* ---------- placement and size: the whole building fits the screen ---------- */
 .office-map { --om-max-h: min(78vh, 720px); position: relative; margin: 56px auto; padding: 0 20px; max-width: 1240px; }
+.office-map[data-office-map] { min-height: 0; }   /* the place style.css kept for it is no longer needed */
 .office-map.om-full { --om-max-h: min(720px, calc(100svh - 228px)); margin: 0 auto; }
 .om-page { padding-top: 88px; }
 .office-map.om-in-main { --om-w: min(1100px, calc(100vw - 40px)); width: var(--om-w); max-width: none; margin: 40px 0 40px calc((100% - var(--om-w)) / 2); padding: 0; }
+/* inside a page's main text (services/automation.html): a lighter card, so it reads as something to try, not a dark block */
+.office-map.om-in-main { margin-top: 56px; margin-bottom: 56px; }
+.office-map.om-in-main .om-stage {
+    border-color: rgba(126, 233, 111, 0.38);
+    background-color: #0c1a12;
+    background-image: radial-gradient(70% 65% at 50% 56%, rgba(126, 233, 111, 0.2), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%);
+    box-shadow: 0 0 0 6px rgba(126, 233, 111, 0.05), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.office-map.om-in-main .om-svg { filter: brightness(1.32) saturate(1.05); }
+.office-map.om-in-main .om-intro .om-lede { color: #dfe7df; }
 .om-intro { max-width: 760px; margin: 0 auto 16px; text-align: center; }
 .om-intro h1, .om-intro h2 { margin: 0 0 6px; text-wrap: balance; }
 .office-map .om-intro h2 { color: #fff; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; letter-spacing: 0; text-transform: none; }
@@ -187,8 +198,8 @@
 /* the bottom sheet (phones): the script moves the card to <body> and adds .om-sheet */
 .om-card.om-sheet {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000;
-    max-height: 60vh; overflow-y: auto; overscroll-behavior: contain;
-    padding: 16px 18px calc(16px + env(safe-area-inset-bottom)); box-sizing: border-box;
+    max-height: min(80vh, max(60vh, 500px)); overflow-y: auto; overscroll-behavior: contain;   /* 60vh, a little taller on short phones */
+    padding: 14px 18px calc(12px + env(safe-area-inset-bottom)); box-sizing: border-box;
     border: 1px solid rgba(126, 233, 111, 0.3); border-bottom: 0; border-radius: 22px 22px 0 0;
     background-color: #070b08 !important;   /* some pages clear backgrounds on direct children of <body> */
     box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7); opacity: 1;

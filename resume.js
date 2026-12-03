@@ -9,7 +9,7 @@
     if (window.__resumeCarousel) return;
     window.__resumeCarousel = true;
 
-    const CONSULT = 'mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20by%20phone%2C%20or%20by%20Zoom%20%2F%20Google%20Meet%3F%0A';
+    const CONSULT = '/consult.html#book';
     const CLARIFIER = "The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.";
 
     // Each slide: a label, a heading, and blocks. A block is {title, meta, points[]} or {chips[]} or {lines[]}.
@@ -166,7 +166,7 @@
             inner.append(hint);
         } else if (s.end) {
             inner.append(el('h3', 'resume-big', s.title));
-            inner.append(el('p', 'resume-lead', 'I meet in person in Memphis and Gainesville, or by Zoom or Google Meet if you’re elsewhere. Email me what you’re working on.'));
+            inner.append(el('p', 'resume-lead', 'I meet in person in Memphis and Gainesville, or by Google Meet if you’re elsewhere. Email me what you’re working on.'));
             const a = el('a', 'pill primary', 'Request a free consultation'); a.href = CONSULT;
             const more = el('a', 'resume-more', 'See how I work'); more.href = new URL('consult.html', base).href;
             const row = el('div', 'resume-actions'); row.append(a, more);

@@ -39,7 +39,7 @@
         headingDepth: false,  // headings drift at their own depth while scrolling
         heroLean: false,      // the headline and hero photo lean with the cursor
         wordRise: false,      // headings and intro text rise in word by word
-        titleLoop: false,     // the title glitches again every few seconds (it still decodes once on load and on hover)
+        titleLoop: false,     // the title glitches again every few seconds (off; it still glitches on hover)
         wordSprinkle: false   // random words in paragraphs glitch now and then
     };
 
@@ -522,10 +522,10 @@
         function play() {
             // the title: letters rise in, the logo pops
             if (name) name.querySelectorAll('.af-ch').forEach(function (ch, i) {
-                ch.animate([
-                    { opacity: 0, transform: 'translateY(0.45em) rotate(4deg)', filter: 'blur(6px)' },
-                    { opacity: 1, transform: 'none', filter: 'blur(0)' }
-                ], { duration: 900, delay: 120 + i * 32, easing: OUT, fill: 'backwards' });
+                ch.animate([                                         // done within about 0.7 s, and readable from the first frame
+                    { opacity: 0.35, transform: 'translateY(0.18em)' },
+                    { opacity: 1, transform: 'none' }
+                ], { duration: 420, delay: i * 14, easing: OUT, fill: 'backwards' });
             });
             const logo = header && header.querySelector('img');
             if (logo && logo.animate) logo.animate([
@@ -810,10 +810,9 @@
 
             Promise.all([document.fonts.load('1em "Unbounded"'), GK.ready]).then(function () {
                 setTimeout(function () {
-                    lockWidths();
-                    round('decode');                                 // the first one always decodes
-                    if (FX.titleLoop) every();
-                }, 2300);                                            // after the letters have risen in
+                    lockWidths();                                    // no scramble on load: the name stays readable;
+                    if (FX.titleLoop) every();                       // later rounds (and hover) still glitch it
+                }, 1000);                                            // after the letters have risen in
                 let rt = null;
                 window.addEventListener('resize', function () {
                     clearTimeout(rt);

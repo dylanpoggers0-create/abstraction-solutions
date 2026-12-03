@@ -72,7 +72,8 @@
             }
         } catch (e) { status = null; }
         renderBar();
-        if (status && !status.before && !status.after && !get(SEEN)) setTimeout(offer, 1400);
+        // phones: never open over the first screen; the bar above the lessons offers it instead
+        if (status && !status.before && !status.after && !get(SEEN) && matchMedia('(min-width: 768px)').matches) setTimeout(offer, 1400);
     }
 
     function link(text, fn) { const b = el('button', 'qz-link', text); b.type = 'button'; b.addEventListener('click', fn); return b; }

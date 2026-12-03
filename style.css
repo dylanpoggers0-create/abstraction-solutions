@@ -218,8 +218,8 @@ body {
 }
 
 .close-btn {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid var(--nav-line);
     color: var(--text-muted);
@@ -374,6 +374,7 @@ section {
 }
 
 .pill {
+    display: inline-block;          /* an inline anchor's padding would overlap the line below it */
     background-color: black;
     color: white;
     border: 2px solid white;
@@ -386,6 +387,8 @@ section {
     text-decoration: none;
     transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), box-shadow 0.25s var(--ease-out), translate 0.2s var(--ease-out);
 }
+
+.pill[hidden] { display: none !important; }   /* the display above would otherwise beat the hidden attribute */
 
 .pill:hover {
     background-color: white;
@@ -573,8 +576,8 @@ footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
 }
-.site-footer li { margin-bottom: 4px !important; }
-.site-footer a { display: inline-block; padding: 4px 0; }
+.site-footer li { margin-bottom: 0 !important; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 0; box-sizing: border-box; }   /* a 40px tap target from padding */
 
 /* 18. Continuous corners (squircles) where the browser supports them; a normal rounded corner elsewhere.
    Squircle corners look tighter, so the radius goes up a bit to keep the same feel. */
@@ -656,8 +659,8 @@ kbd {
 /* 20. Services sub-pages: on phones an arrow under "Services" opens them inline; on computers ux.js shows a flyout */
 .side-links .has-sub { position: relative; display: flex; flex-direction: column; }
 .side-links .sub-toggle {
-    position: absolute; right: 4px; top: 6px;
-    width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer;
+    position: absolute; right: 0; top: 2px;
+    width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer;
 }
 .side-links .sub-toggle::after { content: "›"; font-size: 1.3rem; display: inline-block; transition: transform 0.2s ease; }
 .side-links .sub-toggle[aria-expanded=true]::after { transform: rotate(90deg); }
@@ -2625,8 +2628,9 @@ html.resume-open { overflow: hidden; }
     font-family: "Unbounded", "Schibsted Grotesk", sans-serif;
     font-size: clamp(2.1rem, 3.6vw, 3.1rem);
     font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    line-height: 1.2;               /* the capitals are taller than a 1.0 line box: it clipped the B of Build */
+    letter-spacing: 0;
+    font-synthesis: none;
     color: #f5f8f4;
     text-shadow: 0 0 22px rgba(245, 248, 244, 0.18);
     transition: color 0.5s ease, text-shadow 0.5s ease;
@@ -2636,6 +2640,14 @@ html.resume-open { overflow: hidden; }
 .ff-path-text { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.6; max-width: 34ch; }
 .ff-path-go { margin-top: auto; padding-top: 14px; color: var(--green); font-weight: bold; }
 .ff-paths-more { max-width: 1180px; margin: 18px auto 0; padding: 0 24px; color: var(--text-muted); font-size: 0.95rem; }
+/* text-heavy sections get a dark backing, so the background network never runs through the words */
+.quote, .ff-paths-band { position: relative; z-index: 0; }
+.quote::before, .ff-paths-band::before {
+    content: ""; position: absolute; inset: -32px 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0, 0, 0, 0.86) 45%, rgba(0, 0, 0, 0.6) 75%, rgba(0, 0, 0, 0) 100%);
+}
+.ff-paths-more { color: #c9d2ca; }
+.ff-paths-more a, .quote .quote-meta a, .quote .quote-note a { color: #9df48c; }
 .ff-paths-more a { color: var(--green); }
 @media (max-width: 860px) {
     .ff-paths { grid-template-columns: minmax(0, 1fr); }
@@ -2711,3 +2723,12 @@ input, textarea, select { caret-color: var(--green); }
     details[open]::details-content { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
+
+/* tap targets: stand-alone text links, summaries and small pills get at least 40px of height from padding */
+.ww-link { display: inline-flex; align-items: center; min-height: 40px; }
+details > summary { min-height: 40px; padding-block: 8px; box-sizing: border-box; }
+.pill.small { min-height: 40px; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 40px; }
+
+/* the office map's place is kept before its own styles load (office-map.page.js loads them near the map) */
+.office-map[data-office-map] { min-height: calc(min(min(78vh, 720px), (100vw - 40px) / 1.44) + 120px); }

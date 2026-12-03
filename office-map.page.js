@@ -22,7 +22,28 @@
     const MOVE_MS = 800;
     let uid = 0;
 
-    fetch(new URL('office-map.snippet.html', base).href, { credentials: 'same-origin' })
+    // Load lazily: the styles and the drawing are fetched only when a map comes within about a screen of view
+    // (office.html links the styles in its head, since its map is on the first screen).
+    function styles() {
+        if (document.querySelector('link[href*="office-map.page"]')) return Promise.resolve();
+        return new Promise(function (done) {
+            const l = document.createElement('link');
+            l.rel = 'stylesheet'; l.href = new URL('office-map.page.min.css', base).href;
+            l.onload = l.onerror = function () { done(); };
+            document.head.appendChild(l);
+        });
+    }
+    function near() {
+        if (!('IntersectionObserver' in window)) return Promise.resolve();
+        return new Promise(function (go) {
+            const io = new IntersectionObserver(function (es) {
+                if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); }
+            }, { rootMargin: '900px 0px' });
+            mounts.forEach(function (m) { io.observe(m); });
+        });
+    }
+
+    near().then(styles).then(function () { return fetch(new URL('office-map.snippet.html', base).href, { credentials: 'same-origin' }); })
         .then(function (r) { if (!r.ok) throw new Error('snippet ' + r.status); return r.text(); })
         .then(function (text) {
             const doc = new DOMParser().parseFromString(text, 'text/html');

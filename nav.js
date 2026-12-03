@@ -192,6 +192,19 @@ function fillNewsletters() {
         });
     });
 }
+// Spanish pages (/es/): Spanish labels; Home and Work With Me go to the Spanish pages, everything else stays on the
+// English page (marked "en inglés"). Hrefs still start from the site root (BASE), so nothing resolves under /es/.
+const IS_ES = /^\/es(\/|$)/.test(location.pathname);
+if (IS_ES) {
+    const ES = {
+        home: ['Inicio', 'es/'], consult: ['Trabaje conmigo', 'es/consult.html'], contact: ['Contacto', 'es/#contacto'],
+        services: ['Servicios (en inglés)'], office: ['Recorrido por la oficina (en inglés)'], about: ['Sobre nosotros (en inglés)'],
+        order: ['Pedidos (en inglés)'], privacy: ['Política de privacidad (en inglés)'], returns: ['Devoluciones y reembolsos (en inglés)'],
+        terms: ['Términos del servicio (en inglés)'], dpa: ['Tratamiento de datos (en inglés)']
+    };
+    PAGES.forEach(function (p) { const t = ES[p.id]; if (t) { p.label = t[0]; if (t[1]) p.href = t[1]; } });
+}
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillNewsletters);
 else fillNewsletters();
 
@@ -372,21 +385,6 @@ window.uxReady.catch(function () {});
 })();
 fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () {});
 
-/* Quote promo lines (<p class="promo-line" data-promo-until="...">).
-   Delete this function, or delete those paragraphs, to remove the promo early.
-   data-promo-until is the first moment it should disappear: start of Saturday,
-   November 14, 2026, America/Chicago (CST, UTC-6). */
-(function () {
-    function applyPromo() {
-        document.querySelectorAll('[data-promo-until]').forEach(function (el) {
-            var end = Date.parse(el.getAttribute('data-promo-until'));
-            if (!end || Date.now() >= end) el.remove();
-        });
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyPromo);
-    else applyPromo();
-})();
-
 /* ---------------------------------------------------------
    SITE FOOTER
    Fills in the <footer> on every page (or adds one if a page has none),
@@ -402,7 +400,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
         '.site-footer p{margin:10px 0 0;max-width:280px;line-height:1.5}' +
         '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.85rem;font-weight:700;letter-spacing:0}' +
         '.site-footer ul{list-style:none;margin:0;padding:0}' +
-        '.site-footer li{margin:0 0 8px}' +
+        '.site-footer li{margin:0}' +
         '.site-footer .f-explore{columns:2;column-gap:32px}' +
         '.site-footer .f-explore li{break-inside:avoid}' +
         '.site-footer .f-legal{margin-top:22px}' +
@@ -453,6 +451,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
                 '<li><a href="https://www.instagram.com/abstraction.solutions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>@abstraction.solutions</a></li>' +
                 '<li><a href="https://www.tiktok.com/@abstraction.soluti" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.6 4.3 5 4.5"/></svg>@abstraction.soluti</a></li>' +
                 '<li><a href="https://www.linkedin.com/company/abstraction-solutions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/><path d="M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a></li>' +
+                '<li><a href="https://www.linkedin.com/in/dylan-pogue-5543a840a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/><path d="M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg>Dylan on LinkedIn</a></li>' +
             '</ul>' +
             '<h2 class="f-h f-legal">Legal</h2><ul>' +
                 link('privacy.html', 'Privacy Policy') + link('returns.html', 'Returns &amp; Refunds') +
@@ -695,10 +694,14 @@ const CHAT_ON = true;
         '.chat-chip:hover{border-color:var(--green,#7ee96f);color:#fff}' +
         // PHONES: the chat opens as its own full screen (like a messaging app) instead of a small floating panel,
         // and the button shrinks to a round icon so it doesn't cover the page
-        '@media(max-width:600px){' +
-            '.chat-btn{right:14px;bottom:14px;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}' +
+        // TABLETS AND PHONES: a small round icon in the corner, and room under the page so the last lines never sit beneath it
+        '@media(max-width:1100px){' +
+            '.chat-btn{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}' +
             '.chat-btn .chat-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
             '.chat-btn>svg{width:24px;height:24px}' +
+            'body{padding-bottom:76px}' +
+        '}' +
+        '@media(max-width:600px){' +
             '.chat-box{inset:0;right:0;bottom:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;' +
                 'border:0;border-radius:0;z-index:400}' +
             '.chat-head{padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));touch-action:none}' +

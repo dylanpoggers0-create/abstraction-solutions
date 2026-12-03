@@ -131,9 +131,9 @@ video {
     color: var(--text-muted, #9aa69c);
 }
 
-.home-quote-dots { display: flex; justify-content: center; gap: 2px; margin-top: 22px; }
+.home-quote-dots { display: flex; justify-content: center; gap: 0; margin-top: 16px; }
 .home-quote-dots button {
-    width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+    width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer;   /* 40px tap target */
     display: grid; place-items: center;
 }
 .home-quote-dots button::before {

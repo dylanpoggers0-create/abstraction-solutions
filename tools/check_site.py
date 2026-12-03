@@ -87,6 +87,41 @@ for src in ["style.css", "nav.js", "ux.js", "float.js", "feel.js", "gideon.js", 
     if ("src:" + want) not in first:
         print(f"note: {rel(mn)} is older than {src} (GitHub rebuilds it after the push; or run python3 tools/minify.py)")
 
+# Lesson videos: every <video controls> on an AI Education page must be in the quote engine's video registry
+# (quote-engine/education_videos.json: title, seconds, topics). That one entry is what pays its coins (rounded up to the
+# next 30 s: up to 30 s = 5, 31-60 s = 10, longer = 15, once, at 100% watched) and feeds the recommendations, so adding
+# a video needs no per-video code. The registry is read from a quote-engine checkout next to this repo (or
+# QUOTE_ENGINE_DIR), otherwise from the live /api/rewards/config; with neither, the check is skipped with a note.
+def video_registry():
+    for d in [os.environ.get("QUOTE_ENGINE_DIR"), os.path.join(ROOT, "..", "quote-engine")]:
+        f = d and os.path.join(d, "education_videos.json")
+        if f and os.path.exists(f):
+            return {k: v.get("seconds") for k, v in json.load(open(f, encoding="utf-8"))["videos"].items()}, rel(f)
+    try:
+        import urllib.request
+        with urllib.request.urlopen("https://abstraction-quote-engine.onrender.com/api/rewards/config", timeout=20) as r:
+            coins = json.load(r).get("video_coins") or {}
+        return {k: (30 if c else None) for k, c in coins.items()}, "the live /api/rewards/config"
+    except Exception:
+        return None, None
+_reg, _where = video_registry()
+_lessons = []
+for _dp, _ds, _fs in os.walk(os.path.join(ROOT, "services")):
+    for _f in _fs:
+        if _f.startswith("education") and _f.endswith(".html"):
+            _p = os.path.join(_dp, _f)
+            for _n, _l in enumerate(open(_p, encoding="utf-8"), 1):
+                for _m in re.finditer(r"<video\b[^>]*\bcontrols\b[^>]*>", _l):
+                    _id = re.search(r'data-video-id="([^"]+)"', _m.group(0))
+                    if not _id: bad(_p, _n, "lesson video without data-video-id: it can't earn coins or be recommended")
+                    else: _lessons.append((_p, _n, _id.group(1)))
+if _reg is None:
+    print("note: video registry not reachable (no quote-engine checkout, no network): lesson video check skipped")
+else:
+    for _p, _n, _id in _lessons:
+        if _id not in _reg: bad(_p, _n, f'video "{_id}" is not in the video registry ({_where}): add it with its seconds')
+        elif not _reg[_id] or float(_reg[_id]) <= 0: bad(_p, _n, f'video "{_id}" has no duration in the video registry ({_where})')
+
 if problems:
     print("\n".join(problems)); print(f"\n{len(problems)} problem(s) found.")
     if summary: open(summary, "a").write("## Site checks failed\n\n" + "\n".join(f"- `{p}`" for p in problems) + "\n")
