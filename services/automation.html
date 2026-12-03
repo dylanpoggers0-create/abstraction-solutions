@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="detail.page.min.css">
     <!-- FAQ drop-downs (shared with the guide pages) -->
     <link rel="stylesheet" href="../guide.page.min.css">
+    <!-- The office tour component -->
+    <link rel="stylesheet" href="../office-map.page.min.css">
     <!-- Questions people ask, for search engines and AI search (data only, never run) -->
     <script type="application/ld+json">
 {
@@ -90,6 +92,15 @@
             automate the tasks you consider simply <strong>busy work</strong>. This can include responding to emails,
             cleaning up data, or computing complex back-office metrics. We engineer <strong>lightweight, custom AI and
             data tools</strong> that transform your daily manual overhead into <strong>reliable, automated systems</strong>.</p>
+
+        <!-- THE OFFICE TOUR (shared component: ../office-map.page.js fills it from ../office-map.snippet.html) -->
+        <section class="office-map om-in-main" id="office" data-office-map data-af-skip aria-labelledby="omEmbedTitle">
+            <div class="om-intro">
+                <h2 id="omEmbedTitle">Click a room. See what AI can take off its plate.</h2>
+                <p class="om-lede">Six everyday jobs and the tools that help. <a href="/office.html">Full tour</a></p>
+            </div>
+            <noscript><p class="om-lede"><a href="/office.html">Take the office tour</a></p></noscript>
+        </section>
 
         <hr class="divider">
 
@@ -221,5 +232,6 @@
     <footer>© 2026 Abstraction Solutions</footer>
 
     <noscript><nav class="nojs-foot" aria-label="Footer" style="padding:16px 24px 32px;text-align:center;font-size:.9rem"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a> · <a href="tel:+19012037209">(901) 203-7209</a></nav></noscript>
+    <script src="../office-map.page.min.js"></script>
 </body>
 </html>

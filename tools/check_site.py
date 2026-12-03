@@ -49,7 +49,8 @@ for dirpath, dirs, files in os.walk(ROOT):
             except Exception as e: bad(path, 1, f"invalid JSON: {e}")
         elif name.endswith(".html"):
             page = Page(path); page.feed(open(path, encoding="utf-8").read())
-            if rel(path).count(os.sep) == 0 or not rel(path).startswith(("videos", "tools")):
+            # *.snippet.html are fragments fetched into a page (e.g. the office tour): the page's own CSP covers them
+            if (rel(path).count(os.sep) == 0 or not rel(path).startswith(("videos", "tools"))) and not name.endswith(".snippet.html"):
                 if page.csp is None: bad(path, 1, "no Content-Security-Policy meta tag")
             ss = (page.csp or "").split("script-src")[1].split(";")[0] if page.csp and "script-src" in page.csp else ""
             if page.csp is not None and "'unsafe-inline'" in ss:
