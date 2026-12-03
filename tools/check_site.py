@@ -122,6 +122,12 @@ else:
         if _id not in _reg: bad(_p, _n, f'video "{_id}" is not in the video registry ({_where}): add it with its seconds')
         elif not _reg[_id] or float(_reg[_id]) <= 0: bad(_p, _n, f'video "{_id}" has no duration in the video registry ({_where})')
 
+# Shared blocks (tools/blocks.py): every page's copy must match the one definition
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import blocks as _blocks
+for _f, _msg in _blocks.check():
+    bad(_f, 1, _msg)
+
 if problems:
     print("\n".join(problems)); print(f"\n{len(problems)} problem(s) found.")
     if summary: open(summary, "a").write("## Site checks failed\n\n" + "\n".join(f"- `{p}`" for p in problems) + "\n")

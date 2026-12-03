@@ -1,4 +1,4 @@
-// Local stand-in for the deployed Worker: runs the real Worker code on http://localhost:8787 with FAKE Google and Zoom
+// Local stand-in for the deployed Worker: runs the real Worker code on http://localhost:8787 with FAKE Google
 // services (test/fakes.mjs), so the booking form on a local copy of the site can be tried end to end. No real accounts.
 //   node test/dev-server.mjs        then open http://localhost:8787/consult.html#book (it serves the site too)
 import http from 'node:http';
@@ -19,7 +19,9 @@ for (const s of candidateStarts(now, now + 14 * 86400000, now)) {
     const c = centralParts(s);
     if (c.time === '09:00' && c.weekday >= 1 && c.weekday <= 5) state.busy.push({ start: new Date(s).toISOString(), end: new Date(s + 3600000).toISOString() });
 }
-const env = { ...TEST_ENV, ALLOWED_ORIGINS: 'http://localhost:8787,http://127.0.0.1:8787' };
+const env = { ...TEST_ENV, ALLOWED_ORIGINS: 'http://localhost:8787,http://127.0.0.1:8787,http://localhost:8788' };
+if (process.env.NO_MAPS) env.GOOGLE_MAPS_KEY = '';     // NO_MAPS=1 npm run dev: try the form without a Maps key
+const PORT = Number(process.env.PORT || 8787);
 
 http.createServer(async (req, res) => {
     // the site itself (same origin as the API, like the page CSP's 'self')
@@ -33,9 +35,9 @@ http.createServer(async (req, res) => {
     const chunks = []; for await (const c of req) chunks.push(c);
     const body = chunks.length ? Buffer.concat(chunks) : undefined;
     // in production the site and the Worker are on different origins, so browsers always send Origin; same-origin GETs here don't
-    const headers = { ...req.headers }; if (!headers.origin) headers.origin = 'http://localhost:8787';
-    const r = await worker.fetch(new Request('http://localhost:8787' + req.url, { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body }), env);
+    const headers = { ...req.headers }; if (!headers.origin) headers.origin = `http://localhost:${PORT}`;
+    const r = await worker.fetch(new Request(`http://localhost:${PORT}` + req.url, { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body }), env);
     res.writeHead(r.status, Object.fromEntries(r.headers));
     res.end(Buffer.from(await r.arrayBuffer()));
     if (req.url.startsWith('/api/book') && req.method === 'POST') console.log('booking:', r.status, 'events on the fake calendar:', state.events.length);
-}).listen(8787, () => console.log('Site + fake booking backend on http://localhost:8787/consult.html#book (fake Google + Zoom)'));
+}).listen(PORT, () => console.log('Site + fake booking backend on http://localhost:8787/consult.html#book (fake Google, fake email endpoint)'));

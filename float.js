@@ -39,7 +39,8 @@
         headingDepth: false,  // headings drift at their own depth while scrolling
         heroLean: false,      // the headline and hero photo lean with the cursor
         wordRise: false,      // headings and intro text rise in word by word
-        titleLoop: false,     // the title glitches again every few seconds (off; it still glitches on hover)
+        titleGlitch: false,   // the title scrambles through other typefaces on hover (off: the name always reads cleanly)
+        titleLoop: false,     // ...and again every few seconds (needs titleGlitch)
         wordSprinkle: false   // random words in paragraphs glitch now and then
     };
 
@@ -677,7 +678,7 @@
         })();
         window.ASGlitch = GK;
         window.dispatchEvent(new Event('as-glitch-ready'));
-        if (name) glitch(name);
+        if (name && FX.titleGlitch) glitch(name);
         sprinkle();
 
         /* ---------- 8. words around the page glitch now and then ----------

@@ -1,5 +1,6 @@
 import { centralToUtcMs } from '../src/rules.js';
-// Stand-ins for Google (Places, Geocoding, Static Maps, OAuth, Calendar) and Zoom, so the Worker can be tested and
+// Stand-ins for Google (Places, Geocoding, Static Maps, OAuth, Calendar with Meet) and the quote engine's email endpoint,
+// so the Worker can be tested and
 // the form can be tried locally with no real accounts. Nothing here talks to the network.
 export const PLACES = {
     'place_memphis_germantown_0001': { address: '2290 S Germantown Rd, Germantown, TN 38138, USA', lat: 35.0868, lng: -89.8101 },
@@ -12,7 +13,7 @@ export function makeFakes(state) {
     state.calls = state.calls || [];
     state.events = state.events || [];
     state.busy = state.busy || [];
-    state.zoomMeetings = state.zoomMeetings || [];
+    state.notified = state.notified || [];
     const ok = (d, ct = 'application/json') => new Response(ct === 'application/json' ? JSON.stringify(d) : d, { status: 200, headers: { 'content-type': ct } });
 
     return async function fakeFetch(input, init = {}) {
@@ -51,23 +52,28 @@ export function makeFakes(state) {
         if (url.host === 'www.googleapis.com' && url.pathname.startsWith('/calendar/v3/calendars/') && method === 'POST') {
             if (state.calendarFail) return new Response('{}', { status: 500 });
             const ev = JSON.parse(body);
+            if (ev.id && state.events.some(e => e.id === ev.id)) return new Response('{"error":{"code":409}}', { status: 409 });   // id already used
             const toUtc = (dt) => centralToUtcMs(dt.dateTime.slice(0, 10), dt.dateTime.slice(11, 16), dt.timeZone);
-            ev.id = 'evt' + (state.events.length + 1);
+            ev.id = ev.id || 'evt' + (state.events.length + 1);
+            ev.htmlLink = 'https://calendar.google.com/event?eid=' + ev.id;
             ev._sendUpdates = url.searchParams.get('sendUpdates');
+            ev._conferenceVersion = url.searchParams.get('conferenceDataVersion');
+            if (ev.conferenceData && ev.conferenceData.createRequest && ev._conferenceVersion === '1')
+                ev.hangoutLink = 'https://meet.google.com/abc-defg-' + String(state.events.length).padStart(3, '0');
             ev._start = new Date(toUtc(ev.start)).toISOString(); ev._end = new Date(toUtc(ev.end)).toISOString();
             state.events.push(ev);
             if (state.onInsert) state.onInsert(ev);
             return ok(ev);
         }
-        if (url.host === 'zoom.us' && url.pathname === '/oauth/token') return state.zoomFail === 'auth' ? new Response('{}', { status: 401 }) : ok({ access_token: 'fake-zoom-token' });
-        if (url.host === 'api.zoom.us' && url.pathname === '/v2/users/me/meetings') {
-            if (state.zoomFail === 'create') return new Response('{}', { status: 400 });
-            const m = { id: 900000 + state.zoomMeetings.length, join_url: `https://us02web.zoom.us/j/9000000${state.zoomMeetings.length}?pwd=fake` };
-            state.zoomMeetings.push({ ...m, request: JSON.parse(body) });
-            return ok(m);
+        if (url.host === 'www.googleapis.com' && url.pathname.startsWith('/calendar/v3/calendars/') && method === 'GET') {
+            const id = decodeURIComponent(url.pathname.split('/events/')[1] || '');
+            const ev = state.events.find(e => e.id === id);
+            return ev ? ok(ev) : new Response('{}', { status: 404 });
         }
-        if (url.host === 'api.zoom.us' && url.pathname.startsWith('/v2/meetings/') && method === 'DELETE') {
-            state.zoomDeleted = (state.zoomDeleted || 0) + 1; return new Response(null, { status: 204 });
+        if (url.host === 'quote.example' && url.pathname === '/booking/notify') {
+            const h = init.headers || {};
+            state.notified.push({ secret: h['x-booking-secret'], body: JSON.parse(body) });
+            return state.notifyFail ? new Response('{}', { status: 500 }) : ok({ ok: true });
         }
         throw new Error('Unexpected network call in a test: ' + url.href);
     };
@@ -77,7 +83,7 @@ export const TEST_ENV = {
     ALLOWED_ORIGINS: 'https://abstraction-solutions.com,http://localhost:8765',
     CALENDAR_ID: 'primary',
     GOOGLE_MAPS_KEY: 'test-maps-key', GOOGLE_CLIENT_ID: 'test-client', GOOGLE_CLIENT_SECRET: 'test-secret-value', GOOGLE_REFRESH_TOKEN: 'test-refresh',
-    ZOOM_ACCOUNT_ID: 'test-account', ZOOM_CLIENT_ID: 'test-zoom-client', ZOOM_CLIENT_SECRET: 'test-zoom-secret',
+    NOTIFY_URL: 'https://quote.example/booking/notify', NOTIFY_SECRET: 'test-notify-secret-0123456789',
     SIGNING_SECRET: 'test-signing-secret-0123456789abcdef',
     RATE_FALLBACK: 'off'   // the tests check the rate limits through the binding instead
 };

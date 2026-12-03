@@ -167,7 +167,7 @@
         } else if (s.end) {
             inner.append(el('h3', 'resume-big', s.title));
             inner.append(el('p', 'resume-lead', 'I meet in person in Memphis and Gainesville, or by Google Meet if you’re elsewhere. Email me what you’re working on.'));
-            const a = el('a', 'pill primary', 'Request a free consultation'); a.href = CONSULT;
+            const a = el('a', 'pill primary', 'Book a free consultation'); a.href = CONSULT;
             const more = el('a', 'resume-more', 'See how I work'); more.href = new URL('consult.html', base).href;
             const row = el('div', 'resume-actions'); row.append(a, more);
             inner.append(row, el('p', 'ff-clarifier', CLARIFIER));

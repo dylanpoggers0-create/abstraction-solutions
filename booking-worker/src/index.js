@@ -1,10 +1,12 @@
 // Abstraction Solutions booking backend (Cloudflare Worker).
 // The site is static with a strict CSP, so every outside call happens here: address suggestions and lookup (Google Places),
 // the satellite preview (Google Static Maps, proxied so no key reaches the browser), availability (Google Calendar freebusy),
-// the Zoom meeting (Zoom Server-to-Server OAuth) and the calendar event (Google Calendar, invite sent to the visitor).
+// and the calendar event (Google Calendar, invite sent to the visitor; remote meetings get a Google Meet link from Calendar).
+// Without a Maps key the form still works: no suggestions or satellite picture, and the visitor says whether they're in an
+// in-person area. After the event is made, the quote engine emails the visitor and Dylan (POST /booking/notify).
 // Secrets live only in Worker environment variables (see README.md). Nothing secret is in this file.
 import {
-    TZ, MEETING_MINUTES, LOOKAHEAD_DAYS, areaFor, centralToUtcMs, centralParts, labelCentral,
+    TZ, MEETING_MINUTES, LOOKAHEAD_DAYS, AREAS, areaFor, centralToUtcMs, centralParts, labelCentral,
     isAllowedStart, candidateStarts, overlapsBusy, nearestOpen, checkBooking
 } from './rules.js';
 
@@ -128,37 +130,41 @@ async function busyBetween(env, token, fromMs, toMs) {
     return c.busy || [];
 }
 
+// The event's id comes from the form's request id, so a retried request can't make a second event: Calendar answers 409
+// and the existing event is returned instead. Remote meetings ask Calendar for a Google Meet link (conferenceDataVersion=1).
 async function insertEvent(env, token, ev) {
     const cal = encodeURIComponent(env.CALENDAR_ID || 'primary');
-    const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${cal}/events?sendUpdates=all`, {
+    const base = `https://www.googleapis.com/calendar/v3/calendars/${cal}/events`;
+    const r = await fetch(`${base}?sendUpdates=all&conferenceDataVersion=1`, {
         method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(ev)
     });
+    if (r.status === 409 && ev.id) {
+        const g = await fetch(`${base}/${encodeURIComponent(ev.id)}?conferenceDataVersion=1`, { headers: { authorization: 'Bearer ' + token } });
+        if (g.ok) return { ...(await g.json()), _existing: true };
+    }
     if (!r.ok) throw Object.assign(new Error('calendar insert ' + r.status), { status: 502 });
     return r.json();
 }
+function meetLink(event) {
+    if (event.hangoutLink) return event.hangoutLink;
+    const ep = ((event.conferenceData || {}).entryPoints || []).find(e => e.entryPointType === 'video');
+    return ep ? ep.uri : null;
+}
+async function sha256hex(s) {
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
+}
 
-// ---------- Zoom (Server-to-Server OAuth) ----------
-async function zoomToken(env) {
-    const r = await fetch('https://zoom.us/oauth/token?grant_type=account_credentials&account_id=' + encodeURIComponent(env.ZOOM_ACCOUNT_ID), {
-        method: 'POST', headers: { authorization: 'Basic ' + btoa(env.ZOOM_CLIENT_ID + ':' + env.ZOOM_CLIENT_SECRET) }
-    });
-    if (!r.ok) throw Object.assign(new Error('zoom auth ' + r.status), { status: 502 });
-    return (await r.json()).access_token;
-}
-async function createZoom(env, token, topic, startMs) {
-    const r = await fetch('https://api.zoom.us/v2/users/me/meetings', {
-        method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
-        body: JSON.stringify({ topic: topic.slice(0, 190), type: 2, start_time: new Date(startMs).toISOString().replace(/\.\d{3}Z$/, 'Z'),
-                               duration: MEETING_MINUTES, timezone: TZ,
-                               settings: { join_before_host: false, waiting_room: true, mute_upon_entry: false } })
-    });
-    if (!r.ok) throw Object.assign(new Error('zoom create ' + r.status), { status: 502 });
-    const d = await r.json();
-    if (!d.join_url) throw Object.assign(new Error('zoom no link'), { status: 502 });
-    return { id: d.id, joinUrl: d.join_url };
-}
-async function deleteZoom(env, token, id) {
-    try { await fetch('https://api.zoom.us/v2/meetings/' + encodeURIComponent(id), { method: 'DELETE', headers: { authorization: 'Bearer ' + token } }); } catch { /* best effort */ }
+// ---------- emails (sent by the quote engine on Render, which already sends the site's emails) ----------
+async function notify(env, payload) {
+    if (!env.NOTIFY_URL || !env.NOTIFY_SECRET) { console.warn('booking emails not set up (NOTIFY_URL / NOTIFY_SECRET)'); return false; }
+    try {
+        const r = await fetch(env.NOTIFY_URL, {
+            method: 'POST', headers: { 'content-type': 'application/json', 'x-booking-secret': env.NOTIFY_SECRET }, body: JSON.stringify(payload)
+        });
+        if (!r.ok) console.error('booking emails failed: ' + r.status);
+        return r.ok;
+    } catch (e) { console.error('booking emails failed: ' + e.message); return false; }
 }
 
 // ---------- routes ----------
@@ -174,13 +180,16 @@ async function availability(env, startMs, now) {
     return { allowed, free, suggestions: free ? [] : nearestOpen(startMs, candidates, busy, 5).map(slotView) };
 }
 
-async function book(env, req, url, now) {
+async function book(env, req, url, now, ctx) {
     const body = await readJson(req);
     const { ok, errors, v } = checkBooking(body);
     if (v.honeypot) return json({ ok: true, booked: false }, 200);          // a bot filled the hidden field: say nothing useful
     const opened = Number(body.openedAt || 0);
     if (opened && now - opened < 4000) return json({ ok: false, error: 'Please take a moment to check the form, then try again.' }, 429);
-    if (!ok) return json({ ok: false, errors }, 422);
+    const maps = !!env.GOOGLE_MAPS_KEY;
+    if (ok && maps && !v.confirmed) errors.address = 'Please confirm the place on the map.';
+    if (ok && !maps && !v.areaAnswer) errors.address = 'Please say whether you are in the Memphis or Gainesville area.';
+    if (Object.keys(errors).length) return json({ ok: false, errors }, 422);
 
     const startMs = Date.parse(v.start);
     if (!isAllowedStart(startMs, now)) {
@@ -188,71 +197,87 @@ async function book(env, req, url, now) {
         return json({ ok: false, reason: 'not_allowed', suggestions: a.suggestions }, 409);
     }
 
-    // Find the place again here: the form's own claim about where it is (or whether it's in range) isn't trusted
-    let place = v.placeId ? await placeById(env, v.placeId) : null;
-    if (!place) place = await geocode(env, v.address);
-    if (!place) return json({ ok: false, errors: { address: "I couldn't find that address. Please check it and try again." } }, 422);
-    const area = areaFor(place.lat, place.lng);
-    const mode = area && v.mode === 'in_person' ? 'in_person' : 'zoom';     // outside both areas: always Zoom
+    // Where: with Maps, the place is found again here (the form's own claim isn't trusted); without it, the visitor's answer
+    let place, area;
+    if (maps) {
+        place = v.placeId ? await placeById(env, v.placeId) : null;
+        if (!place) place = await geocode(env, v.address);
+        if (!place) return json({ ok: false, errors: { address: "I couldn't find that address. Please check it and try again." } }, 422);
+        area = areaFor(place.lat, place.lng);
+    } else {
+        place = { address: v.address };
+        const a = AREAS.find(x => x.name.toLowerCase() === v.areaAnswer);
+        area = a ? { name: a.name } : null;
+    }
+    const mode = area && v.mode === 'in_person' ? 'in_person' : 'meet';     // outside both areas: always Google Meet
 
     const gToken = await googleToken(env);
-    const recheck = async () => {
-        const busy = await busyBetween(env, gToken, startMs - 3600000, startMs + 2 * 3600000);
-        return !overlapsBusy(startMs, busy);
-    };
-    const taken = async () => {
-        const a = await availability(env, startMs, now);
-        return json({ ok: false, reason: 'taken', suggestions: a.suggestions }, 409);
-    };
-    if (!(await recheck())) return taken();
-
-    let zoom = null, zToken = null;
-    if (mode === 'zoom') {
-        try {
-            zToken = await zoomToken(env);
-            zoom = await createZoom(env, zToken, `Free consultation: ${v.name} (${v.org})`, startMs);
-        } catch {
-            return json({ ok: false, reason: 'zoom_failed', error: "I couldn't set up the Zoom meeting just now, so nothing was booked. Please try again, or email me instead." }, 502);
-        }
-        if (!(await recheck())) { await deleteZoom(env, zToken, zoom.id); return taken(); }   // checked again right before the insert
+    const busy = await busyBetween(env, gToken, startMs - 3600000, startMs + 2 * 3600000);
+    const requestId = v.requestId || await sha256hex(v.email + '|' + v.start);
+    const eventId = 'bk' + (await sha256hex('booking|' + requestId)).slice(0, 40);   // Calendar ids: a-v and 0-9 only
+    if (overlapsBusy(startMs, busy)) {
+        // a retry of a booking that already went through finds its own event: answer as booked, not "taken"
+        const mine = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(env.CALENDAR_ID || 'primary')}/events/${eventId}?conferenceDataVersion=1`,
+            { headers: { authorization: 'Bearer ' + gToken } });
+        if (!mine.ok) { const a = await availability(env, startMs, now); return json({ ok: false, reason: 'taken', suggestions: a.suggestions }, 409); }
+        const ev = await mine.json();
+        return booked(ev, startMs, (ev.extendedProperties || {}).private ? ev.extendedProperties.private.mode || mode : mode, place, area, true);
     }
 
-    const where = mode === 'zoom' ? zoom.joinUrl : place.address;
     const lines = [
         `Free consultation booked on abstraction-solutions.com`,
         ``,
-        `Name: ${v.name}`, `Email: ${v.email}`, `Organization: ${v.org}`,
-        `Meeting: ${mode === 'zoom' ? 'Zoom' : 'In person'}`,
-        mode === 'zoom' ? `Zoom link: ${zoom.joinUrl}` : `Address: ${place.address}`,
-        mode === 'zoom' ? `Their address: ${place.address}${area ? ` (in the ${area.name} area)` : ' (outside the in-person areas)'}` : '',
+        `Name: ${v.name}`, `Email: ${v.email}`, v.phone ? `Phone: ${v.phone}` : '', `Organization: ${v.org}`,
+        `Nonprofit: ${v.nonprofit ? 'yes' : 'no'}`,
+        `Meeting: ${mode === 'meet' ? 'Google Meet (link in this invite)' : 'In person'}`,
+        mode === 'meet' ? `Their address or city: ${place.address}${area ? ` (in the ${area.name} area)` : ' (outside the in-person areas)'}` : `Address: ${place.address}`,
         v.note ? `Note: ${v.note}` : '',
         ``, `What they need:`, v.need, ``,
-        `The visit is free. Designing solutions around their workflows is billed by the hour; send the rate by email before it starts.`
+        `The visit is free. Designing solutions around their workflows is billed by the hour; send the rate by email before it starts.`,
+        `Questions or a new time: (901) 203-7209 or dylanpogue@abstraction-solutions.com`
     ].filter((l, i, a) => l !== '' || a[i - 1] !== '');
     const endMs = startMs + MEETING_MINUTES * 60000;
     const c = centralParts(startMs), e = centralParts(endMs);
+    const ev = {
+        id: eventId,
+        summary: `Free consultation: ${v.name} (${v.org})`,
+        location: mode === 'meet' ? 'Google Meet' : place.address,
+        description: lines.join('\n'),
+        start: { dateTime: `${c.date}T${c.time}:00`, timeZone: TZ },
+        end: { dateTime: `${e.date}T${e.time}:00`, timeZone: TZ },
+        attendees: [{ email: v.email, displayName: v.name }],
+        reminders: { useDefault: true },
+        extendedProperties: { private: { bookedVia: 'website', mode } }
+    };
+    if (mode === 'meet') ev.conferenceData = { createRequest: { requestId: eventId, conferenceSolutionKey: { type: 'hangoutsMeet' } } };
     let event;
     try {
-        event = await insertEvent(env, gToken, {
-            summary: `Free consultation: ${v.name} (${v.org})`,
-            location: where,
-            description: lines.join('\n'),
-            start: { dateTime: `${c.date}T${c.time}:00`, timeZone: TZ },
-            end: { dateTime: `${e.date}T${e.time}:00`, timeZone: TZ },
-            attendees: [{ email: v.email, displayName: v.name }],
-            reminders: { useDefault: true },
-            extendedProperties: { private: { bookedVia: 'website', mode } }
-        });
+        event = await insertEvent(env, gToken, ev);
     } catch {
-        if (zoom) await deleteZoom(env, zToken, zoom.id);
         return json({ ok: false, reason: 'calendar_failed', error: "I couldn't add this to my calendar just now, so nothing was booked. Please try again, or email me instead." }, 502);
     }
-    return json({ ok: true, booked: true, eventId: event.id, start: new Date(startMs).toISOString(), end: new Date(endMs).toISOString(),
-                  central: labelCentral(startMs), mode, address: place.address, joinUrl: zoom ? zoom.joinUrl : null, area: area ? area.name : null }, 200);
+    const res = booked(event, startMs, mode, place, area, !!event._existing);
+    if (!event._existing) {
+        // only once the event exists; a failed email never undoes the booking (it's logged)
+        const joinUrl = meetLink(event);
+        const job = notify(env, {
+            eventId: event.id, eventLink: event.htmlLink || null, start: new Date(startMs).toISOString(), end: new Date(endMs).toISOString(),
+            central: labelCentral(startMs), mode, joinUrl, address: place.address, area: area ? area.name : null,
+            name: v.name, email: v.email, phone: v.phone, org: v.org, nonprofit: v.nonprofit, need: v.need, note: v.note
+        });
+        if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job); else await job;
+    }
+    return res;
+}
+function booked(event, startMs, mode, place, area, again) {
+    return json({ ok: true, booked: true, again: !!again, eventId: event.id, start: new Date(startMs).toISOString(),
+                  end: new Date(startMs + MEETING_MINUTES * 60000).toISOString(), central: labelCentral(startMs), mode,
+                  address: place.address, joinUrl: mode === 'meet' ? meetLink(event) : null, area: area ? area.name : null,
+                  phone: '(901) 203-7209' }, 200);
 }
 
 export default {
-    async fetch(req, env) {
+    async fetch(req, env, ctx) {
         const url = new URL(req.url);
         const ip = req.headers.get('cf-connecting-ip') || 'local';
         const now = Date.now();
@@ -260,6 +285,7 @@ export default {
         // The satellite picture is loaded by an <img>, which sends no Origin: it's protected by a signed, expiring link instead
         if (url.pathname === '/api/satellite' && req.method === 'GET') {
             const lat = url.searchParams.get('lat') || '', lng = url.searchParams.get('lng') || '', exp = url.searchParams.get('exp') || '', sig = url.searchParams.get('sig') || '';
+            if (!env.GOOGLE_MAPS_KEY) return new Response('Not found', { status: 404 });
             if (!/^-?\d{1,2}\.\d{6}$/.test(lat) || !/^-?\d{1,3}\.\d{6}$/.test(lng) || !/^\d{10}$/.test(exp) || Number(exp) * 1000 < now) return new Response('Not found', { status: 404 });
             if (!safeEqual(await hmac(env, `${lat},${lng},${exp}`), sig)) return new Response('Not found', { status: 404 });
             if (await limited(env, 'LOOKUP_LIMIT', 'img:' + ip)) return new Response('Too many requests', { status: 429 });
@@ -275,13 +301,14 @@ export default {
         const reply = (data, status) => json(data, status, h);
 
         try {
-            if (url.pathname === '/api/health' && req.method === 'GET') return reply({ ok: true }, 200);
+            const maps = !!env.GOOGLE_MAPS_KEY;
+            if (url.pathname === '/api/health' && req.method === 'GET') return reply({ ok: true, maps }, 200);
 
             if (url.pathname === '/api/places' && req.method === 'GET') {
                 if (await limited(env, 'LOOKUP_LIMIT', 'look:' + ip)) return reply({ ok: false, error: 'Too many lookups. Please wait a minute.' }, 429);
                 const q = (url.searchParams.get('q') || '').trim().slice(0, 200);
                 const s = (url.searchParams.get('session') || '').slice(0, 64);
-                if (q.length < 3) return reply({ ok: true, suggestions: [] }, 200);
+                if (q.length < 3 || !maps) return reply({ ok: true, suggestions: [], maps }, 200);
                 return reply({ ok: true, suggestions: await placeSuggestions(env, q, s) }, 200);
             }
 
@@ -289,6 +316,7 @@ export default {
                 if (await limited(env, 'LOOKUP_LIMIT', 'look:' + ip)) return reply({ ok: false, error: 'Too many lookups. Please wait a minute.' }, 429);
                 const id = url.searchParams.get('id') || '', q = (url.searchParams.get('q') || '').trim().slice(0, 300);
                 const s = (url.searchParams.get('session') || '').slice(0, 64);
+                if (!maps) return reply({ ok: false, maps, error: 'Address lookup is off. Please type your city instead.' }, 404);
                 let p = null;
                 if (id && /^[A-Za-z0-9_-]{10,300}$/.test(id)) { p = await placeById(env, id, s); if (p) p.placeId = id; }
                 else if (q.length >= 5) p = await geocode(env, q);
@@ -308,7 +336,7 @@ export default {
 
             if (url.pathname === '/api/book' && req.method === 'POST') {
                 if (await limited(env, 'BOOK_LIMIT', 'book:' + ip)) return reply({ ok: false, error: 'Too many booking attempts. Please wait a minute, or email me instead.' }, 429);
-                const res = await book(env, req, url, now);
+                const res = await book(env, req, url, now, ctx);
                 const out = new Response(res.body, res);
                 Object.entries(h).forEach(([k, val]) => out.headers.set(k, val));
                 return out;

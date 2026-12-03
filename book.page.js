@@ -1,9 +1,11 @@
 /* Booking form on consult.html (#book).
    1. About you  2. Where: address suggestions, a satellite picture, "Yes, this is the right place"  3. When: Dylan's open
    times (Central time, plus the visitor's own time).  Everything outside the page goes through the booking backend
-   (booking-worker/), which checks the calendar, makes the Zoom link if needed and sends the invite.
+   (booking-worker/), which checks the calendar, sends the invite (with a Google Meet link when we meet online) and has
+   the confirmation emails sent. Without a Maps key there are no suggestions or satellite picture: the visitor types an
+   address or city and says whether they're in the Memphis or Gainesville area.
    Until the backend answers, the page keeps showing the email link: no JavaScript, an outage or a backend that isn't
-   set up yet all fall back to "Request a free consultation" by email. */
+   set up yet all fall back to "Book a free consultation" by email. */
 (function () {
     'use strict';
     const form = document.querySelector('.bk-form');
@@ -18,15 +20,19 @@
     const $ = function (sel) { return form.querySelector(sel); };
 
     const els = {
-        name: $('#bkName'), email: $('#bkEmail'), org: $('#bkOrg'), need: $('#bkNeed'),
+        name: $('#bkName'), email: $('#bkEmail'), phone: $('#bkPhone'), org: $('#bkOrg'), nonprofit: $('#bkNonprofit'), need: $('#bkNeed'),
+        areaBox: $('.bk-area'), addrHelp: $('#bkAddressHelp'),
         address: $('#bkAddress'), list: $('#bkSuggest'), find: $('[data-bk-find]'), place: $('.bk-place'),
         sat: $('.bk-sat'), placeAddr: $('.bk-place-addr'), confirm: $('[data-bk-confirm]'), change: $('[data-bk-change]'),
         confirmed: $('.bk-confirmed'), modeBox: $('.bk-mode'), modeMsg: $('.bk-mode-msg'), inPerson: $('#bkInPerson'),
-        zoom: $('#bkZoom'), noteWrap: $('.bk-note'), note: $('#bkNote'), date: $('#bkDate'), time: $('#bkTime'),
+        meet: $('#bkMeet'), noteWrap: $('.bk-note'), note: $('#bkNote'), date: $('#bkDate'), time: $('#bkTime'),
         check: $('[data-bk-check]'), slots: $('.bk-slots'), error: $('.bk-error'), submit: $('.bk-submit'), why: $('.bk-why'),
         honeypot: $('#bkWebsite')
     };
-    const st = { place: null, confirmed: false, slot: null, session: Math.random().toString(36).slice(2) + Date.now().toString(36), busy: false };
+    const st = { place: null, confirmed: false, slot: null, session: Math.random().toString(36).slice(2) + Date.now().toString(36), busy: false,
+                 maps: true, area: '' };
+    // one id per filled-in form: if the network drops and the visitor presses Book again, it can't book twice
+    const requestId = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)));
 
     function api(path, opts) {
         const ctl = new AbortController();
@@ -42,6 +48,7 @@
     if (!API) return;
     api('/api/health').then(function (d) {
         if (!d.ok) return;
+        if (d.maps === false) noMaps();
         form.hidden = false;
         if (fallback) fallback.hidden = true;
         document.querySelectorAll('a[data-book]').forEach(function (a) { a.href = a.getAttribute('data-book'); });
@@ -96,7 +103,34 @@
         els.confirm.hidden = false;
         refresh();
     }
+    // ---------- no Maps: the visitor types a city and answers one question ----------
+    function noMaps() {
+        st.maps = false;
+        els.find.hidden = true;
+        els.addrHelp.textContent = 'Your street address, or just your city.';
+        els.address.removeAttribute('role'); els.address.removeAttribute('aria-autocomplete'); els.address.removeAttribute('aria-controls');
+        els.address.setAttribute('autocomplete', 'address-level2');
+        els.areaBox.hidden = false;
+        els.areaBox.querySelectorAll('input').forEach(function (r) {
+            r.addEventListener('change', function () { st.area = r.value; showMode(r.value !== 'no', r.value === 'memphis' ? 'Memphis' : 'Gainesville'); refresh(); });
+        });
+    }
+    function showMode(inArea, areaName) {
+        els.modeBox.hidden = false;
+        if (inArea) {
+            els.modeMsg.textContent = "You're in the " + areaName + " area, so I can come to you. You can also choose Google Meet.";
+            els.inPerson.disabled = false; els.inPerson.closest('.bk-radio').hidden = false;
+            if (!els.meet.checked) els.inPerson.checked = true;
+            els.noteWrap.hidden = true;
+        } else {
+            els.modeMsg.textContent = "That's outside the Memphis and Gainesville areas, where I meet in person, so we'll meet by Google Meet. The link comes with your invite.";
+            els.meet.checked = true; els.inPerson.checked = false; els.inPerson.disabled = true; els.inPerson.closest('.bk-radio').hidden = true;
+            els.noteWrap.hidden = false;
+        }
+    }
+
     els.address.addEventListener('input', function () {
+        if (!st.maps) { refresh(); return; }
         resetPlace();
         clearTimeout(typing);
         const q = els.address.value.trim();
@@ -117,6 +151,7 @@
     els.find.addEventListener('click', function () { lookup(); });
 
     function lookup(id) {
+        if (!st.maps) return;
         const q = els.address.value.trim();
         if (!id && q.length < 5) { fieldError(els.address, 'Please type the full address.'); return; }
         fieldError(els.address, '');
@@ -138,17 +173,7 @@
         if (!st.place) return;
         st.confirmed = true;
         els.confirm.hidden = true; els.confirmed.hidden = false;
-        els.modeBox.hidden = false;
-        if (st.place.inArea) {
-            els.modeMsg.textContent = "You're in the " + st.place.area + " area, so I can come to you. You can also choose Zoom.";
-            els.inPerson.disabled = false; els.inPerson.closest('.bk-radio').hidden = false;
-            if (!els.zoom.checked) els.inPerson.checked = true;
-            els.noteWrap.hidden = true;
-        } else {
-            els.modeMsg.textContent = "This is outside the Memphis and Gainesville areas, where I meet in person, so we'll meet by Zoom. I'll send the link with your invite.";
-            els.zoom.checked = true; els.inPerson.checked = false; els.inPerson.disabled = true; els.inPerson.closest('.bk-radio').hidden = true;
-            els.noteWrap.hidden = false;
-        }
+        showMode(st.place.inArea, st.place.area);
         track('book-place-confirmed');
         refresh();
         els.confirmed.focus();
@@ -221,6 +246,12 @@
         if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
     }
     function missing() {
+        if (!st.maps) {
+            if (els.address.value.trim().length < 2) return 'Type your address or city.';
+            if (!st.area) return 'Say whether you are in the Memphis or Gainesville area.';
+            if (!st.slot) return 'Choose a time from my open times.';
+            return '';
+        }
         if (!st.place) return 'Find your address and check it on the map.';
         if (!st.confirmed) return 'Confirm the place on the map ("Yes, this is the right place").';
         if (!st.slot) return 'Choose a time from my open times.';
@@ -239,6 +270,7 @@
         const need = function (input, test, msg) { const bad = !test(input.value.trim()); fieldError(input, bad ? msg : ''); if (bad && !first) first = input; };
         need(els.name, function (v) { return v.length >= 1 && v.length <= 100; }, 'Please enter your name.');
         need(els.email, function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && v.length <= 254; }, 'Please enter a valid email address.');
+        need(els.phone, function (v) { return !v || /^[0-9+().\-\s]{7,30}$/.test(v); }, 'Please enter a phone number, or leave it empty.');
         need(els.org, function (v) { return v.length >= 1 && v.length <= 150; }, 'Please enter your business or organization.');
         need(els.need, function (v) { return v.length >= 5 && v.length <= 1000; }, 'Please tell me a little about what you need (at least 5 characters).');
         return first;
@@ -255,16 +287,18 @@
         st.busy = true; refresh();
         els.submit.textContent = 'Booking…';
         api('/api/book', { method: 'POST', body: JSON.stringify({
-            name: els.name.value, email: els.email.value, org: els.org.value, need: els.need.value,
-            address: st.place.address, placeId: st.place.placeId || '', confirmedPlace: st.confirmed,
-            mode: els.zoom.checked ? 'zoom' : 'in_person', note: els.note.value, start: st.slot,
-            website: els.honeypot.value, openedAt: openedAt
+            name: els.name.value, email: els.email.value, phone: els.phone.value, org: els.org.value, nonprofit: els.nonprofit.checked,
+            need: els.need.value,
+            address: st.maps ? st.place.address : els.address.value.trim(), placeId: st.maps ? (st.place.placeId || '') : '',
+            confirmedPlace: st.maps ? st.confirmed : false, areaAnswer: st.maps ? '' : st.area,
+            mode: els.meet.checked ? 'meet' : 'in_person', note: els.note.value, start: st.slot,
+            website: els.honeypot.value, openedAt: openedAt, requestId: requestId
         }) }).then(function (d) {
             st.busy = false; els.submit.textContent = 'Book my free consultation'; refresh();
             if (d.ok && d.booked) return showDone(d);
             if (d.ok && d.booked === false) return;   // hidden field filled: nothing to show
             if (d.suggestions) { st.slot = null; refresh(); showSuggestions(d.suggestions, 'Someone just took that time, or it no longer fits. These nearby times are open:'); els.slots.scrollIntoView({ block: 'center' }); return; }
-            if (d.errors) { Object.keys(d.errors).forEach(function (k) { const map = { name: els.name, email: els.email, org: els.org, need: els.need, address: els.address, note: els.note, start: els.time }; if (map[k]) fieldError(map[k], d.errors[k]); }); els.error.textContent = 'Please fix the highlighted fields.'; return; }
+            if (d.errors) { Object.keys(d.errors).forEach(function (k) { const map = { name: els.name, email: els.email, phone: els.phone, org: els.org, need: els.need, address: els.address, note: els.note, start: els.time }; if (map[k]) fieldError(map[k], d.errors[k]); }); els.error.textContent = 'Please fix the highlighted fields.'; return; }
             els.error.textContent = (d.error || 'Something went wrong, so nothing was booked.') + ' You can also email me using the link above.';
             if (fallback) fallback.hidden = false;
         }).catch(function () {
@@ -280,15 +314,21 @@
         done.querySelector('.bk-done-when').textContent = label(ms);
         const where = done.querySelector('.bk-done-where');
         where.textContent = '';
-        if (d.mode === 'zoom') {
-            where.appendChild(document.createTextNode('By Zoom: '));
-            const a = document.createElement('a'); a.href = d.joinUrl; a.textContent = 'join the meeting'; a.rel = 'noopener'; a.target = '_blank';
-            where.appendChild(a);
-            where.appendChild(document.createTextNode('. The link is also in your calendar invite.'));
+        if (d.mode === 'meet') {
+            if (d.joinUrl && /^https:\/\/meet\.google\.com\//.test(d.joinUrl)) {
+                where.appendChild(document.createTextNode('By Google Meet: '));
+                const a = document.createElement('a'); a.href = d.joinUrl; a.textContent = d.joinUrl.replace('https://', ''); a.rel = 'noopener'; a.target = '_blank';
+                where.appendChild(a);
+                where.appendChild(document.createTextNode('. The link is also in your calendar invite.'));
+            } else {
+                where.textContent = 'By Google Meet. The link is in your calendar invite.';
+            }
         } else {
             where.textContent = 'In person at ' + d.address + '.';
         }
         done.querySelector('.bk-done-email').textContent = els.email.value.trim();
-        form.hidden = true; done.hidden = false; done.focus();
+        form.hidden = true; done.hidden = false;
+        done.focus({ preventScroll: true });
+        done.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
 })();

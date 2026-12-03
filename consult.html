@@ -97,38 +97,6 @@
             "@type": "Answer",
             "text": "Yes, in Memphis and Gainesville. If you're in another city, we meet by Google Meet. You can also call or book at (901) 203-7209, or email me."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the free consultation really free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The visit where I come to you in Memphis or Gainesville, or we meet by Google Meet, and I explain how AI could help is free. There's no obligation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is billed by the hour?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Listening to your workflows and designing solutions with you is billed by the hour. I send the rate by email before that work starts. If you want something built, you get a written scope and price by email first."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you work outside Memphis and Gainesville?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. I meet in person in Memphis and Gainesville, and by Google Meet anywhere else in the country. You can also work with me by email."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you help nonprofits?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Registered nonprofits get 50% off. We may ask you to confirm your nonprofit status before work starts. See AI for nonprofits."
-          }
         }
       ]
     }
@@ -163,9 +131,8 @@
                 <p class="ww-sub">I'm Dylan Pogue. I help small businesses and nonprofits make sense of AI in plain English. I meet in person in Memphis and Gainesville, or by Google Meet if you're elsewhere.</p>
                 <p class="ww-where">Where I meet: in person in <a href="ai-consulting-memphis.html">Memphis</a> and <a href="ai-consulting-gainesville.html">Gainesville</a>, or by Google Meet anywhere else.</p>
                 <div class="ff-cta">
-                    <a class="pill primary" href="#book">Request a free consultation</a>
+                    <a class="pill primary" href="#book">Book a free consultation</a>
                     <a class="pill" href="tel:+19012037209">Call (901) 203-7209</a>
-                    <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
                     <a class="ff-more" href="#learn">See the three ways to work with me</a>
                 </div>
             </div>
@@ -218,23 +185,21 @@
                 <a class="pill primary" href="services/education.html">Start with the free videos</a>
                 <a class="ww-link" href="mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20by%20phone%2C%20or%20by%20Google%20Meet%3F%0A">Ask me a question</a>
             </div>
-            <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
         </section>
 
         <section class="ww-tier" id="consult" aria-labelledby="consultTitle">
             <span class="ww-name">Consult</span>
             <h2 id="consultTitle">Find out where AI actually helps</h2>
-            <p>A free consultation is a visit: I'll come to you in Memphis or Gainesville, or we'll meet by Google Meet, and I'll explain how AI could help your organization. There's no charge for that. If you'd like me to listen to your workflows and work with you to design solutions, that work is billed by the hour. I'll send the rate by email before it starts, and I'll tell you honestly if AI isn't the right answer.</p>
+            <p>I come to you in Memphis or Gainesville, or we meet by Google Meet, and I explain where AI could help your organization, and where it won't.</p>
             <ul>
                 <li>A free visit to explain how AI could help</li>
                 <li>If we go further: a look at how your work gets done, and tool recommendations in plain language, including what to skip</li>
                 <li>Hands-on training for your team, plus a short written summary of what to do first</li>
             </ul>
             <div class="ww-actions">
-                <a class="pill primary" href="#book">Request a free consultation</a>
+                <a class="pill primary" href="#book">Book a free consultation</a>
                 <a class="pill" href="tel:+19012037209">Call (901) 203-7209</a>
             </div>
-            <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
         </section>
 
         <!-- BOOK A FREE CONSULTATION. The email link shows until the booking backend answers (no JavaScript, an outage, or
@@ -245,7 +210,9 @@
 
             <div class="bk-fallback" data-bk-fallback>
                 <a class="pill primary" href="mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20by%20phone%2C%20or%20by%20Google%20Meet%3F%0A">Request a free consultation</a>
+                <!-- block:clarifier -->
                 <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
+                <!-- /block -->
             </div>
 
             <form class="bk-form" data-api="" novalidate hidden>
@@ -266,6 +233,14 @@
                         <input id="bkOrg" name="org" type="text" autocomplete="organization" maxlength="150" required aria-describedby="bkOrgErr">
                         <p class="bk-err" id="bkOrgErr" aria-live="polite"></p>
                     </div>
+                    <div class="bk-field">
+                        <label for="bkPhone">Phone <span class="bk-opt">(optional)</span></label>
+                        <input id="bkPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="bkPhoneErr">
+                        <p class="bk-err" id="bkPhoneErr" aria-live="polite"></p>
+                    </div>
+                    <div class="bk-field bk-check-row">
+                        <label class="bk-checkbox"><input id="bkNonprofit" name="nonprofit" type="checkbox"> <span>We're a registered nonprofit</span></label>
+                    </div>
                     <div class="bk-field bk-wide">
                         <label for="bkNeed">What you'd like help with</label>
                         <textarea id="bkNeed" name="need" rows="3" maxlength="1000" required aria-describedby="bkNeedErr"></textarea>
@@ -276,7 +251,7 @@
                 <fieldset class="bk-step">
                     <legend>Where</legend>
                     <div class="bk-field bk-wide">
-                        <label for="bkAddress">Address</label>
+                        <label for="bkAddress">Address or city</label>
                         <p class="bk-help" id="bkAddressHelp">Start typing and pick your address from the list, or type it in full and choose Show on the map.</p>
                         <div class="bk-addr-row">
                             <div class="bk-combo">
@@ -287,6 +262,14 @@
                         </div>
                         <p class="bk-err" id="bkAddressErr" aria-live="polite"></p>
                     </div>
+                    <fieldset class="bk-area" hidden>
+                        <legend>Are you in the Memphis or Gainesville area?</legend>
+                        <div class="bk-radios">
+                            <label class="bk-radio"><input type="radio" name="area" value="memphis"> <span>Yes, Memphis</span></label>
+                            <label class="bk-radio"><input type="radio" name="area" value="gainesville"> <span>Yes, Gainesville</span></label>
+                            <label class="bk-radio"><input type="radio" name="area" value="no"> <span>No, somewhere else</span></label>
+                        </div>
+                    </fieldset>
                     <div class="bk-place" hidden>
                         <img class="bk-sat" alt="" width="640" height="360" decoding="async">
                         <p class="bk-place-addr"></p>
@@ -300,7 +283,7 @@
                         <p class="bk-mode-msg" aria-live="polite"></p>
                         <div class="bk-radios" role="radiogroup" aria-label="How we meet">
                             <label class="bk-radio"><input type="radio" name="mode" id="bkInPerson" value="in_person"> <span>In person</span></label>
-                            <label class="bk-radio"><input type="radio" name="mode" id="bkZoom" value="zoom"> <span>Zoom</span></label>
+                            <label class="bk-radio"><input type="radio" name="mode" id="bkMeet" value="meet"> <span>Google Meet</span></label>
                         </div>
                         <div class="bk-field bk-wide bk-note" hidden>
                             <label for="bkNote">Want to ask for an in-person visit anyway? (optional)</label>
@@ -335,15 +318,14 @@
                 <p class="bk-why" aria-live="polite"></p>
                 <p class="bk-error" role="alert"></p>
                 <button type="submit" class="pill primary bk-submit">Book my free consultation</button>
-                <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
             </form>
 
             <div class="bk-done" tabindex="-1" hidden>
                 <h3>You're booked</h3>
                 <p class="bk-done-when"></p>
                 <p class="bk-done-where"></p>
-                <p>A calendar invite is on its way to <span class="bk-done-email"></span>.</p>
-                <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
+                <p>A calendar invite and a confirmation email are on their way to <span class="bk-done-email"></span>.</p>
+                <p>To change the time, call <a href="tel:+19012037209">(901) 203-7209</a> or email <a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a>.</p>
             </div>
         </section>
 
@@ -360,21 +342,20 @@
                 <a class="pill primary" href="index.html#quote">Get a free instant estimate</a>
                 <a class="ww-link" href="mailto:dylanpogue@abstraction-solutions.com?subject=Free%20consultation%20request&body=Hi%20Dylan%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ACity%3A%0AIn%20person%20in%20Memphis%20or%20Gainesville%2C%20by%20phone%2C%20or%20by%20Google%20Meet%3F%0A">Talk it over first</a>
             </div>
-            <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
             <p class="ww-small">Registered nonprofits get 50% off. We may ask you to confirm your nonprofit status before work starts.</p>
         </section>
 
         <section class="ww-block" id="free-consultation" aria-labelledby="freeTitle">
             <h2 id="freeTitle">What a free AI consultation includes</h2>
-            <p>A free consultation is a visit where I come to you, or we meet by Google Meet, and I explain how AI could help. I meet in person in Memphis and Gainesville. If you're in another city, we meet by video. There's no charge for that visit, and no obligation. If we listen to your workflows and work together to design solutions, that work is billed by the hour. I'll send the rate by email before that work starts.</p>
+            <p>A visit in person in Memphis or Gainesville, or by Google Meet anywhere else, where I explain how AI could help. There's no charge and no obligation.</p>
         </section>
 
         <section class="ww-block" id="how-it-works" aria-labelledby="howTitle">
             <h2 id="howTitle">How it works</h2>
             <ol class="ww-steps">
-                <li>You email me or fill in the form.</li>
+                <li>You book with the form above, call or email.</li>
                 <li>I come to you in Memphis or Gainesville, or we meet by Google Meet, and I explain how AI could help. That visit is free.</li>
-                <li>If you want me to listen to your workflows and design solutions with you, I'll send the hourly rate by email first. That work is billed by the hour.</li>
+                <li>If you want help designing solutions around your workflows, I email the hourly rate first.</li>
                 <li>If you want something built, you get a written scope and price by email. Nothing starts until you say so.</li>
             </ol>
         </section>
@@ -412,22 +393,6 @@
                 <summary>Can we meet in person?</summary>
                 <p>Yes, in Memphis and Gainesville. If you&#x27;re in another city, we meet by Google Meet. You can also call or book at <a href="tel:+19012037209">(901) 203-7209</a>, or <a href="mailto:dylanpogue@abstraction-solutions.com">email me</a>.</p>
             </details>
-            <details class="ww-faq-item">
-                <summary>Is the free consultation really free?</summary>
-                <p>Yes. The visit where I come to you in Memphis or Gainesville, or we meet by Google Meet, and I explain how AI could help is free. There&#x27;s no obligation.</p>
-            </details>
-            <details class="ww-faq-item">
-                <summary>What is billed by the hour?</summary>
-                <p>Listening to your workflows and designing solutions with you is billed by the hour. I send the rate by email before that work starts. If you want something built, you get a written scope and price by email first.</p>
-            </details>
-            <details class="ww-faq-item">
-                <summary>Do you work outside Memphis and Gainesville?</summary>
-                <p>Yes. I meet in person in Memphis and Gainesville, and by Google Meet anywhere else in the country. You can also work with me by email.</p>
-            </details>
-            <details class="ww-faq-item">
-                <summary>Do you help nonprofits?</summary>
-                <p>Yes. Registered nonprofits get 50% off. We may ask you to confirm your nonprofit status before work starts. See <a href="ai-for-nonprofits.html">AI for nonprofits</a>.</p>
-            </details>
             </div>
         </section>
 
@@ -443,13 +408,15 @@
     </main>
 
 
-    <section class="ww-end" aria-label="Request a free consultation">
+    <section class="ww-end" aria-label="Book a free consultation">
         <div class="ff-cta centered">
-            <a class="pill primary" href="#book">Request a free consultation</a>
+            <!-- block:book-end -->
+            <a class="pill primary" href="/consult.html#book">Book a free consultation</a>
             <a class="pill" href="tel:+19012037209">Call (901) 203-7209</a>
             <p class="ff-clarifier">The visit is free. Designing solutions around your workflows is billed by the hour, and I'll email the rate before it starts.</p>
-            <a class="ww-phone" href="tel:+19012037209">Call or book: (901) 203-7209</a>
+            <a class="ww-phone" href="/order.html">Get a free instant estimate</a>
             <a class="ww-email" href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a>
+            <!-- /block -->
         </div>
     </section>
 

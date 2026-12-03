@@ -243,8 +243,12 @@
             build(i); idleLoop();
         });
     }
-    if (window.ASGlitch) useKit(window.ASGlitch);
-    else window.addEventListener('as-glitch-ready', function () { useKit(window.ASGlitch); }, { once: true });
+    // The quotes fade from one to the next; the glitch kit (useKit) is left unplugged so the page stays calm.
+    const GLITCH_QUOTES = false;
+    if (GLITCH_QUOTES) {
+        if (window.ASGlitch) useKit(window.ASGlitch);
+        else window.addEventListener('as-glitch-ready', function () { useKit(window.ASGlitch); }, { once: true });
+    }
 
     QUOTES.forEach(function (q, n) {
         const b = document.createElement('button');

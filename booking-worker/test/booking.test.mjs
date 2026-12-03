@@ -1,5 +1,5 @@
 // Tests for the booking Worker, run with: node test/booking.test.mjs
-// Uses fake Google and Zoom services (test/fakes.mjs); nothing touches the network or a real calendar.
+// Uses fake Google services and a fake email endpoint (test/fakes.mjs); nothing touches the network or a real calendar.
 import worker from '../src/index.js';
 import { makeFakes, TEST_ENV } from './fakes.mjs';
 import { centralToUtcMs, centralParts, candidateStarts, isAllowedStart, areaFor, milesBetween, AREAS } from '../src/rules.js';
@@ -16,7 +16,9 @@ function setup(extra = {}) {
     const call = async (path, { method = 'GET', body, origin = SITE, headers = {} } = {}) => {
         const h = { ...headers }; if (origin) h.origin = origin; if (body !== undefined) h['content-type'] = 'application/json';
         const req = new Request(W + path, { method, headers: h, body: body === undefined ? undefined : (typeof body === 'string' ? body : JSON.stringify(body)) });
-        const r = await worker.fetch(req, env);
+        const waits = [];
+        const r = await worker.fetch(req, env, { waitUntil: (p) => waits.push(p) });
+        await Promise.all(waits);
         const ct = r.headers.get('content-type') || '';
         return { status: r.status, headers: r.headers, data: ct.includes('json') ? await r.json() : await r.text() };
     };
@@ -89,47 +91,63 @@ ok(Math.abs(milesBetween(AREAS[0], { lat: 35.73, lng: -90.05 }) - 40) < 1.5, 'di
     ok(ev && ev._sendUpdates === 'all' && ev.attendees[0].email === 'sam@example.com', '...the event invites the visitor (sendUpdates=all)');
     ok(ev && ev.location.includes('Germantown') && ev.start.timeZone === 'America/Chicago' && ev.summary.includes("Sam's Bakery"), '...with the address, the time zone and a clear title');
     ok(ev && ev.description.includes('Help answering order emails') && ev.description.includes('In person'), '...and the notes and meeting type in the description');
-    ok(state.zoomMeetings.length === 0, '...and no Zoom meeting is made');
+    ok(!ev.conferenceData && !r.data.joinUrl, '...and no Meet link is made for an in-person visit');
+    ok(state.notified.length === 1 && state.notified[0].secret === 'test-notify-secret-0123456789' && state.notified[0].body.email === 'sam@example.com' && state.notified[0].body.mode === 'in_person', '...and the emails are asked for once, with the shared secret, after the event exists');
     const fb = state.calls.filter(c => c.path === '/calendar/v3/freeBusy').length;
     ok(fb >= 1 && state.calls.findIndex(c => c.path === '/calendar/v3/freeBusy') < state.calls.findIndex(c => c.method === 'POST' && c.path.startsWith('/calendar/v3/calendars/')), '...after a freebusy re-check');
     r = await call('/api/book', { method: 'POST', body: { ...base, email: 'two@example.com', address: '2290 S Germantown Rd', placeId: 'place_memphis_germantown_0001', mode: 'in_person', start: weekdayISO } });
     ok(r.status === 409 && r.data.reason === 'taken' && r.data.suggestions.length >= 3 && state.events.length === 1, 'a second person asking for the same slot gets suggestions, not a double booking');
 
     ({ call, state } = setup());
-    r = await call('/api/book', { method: 'POST', body: { ...base, address: '2290 S Germantown Rd', placeId: 'place_memphis_germantown_0001', mode: 'zoom', start: weekdayISO } });
-    ok(r.status === 200 && r.data.mode === 'zoom' && r.data.joinUrl && state.events[0].location === r.data.joinUrl, 'an in-area visitor can still choose Zoom: link in the event and the reply');
-    ok(state.zoomMeetings[0].request.duration === 60 && state.zoomMeetings[0].request.timezone === 'America/Chicago', '...a 60-minute Zoom meeting in Central time');
-    const zoomAt = state.calls.findIndex(c => c.host === 'api.zoom.us'), insAt = state.calls.findIndex(c => c.method === 'POST' && c.path.startsWith('/calendar/v3/calendars/'));
-    ok(zoomAt > -1 && zoomAt < insAt && state.calls.slice(zoomAt, insAt).some(c => c.path === '/calendar/v3/freeBusy'), '...Zoom first, then freebusy checked again, then the event');
+    r = await call('/api/book', { method: 'POST', body: { ...base, address: '2290 S Germantown Rd', placeId: 'place_memphis_germantown_0001', mode: 'meet', start: weekdayISO } });
+    ok(r.status === 200 && r.data.mode === 'meet' && /^https:\/\/meet\.google\.com\//.test(r.data.joinUrl), 'an in-area visitor can still choose Google Meet: the reply has the Meet link');
+    ok(state.events[0]._conferenceVersion === '1' && state.events[0].conferenceData.createRequest.conferenceSolutionKey.type === 'hangoutsMeet' && state.events[0].conferenceData.createRequest.requestId, '...Calendar is asked for a Meet link (hangoutsMeet, a request id, conferenceDataVersion=1)');
+    ok(!state.calls.some(c => /zoom/.test(c.host)), '...and nothing calls Zoom');
+    ok(state.notified[0].body.joinUrl === r.data.joinUrl, '...and the email gets the same Meet link');
 
     ({ call, state } = setup());
     r = await call('/api/book', { method: 'POST', body: { ...base, address: '1 Broadway, Nashville, TN', placeId: 'place_nashville_broadway_0003', mode: 'in_person', note: 'Could you come in person?', start: weekdayISO } });
-    ok(r.status === 200 && r.data.mode === 'zoom' && r.data.joinUrl && state.events[0].description.includes('Could you come in person?'), 'outside both areas: always Zoom, even if the form asks for in person (the note is kept)');
-
-    ({ call, state } = setup());
-    state.zoomFail = 'create';
-    r = await call('/api/book', { method: 'POST', body: { ...base, address: '1 Broadway', placeId: 'place_nashville_broadway_0003', mode: 'zoom', start: weekdayISO } });
-    ok(r.status === 502 && r.data.reason === 'zoom_failed' && state.events.length === 0, 'Zoom fails: nothing goes on the calendar and the visitor is told');
+    ok(r.status === 200 && r.data.mode === 'meet' && r.data.joinUrl && state.events[0].description.includes('Could you come in person?'), 'outside both areas: always Google Meet, even if the form asks for in person (the note is kept)');
 
     ({ call, state } = setup());
     state.calendarFail = true;
-    r = await call('/api/book', { method: 'POST', body: { ...base, address: '1 Broadway', placeId: 'place_nashville_broadway_0003', mode: 'zoom', start: weekdayISO } });
-    ok(r.status === 502 && r.data.reason === 'calendar_failed' && state.zoomDeleted === 1, 'the calendar insert fails: the Zoom meeting is deleted again');
+    r = await call('/api/book', { method: 'POST', body: { ...base, address: '1 Broadway', placeId: 'place_nashville_broadway_0003', mode: 'meet', start: weekdayISO } });
+    ok(r.status === 502 && r.data.reason === 'calendar_failed' && state.notified.length === 0, 'the calendar insert fails: nothing booked and no emails');
 
     ({ call, state } = setup());
-    const realFetch = globalThis.fetch;
-    globalThis.fetch = async (u, init) => {       // someone takes the slot while the Zoom meeting is being made
-        const res = await realFetch(u, init);
-        if (String(u).includes('/v2/users/me/meetings')) state.busy.push({ start: weekdayISO, end: new Date(weekday + 3600000).toISOString() });
-        return res;
-    };
-    r = await call('/api/book', { method: 'POST', body: { ...base, address: '1 Broadway', placeId: 'place_nashville_broadway_0003', mode: 'zoom', start: weekdayISO } });
-    ok(r.status === 409 && r.data.reason === 'taken' && state.events.length === 0 && state.zoomDeleted === 1, 'the slot is taken just before the insert: no event, the Zoom meeting is removed, new times offered');
+    state.notifyFail = true;
+    r = await call('/api/book', { method: 'POST', body: { ...base, address: '1 Broadway', placeId: 'place_nashville_broadway_0003', mode: 'meet', start: weekdayISO } });
+    ok(r.status === 200 && r.data.booked && state.events.length === 1, 'the email step fails: the booking still stands and the visitor sees the confirmation');
+
+    // the same request sent twice (a retry after a dropped connection): one event, one set of emails
+    ({ call, state } = setup());
+    const once = { ...base, address: '1 Broadway', placeId: 'place_nashville_broadway_0003', mode: 'meet', start: weekdayISO, requestId: 'req-0123456789abcdef' };
+    const r1 = await call('/api/book', { method: 'POST', body: once });
+    const r2 = await call('/api/book', { method: 'POST', body: once });
+    ok(r1.status === 200 && r2.status === 200 && r2.data.booked && r2.data.again && state.events.length === 1 && state.notified.length === 1 && r1.data.eventId === r2.data.eventId,
+       'a retried booking returns the same event: no double booking and no second email');
+
+    // no Maps key: no suggestions or satellite picture; the visitor says whether they're in an area
+    ({ call, state } = setup({ GOOGLE_MAPS_KEY: '' }));
+    r = await call('/api/health');
+    ok(r.status === 200 && r.data.maps === false, 'health says Maps is off');
+    r = await call('/api/places?q=Germantown');
+    ok(r.status === 200 && r.data.suggestions.length === 0 && !state.calls.some(c => c.host.endsWith('googleapis.com') && !c.host.startsWith('www')), '...address suggestions are skipped (no Maps calls)');
+    ok((await call('/api/satellite?lat=35.000000&lng=-90.000000&exp=9999999999&sig=x', { origin: null })).status === 404, '...and the satellite proxy is off');
+    r = await call('/api/book', { method: 'POST', body: { ...base, confirmedPlace: false, address: 'Germantown, TN', mode: 'in_person', start: weekdayISO } });
+    ok(r.status === 422 && r.data.errors.address, '...a booking must say whether it is in the Memphis or Gainesville area');
+    r = await call('/api/book', { method: 'POST', body: { ...base, confirmedPlace: false, address: 'Germantown, TN', areaAnswer: 'memphis', mode: 'in_person', start: weekdayISO } });
+    ok(r.status === 200 && r.data.mode === 'in_person' && r.data.area === 'Memphis' && state.events[0].location === 'Germantown, TN', '..."yes, Memphis": booked in person at the address they typed');
+    ({ call, state } = setup({ GOOGLE_MAPS_KEY: '' }));
+    r = await call('/api/book', { method: 'POST', body: { ...base, address: 'Chicago, IL', areaAnswer: 'no', mode: 'in_person', start: weekdayISO } });
+    ok(r.status === 200 && r.data.mode === 'meet' && r.data.joinUrl, '..."no": Google Meet, with the link');
 
     // ---------- the server doesn't trust the form ----------
     ({ call, state } = setup());
     r = await call('/api/book', { method: 'POST', body: { ...base, address: '2290 S Germantown Rd', placeId: 'place_memphis_germantown_0001', mode: 'in_person', start: weekdayISO, confirmedPlace: false } });
-    ok(r.status === 422 && r.data.errors.address && state.events.length === 0, 'no booking until the place is confirmed on the map');
+    ok(r.status === 422 && r.data.errors.address && state.events.length === 0, 'with Maps on: no booking until the place is confirmed on the map');
+    r = await call('/api/book', { method: 'POST', body: { ...base, phone: 'call me maybe', address: '2290 S Germantown Rd', placeId: 'place_memphis_germantown_0001', mode: 'in_person', start: weekdayISO } });
+    ok(r.status === 422 && r.data.errors.phone, 'a phone field that is not a phone number is refused (it is optional)');
     r = await call('/api/book', { method: 'POST', body: { ...base, email: 'not-an-email', address: '2290 S Germantown Rd', mode: 'in_person', start: weekdayISO } });
     ok(r.status === 422 && r.data.errors.email, 'a bad email is refused');
     r = await call('/api/book', { method: 'POST', body: { ...base, need: 'x'.repeat(1200), address: '2290 S Germantown Rd', mode: 'in_person', start: weekdayISO } });

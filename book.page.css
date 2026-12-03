@@ -104,3 +104,11 @@
 @media (prefers-reduced-motion: reduce) {
     .bk-form input, .bk-form select, .bk-form textarea, .bk-radio, .bk-slot { transition: none; }
 }
+
+.bk-opt { color: var(--text-muted, #9aa69c); font-weight: 400; }
+.bk-checkbox { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.bk-checkbox input { width: 20px; height: 20px; accent-color: var(--green, #7ee96f); }
+.bk-area { border: 0; padding: 0; margin: 12px 0 0; }
+.bk-area legend { font-weight: 600; margin-bottom: 8px; }
+/* solid enough that the background network never runs through the form or the confirmation */
+.bk-step, .bk-done { background-color: rgba(4, 8, 5, 0.9); }

@@ -114,20 +114,25 @@ const clean = s => (typeof s === 'string' ? s.replace(/[\u0000-\u0008\u000B\u000
 export function checkBooking(body) {
     const errors = {};
     const v = {
-        name: clean(body.name), email: clean(body.email).toLowerCase(), org: clean(body.org), need: clean(body.need),
+        name: clean(body.name), email: clean(body.email).toLowerCase(), phone: clean(body.phone), org: clean(body.org),
+        nonprofit: body.nonprofit === true, need: clean(body.need),
         address: clean(body.address), placeId: clean(body.placeId), note: clean(body.note),
-        mode: body.mode === 'zoom' ? 'zoom' : body.mode === 'in_person' ? 'in_person' : '',
-        start: clean(body.start), confirmed: body.confirmedPlace === true, honeypot: clean(body.website)
+        mode: body.mode === 'meet' ? 'meet' : body.mode === 'in_person' ? 'in_person' : '',
+        // when Maps isn't set up, the visitor says whether they're in an in-person area instead
+        areaAnswer: ['memphis', 'gainesville', 'no'].includes(body.areaAnswer) ? body.areaAnswer : '',
+        start: clean(body.start), confirmed: body.confirmedPlace === true, honeypot: clean(body.website),
+        requestId: clean(body.requestId)
     };
     if (v.name.length < 1 || v.name.length > 100) errors.name = 'Please enter your name (up to 100 characters).';
     if (!EMAIL.test(v.email) || v.email.length > 254) errors.email = 'Please enter a valid email address.';
+    if (v.phone && !/^[0-9+().\-\s]{7,30}$/.test(v.phone)) errors.phone = 'Please enter a phone number, or leave it empty.';
     if (v.org.length < 1 || v.org.length > 150) errors.org = 'Please enter your business or organization (up to 150 characters).';
     if (v.need.length < 5 || v.need.length > 1000) errors.need = 'Please describe what you need in 5 to 1,000 characters.';
-    if (v.address.length < 5 || v.address.length > 300) errors.address = 'Please enter the full address.';
+    if (v.address.length < 2 || v.address.length > 300) errors.address = 'Please enter your address or city.';
     if (v.placeId && !/^[A-Za-z0-9_-]{10,300}$/.test(v.placeId)) errors.address = 'Please choose the address again.';
     if (v.note.length > 500) errors.note = 'Please keep the note under 500 characters.';
-    if (!v.mode) errors.mode = 'Please choose in person or Zoom.';
-    if (!v.confirmed) errors.address = 'Please confirm the place on the map.';
+    if (!v.mode) errors.mode = 'Please choose in person or Google Meet.';
+    if (v.requestId && !/^[A-Za-z0-9-]{8,64}$/.test(v.requestId)) errors.start = 'Please reload the page and try again.';
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{3})?)?Z$/.test(v.start)) errors.start = 'Please choose a time.';
     return { ok: Object.keys(errors).length === 0, errors, v };
 }

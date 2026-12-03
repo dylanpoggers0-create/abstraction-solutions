@@ -2732,3 +2732,6 @@ details > summary { min-height: 40px; padding-block: 8px; box-sizing: border-box
 
 /* the office map's place is kept before its own styles load (office-map.page.js loads them near the map) */
 .office-map[data-office-map] { min-height: calc(min(min(78vh, 720px), (100vw - 40px) / 1.44) + 120px); }
+/* the newsletter consent box: a 44px tap area (the label beside it is clickable too) */
+.checkbox-group { display: flex; align-items: flex-start; gap: 10px; }
+.checkbox-group input[type=checkbox] { flex: none; width: 22px; height: 22px; margin: 11px; accent-color: var(--green); }
