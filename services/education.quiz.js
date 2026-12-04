@@ -73,7 +73,16 @@
         } catch (e) { status = null; }
         renderBar();
         // phones: never open over the first screen; the bar above the lessons offers it instead
-        if (status && !status.before && !status.after && !get(SEEN) && matchMedia('(min-width: 768px)').matches) setTimeout(offer, 1400);
+        // larger screens: offered once, when the visitor reaches the lessons (not as a popup over the page they just opened)
+        if (status && !status.before && !status.after && !get(SEEN) && matchMedia('(min-width: 768px)').matches) {
+            const lessons = document.getElementById('shorts');
+            if (lessons && 'IntersectionObserver' in window) {
+                const io = new IntersectionObserver(function (es) {
+                    if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); setTimeout(offer, 700); }
+                }, { threshold: 0.35 });
+                io.observe(lessons);
+            }
+        }
     }
 
     function link(text, fn) { const b = el('button', 'qz-link', text); b.type = 'button'; b.addEventListener('click', fn); return b; }
