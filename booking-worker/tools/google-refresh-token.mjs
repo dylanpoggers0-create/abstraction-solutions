@@ -66,6 +66,7 @@ const granted = (tokens.scope || '').split(' ');
 if (!SCOPES.every((s) => granted.includes(s))) console.warn('Warning: not every Calendar scope was granted. Booking needs both.');
 
 // straight into Cloudflare: the token goes to wrangler's standard input, never to the screen or a file
-const w = spawn('npx', ['wrangler@4', 'secret', 'put', 'GOOGLE_REFRESH_TOKEN'], { stdio: ['pipe', 'inherit', 'inherit'] });
+// shell: true so Windows finds npx.cmd; the arguments are fixed, no user input reaches the shell
+const w = spawn('npx wrangler@4 secret put GOOGLE_REFRESH_TOKEN', { shell: true, stdio: ['pipe', 'inherit', 'inherit'] });
 w.stdin.end(tokens.refresh_token);
 w.on('close', (c) => { console.log(c === 0 ? 'GOOGLE_REFRESH_TOKEN saved on the Worker.' : 'wrangler failed (' + c + '). Run `npx wrangler@4 login` and try again.'); process.exit(c); });
