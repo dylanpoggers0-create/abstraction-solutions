@@ -112,6 +112,7 @@ for _dp, _ds, _fs in os.walk(os.path.join(ROOT, "services")):
             _p = os.path.join(_dp, _f)
             for _n, _l in enumerate(open(_p, encoding="utf-8"), 1):
                 for _m in re.finditer(r"<video\b[^>]*\bcontrols\b[^>]*>", _l):
+                    if "data-not-lesson" in _m.group(0): continue      # an explainer about the page, not a lesson (no coins)
                     _id = re.search(r'data-video-id="([^"]+)"', _m.group(0))
                     if not _id: bad(_p, _n, "lesson video without data-video-id: it can't earn coins or be recommended")
                     else: _lessons.append((_p, _n, _id.group(1)))
