@@ -2747,3 +2747,47 @@ details > summary { min-height: 40px; padding-block: 8px; box-sizing: border-box
         scroll-behavior: auto !important;
     }
 }
+
+/* ---------- cookie choice (nav.js Consent) ----------
+   A bar along the bottom on desktop; edge to edge on phones. While it's open, the buttons that live at the
+   bottom of the screen move up by its height (--consent-h), so it never covers them. */
+.consent-bar {
+    position: fixed; z-index: 300;
+    left: 24px; right: 24px; bottom: calc(18px + env(safe-area-inset-bottom));
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; gap: 16px 28px;
+    padding: 16px 16px 16px 24px;
+    border: 1px solid rgba(126, 233, 111, 0.35); border-radius: 22px;
+    background: rgba(8, 12, 9, 0.96);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(.2, .8, .2, 1);
+}
+.consent-bar.is-in { opacity: 1; transform: none; }
+.consent-bar p { margin: 0; flex: 1; color: #dfe7df; font-size: 0.95rem; line-height: 1.5; }
+.consent-bar a { color: var(--green); text-underline-offset: 3px; }
+.consent-actions { display: flex; gap: 10px; flex: none; }
+.consent-actions .pill { min-width: 116px; justify-content: center; text-align: center; margin: 0; }
+html.consent-open .chat-btn { bottom: calc(var(--consent-h, 0px) + 30px + env(safe-area-inset-bottom)) !important; }
+@media (max-width: 700px) {
+    .consent-bar {
+        left: 0; right: 0; bottom: 0; max-width: none;
+        flex-direction: column; align-items: stretch; gap: 14px;
+        padding: 18px 18px calc(16px + env(safe-area-inset-bottom));
+        border-width: 1px 0 0; border-radius: 22px 22px 0 0;
+    }
+    .consent-bar p { font-size: 0.92rem; }
+    .consent-actions .pill { flex: 1; min-width: 0; }
+    html.consent-open .side-tab,
+    html.consent-open .acct-tab,
+    html.consent-open .cart-tab,
+    html.consent-open .chat-btn { bottom: calc(var(--consent-h, 0px) + 12px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .consent-bar { transition: none; transform: none; } }
+/* "Cookie settings" in the footer looks like the links beside it */
+footer.site-footer .f-cookies {
+    background: none; border: 0; padding: 0; font: inherit; color: #dfe7df; cursor: pointer; text-align: left;
+}
+footer.site-footer .f-cookies:hover { color: var(--green); }
+footer.site-footer .f-cookies:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }

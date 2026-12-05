@@ -457,6 +457,7 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
                 link('privacy.html', 'Privacy Policy') + link('returns.html', 'Returns &amp; Refunds') +
                 link('terms.html', 'Terms of Service') +
                 link('dpa.html', 'DPA &amp; Subprocessors') +
+                '<li><button type="button" class="f-cookies" data-cookie-settings>' + (/^es\b/.test(document.documentElement.lang || '') ? 'Preferencias de cookies' : 'Cookie settings') + '</button></li>' +
             '</ul></div>' +
             '<div class="f-copy">© ' + new Date().getFullYear() + ' Abstraction Solutions · Tennessee, USA' +
                 '<a class="f-admin" href="' + BASE + 'admin.html" rel="nofollow">Admin</a></div>';
@@ -500,6 +501,83 @@ document.addEventListener('click', function (e) {
     if (name) window.trackEvent(name + '/' + page);
 }, true);
 
+/* ---------------------------------------------------------
+   COOKIE CHOICE
+   A bar at the bottom of the screen (full width on phones) until the visitor picks Accept or Decline.
+   Accept: the GoatCounter visit counter loads. Decline: only what the site needs to work (sign-in, cart,
+   saved drafts in this browser). The choice is kept in this browser; "Cookie settings" in the footer reopens it.
+   --------------------------------------------------------- */
+const Consent = (function () {
+    const KEY = 'as-consent';
+    const es = /^es\b/.test(document.documentElement.lang || '');
+    const T = es ? {
+        label: 'Tus opciones de cookies',
+        text: 'Usamos cookies y almacenamiento similar para que este sitio funcione. Con tu permiso, también contamos visitas (sin anuncios ni rastreo entre sitios).',
+        accept: 'Aceptar', decline: 'Rechazar', more: 'Política de privacidad'
+    } : {
+        label: 'Your cookie choices',
+        text: 'We use cookies and similar storage to keep this site working. With your OK, we also count visits (no ads, no tracking across sites).',
+        accept: 'Accept', decline: 'Decline', more: 'Privacy Policy'
+    };
+    function get() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.choice; } catch (e) { return null; } }
+    function set(choice) {
+        try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, at: new Date().toISOString().slice(0, 10) })); } catch (e) {}
+    }
+    let bar = null, ro = null;
+    function place() {   // the buttons along the bottom move up by the bar's height, so nothing is covered
+        if (bar) document.documentElement.style.setProperty('--consent-h', Math.ceil(bar.getBoundingClientRect().height) + 'px');
+    }
+    function close() {
+        if (!bar) return;
+        const b = bar; bar = null;
+        if (ro) { ro.disconnect(); ro = null; }
+        b.classList.remove('is-in');
+        document.documentElement.classList.remove('consent-open');
+        setTimeout(function () { b.remove(); }, 260);
+    }
+    function choose(choice) {
+        const was = get();
+        set(choice); close();
+        if (choice === 'all') addCounter();
+        else if (was === 'all') location.reload();   // the counter already running on this page stops with a fresh page
+    }
+    function open(focus) {
+        if (bar) return;
+        bar = document.createElement('section');
+        bar.className = 'consent-bar';
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', T.label);
+        const p = document.createElement('p');
+        p.textContent = T.text + ' ';
+        const a = document.createElement('a');
+        a.href = BASE + 'privacy.html';
+        a.textContent = T.more;
+        p.appendChild(a);
+        const row = document.createElement('div');
+        row.className = 'consent-actions';
+        [['decline', 'essential', 'pill'], ['accept', 'all', 'pill primary']].forEach(function (x) {
+            const btn = document.createElement('button');
+            btn.type = 'button'; btn.className = x[2]; btn.textContent = T[x[0]];
+            btn.addEventListener('click', function () { choose(x[1]); });
+            row.appendChild(btn);
+        });
+        bar.append(p, row);
+        document.body.appendChild(bar);
+        document.documentElement.classList.add('consent-open');
+        place();
+        if ('ResizeObserver' in window) { ro = new ResizeObserver(place); ro.observe(bar); }
+        requestAnimationFrame(function () { bar && bar.classList.add('is-in'); });
+        if (focus) row.lastChild.focus();
+    }
+    document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-cookie-settings]')) open(true);
+    });
+    function start() { if (!get()) open(false); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
+    return { get: get, open: open, es: es };
+})();
+
 (function () {
     if (!GOATCOUNTER_CODE) return;
     if (document.prerendering) {        // a page prepared ahead of time only counts once you actually open it
@@ -509,6 +587,7 @@ document.addEventListener('click', function (e) {
     addCounter();
 })();
 function addCounter() {
+    if (Consent.get() !== 'all' || document.querySelector('script[data-goatcounter]')) return;   // only with the visitor's OK, once
     const gc = document.createElement('script');
     gc.async = true;
     gc.src = 'https://gc.zgo.at/count.js';

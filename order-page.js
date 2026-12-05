@@ -43,11 +43,109 @@
     function doneWith(kind) { delete submissionKeys[kind]; }
 
 
+    /* ---------- "I am not a robot" (Cloudflare Turnstile) ----------
+       A small window with Cloudflare's check. Most people pass without clicking; some get a box to tick.
+       Needs the form's data-turnstile-sitekey; without one the order goes straight through (the server
+       only asks for the check once TURNSTILE_SECRET is set on Render). */
+    const RobotCheck = (function () {
+        const SITEKEY = (orderForm.dataset.turnstileSitekey || '').trim();
+        let loading = null;
+        function load() {
+            if (window.turnstile) return Promise.resolve(window.turnstile);
+            if (loading) return loading;
+            loading = new Promise(function (resolve, reject) {
+                const sc = document.createElement('script');
+                sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                sc.async = true;
+                sc.onload = function () { window.turnstile ? resolve(window.turnstile) : reject(new Error('load')); };
+                sc.onerror = function () { loading = null; reject(new Error('load')); };
+                document.head.appendChild(sc);
+            });
+            return loading;
+        }
+        // start loading as soon as someone begins filling in the form, so the check opens without a wait
+        orderForm.addEventListener('focusin', function () { if (SITEKEY) load().catch(function () {}); }, { once: true });
+
+        function run(returnFocus) {
+            if (!SITEKEY) return Promise.resolve('');
+            return new Promise(function (resolve, reject) {
+                const wrap = document.createElement('div');
+                wrap.className = 'rc-overlay';
+                wrap.innerHTML = '<div class="rc-box" role="dialog" aria-modal="true" aria-labelledby="rcTitle" aria-describedby="rcLead">' +
+                    '<h2 id="rcTitle" tabindex="-1">One quick check</h2>' +
+                    '<p id="rcLead">Confirm you\'re a person, and your order goes through.</p>' +
+                    '<div class="rc-widget" aria-live="polite"><p class="rc-wait">Loading the check...</p></div>' +
+                    '<p class="rc-msg" role="status"></p>' +
+                    '<button type="button" class="pill rc-cancel">Cancel</button></div>';
+                document.body.appendChild(wrap);
+                document.documentElement.classList.add('rc-open');
+                requestAnimationFrame(function () { wrap.classList.add('is-in'); });
+                const box = wrap.querySelector('.rc-box'), slot = wrap.querySelector('.rc-widget'), msg = wrap.querySelector('.rc-msg');
+                box.querySelector('h2').focus();
+                let widget = null, settled = false;
+                function finish() {
+                    settled = true;
+                    document.removeEventListener('keydown', onKey, true);
+                    try { if (widget !== null && window.turnstile) turnstile.remove(widget); } catch (e) {}
+                    wrap.classList.remove('is-in');
+                    document.documentElement.classList.remove('rc-open');
+                    setTimeout(function () { wrap.remove(); }, 200);
+                    if (returnFocus && returnFocus.focus) returnFocus.focus();
+                }
+                function cancel() { if (settled) return; finish(); reject(new Error('cancelled')); }
+                function onKey(e) {
+                    if (e.key === 'Escape') { e.preventDefault(); cancel(); return; }
+                    if (e.key !== 'Tab') return;                  // keep keyboard focus inside the window
+                    const f = [...box.querySelectorAll('button, iframe, [tabindex="-1"]')];
+                    const first = f[0], last = f[f.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+                document.addEventListener('keydown', onKey, true);
+                wrap.querySelector('.rc-cancel').addEventListener('click', cancel);
+                wrap.addEventListener('mousedown', function (e) { if (e.target === wrap) cancel(); });
+
+                load().then(function (ts) {
+                    if (settled) return;
+                    slot.textContent = '';
+                    widget = ts.render(slot, {
+                        sitekey: SITEKEY, action: 'order', theme: 'dark', size: 'flexible',
+                        language: document.documentElement.lang || 'auto',
+                        callback: function (token) {
+                            if (settled) return;
+                            msg.textContent = 'Thanks. Sending your order...';
+                            setTimeout(function () { if (!settled) { finish(); resolve(token); } }, 450);
+                        },
+                        'expired-callback': function () { msg.textContent = 'The check timed out. Please do it again.'; try { ts.reset(widget); } catch (e) {} },
+                        'error-callback': function () { msg.textContent = 'The check couldn\'t load. Please try again, or email us.'; return true; }
+                    });
+                }, function () {
+                    if (settled) return;
+                    finish();
+                    reject(new Error('The robot check couldn\'t load. Check your connection and try again, or email dylanpogue@abstraction-solutions.com.'));
+                });
+            });
+        }
+        return { run: run };
+    })();
+
     orderForm.addEventListener('submit', async function (event) {
         event.preventDefault();                    // stop the page from reloading
+        if (orderButton.disabled) return;
 
         const order = Object.fromEntries(new FormData(orderForm));
         // order is now: { name: "...", email: "...", service: "...", details: "..." }
+
+        // The browser has already checked every field (this event only fires when they pass).
+        // Next: "I am not a robot". Only a passed check sends the order.
+        let robotToken = '';
+        orderButton.disabled = true;
+        try { robotToken = await RobotCheck.run(orderButton); }
+        catch (e) {
+            orderButton.disabled = false;
+            if (e && e.message !== 'cancelled') orderMsg.textContent = e.message;
+            return;
+        }
 
         orderButton.disabled = true;               // stop double-clicks = double orders
         orderButton.textContent = 'Sending...';
@@ -60,6 +158,7 @@
             const headers = { 'Content-Type': 'application/json', 'Idempotency-Key': keyFor('order', order) };
             const account = orderForm.closest('#signIn') ? currentAccount() : null;
             if (account) headers.Authorization = 'Bearer ' + account.token;   // saves the order to their account
+            if (robotToken) headers['CF-Turnstile-Token'] = robotToken;
             const response = await fetchWithWake(API_BASE + '/orders', {
                 method: 'POST',
                 headers: headers,
@@ -70,6 +169,10 @@
                 throw new Error('Your sign-in expired. Please sign in again (your order was not sent).');
             }
 
+            if (response.status === 403) {          // the server didn't accept the robot check
+                const said = await response.json().then(function (r) { return typeof r.detail === 'string' ? r.detail : ''; }, function () { return ''; });
+                throw new Error(said || 'The robot check didn\'t go through. Please try again.');
+            }
             if (response.status === 422 || response.status === 429) {
                 // the server's own words when it gives them (junk or a repeated order), else the usual hint
                 const said = await response.json().then(function (r) { return typeof r.detail === 'string' ? r.detail : ''; }, function () { return ''; });

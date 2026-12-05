@@ -479,3 +479,31 @@
     .built-teaser, .bt-thumbs img, .bt-arrow, .cm-switch::before { transition: none; }
     #signIn, #guestFormSlot { animation: none; }
 }
+
+/* ---------- "I am not a robot" window (order-page.js RobotCheck) ---------- */
+.rc-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    display: grid; place-items: center; padding: 16px;
+    background: rgba(0, 0, 0, 0.62);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity 0.2s ease;
+}
+.rc-overlay.is-in { opacity: 1; }
+.rc-box {
+    width: min(420px, 100%);
+    padding: 26px 24px 20px;
+    border: 1px solid rgba(126, 233, 111, 0.35); border-radius: 24px;
+    background: #0a0f0b;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    text-align: center;
+    transform: translateY(10px) scale(0.98); transition: transform 0.26s cubic-bezier(.2, .8, .2, 1);
+}
+.rc-overlay.is-in .rc-box { transform: none; }
+.rc-box h2 { margin: 0 0 6px; font-size: 1.3rem; color: #ffffff; outline: none; }
+.rc-box > p { margin: 0 0 16px; color: #c9d3ca; line-height: 1.5; }
+.rc-widget { min-height: 70px; display: grid; place-items: center; margin: 0 auto 10px; }
+.rc-wait { margin: 0; color: #9aa69c; font-size: 0.92rem; }
+.rc-box .rc-msg { min-height: 1.4em; margin: 0 0 12px; font-size: 0.92rem; color: var(--green); }
+.rc-cancel { margin: 0 auto; }
+html.rc-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .rc-overlay, .rc-box { transition: none; transform: none; } }
