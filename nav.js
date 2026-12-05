@@ -862,7 +862,7 @@ const CHAT_ON = true;
     // Terms, Privacy and Returns use everyday words too ("Our services", "data"), so they only come first when the
     // question is actually about policies; otherwise their matches count for much less.
     const LEGAL_PAGE = /\/(terms|privacy|returns)\.html$/;
-    const LEGAL_QUESTION = /\b(terms|privacy|polic(y|ies)|refunds?|returns?|cancel\w*|legal|liabilit\w*|warrant\w*|guarantee\w*|data|cookies?|personal|information|law|dispute|bug ?fix\w*|own\w*|rights?)\b/i;
+    const LEGAL_QUESTION = /\b(terms|privacy|polic(y|ies)|refunds?|returns?|cancel\w*|legal|liabilit\w*|warrant\w*|guarantee\w*|data|cookies?|robots?|bots?|captcha|turnstile|human|personal|information|law|dispute|bug ?fix\w*|own\w*|rights?)\b/i;
 
     function keywordSearch(q) {
         q = fixTypos(q);

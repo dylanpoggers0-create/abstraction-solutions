@@ -167,11 +167,19 @@
            (which use no cookies and no personal data); Decline keeps them off, and the rest of the site works the same
            either way. Your choice is saved in your browser, and you can change it any time with
            <strong>Cookie settings</strong> at the bottom of every page.</p>
+        <p><strong>Changing your cookie settings:</strong> click <strong>Cookie settings</strong> at the bottom of any
+           page and choose Accept or Decline again. The new choice takes effect right away.</p>
         <p>Your browser only stores what the site needs to work: your cookie choice, your sign-in (if you sign in),
            a copy of your order list so it opens instantly (removed when you sign out), and drafts so a form isn't lost if you refresh.
            When you place an order, Cloudflare Turnstile ("I am not a robot") checks that you're a person before the
-           order is sent; it runs only then. Stripe's payment form loads only when you choose to pay, and
+           order is sent; it runs only then (see below). Stripe's payment form loads only when you choose to pay, and
            Google's sign-in button loads only on the order page, where you choose whether to use it. Pledge's donation form loads only on the Give page.</p>
+
+        <h2>The robot check when you place an order</h2>
+        <p>When you click Place order and the form is filled in correctly, a short "One quick check" window shows
+           Cloudflare Turnstile to confirm you're a person and not a robot. Most people pass without clicking; some
+           tick a box. Only then is your order sent. The check runs only when you place an order, and Cloudflare uses
+           it only to tell people from bots.</p>
 
         <h2>Files and storage</h2>
         <p>We don't keep uploaded files. The only upload on our site is the résumé PDF for the Certification Finder,
