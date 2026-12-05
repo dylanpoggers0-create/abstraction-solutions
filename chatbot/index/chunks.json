@@ -1365,13 +1365,25 @@
 "url": "https://abstraction-solutions.com/privacy.html",
 "title": "Privacy Policy",
 "heading": "Cookies and browser storage",
-"text": "Your browser only stores what the site needs to work: your cookie choice, your sign-in (if you sign in), a copy of your order list so it opens instantly (removed when you sign out), and drafts so a form isn't lost if you refresh. When you place an order, Cloudflare Turnstile (\"I am not a robot\") checks that you're a person before the order is sent; it runs only then."
+"text": "with Cookie settings at the bottom of every page.\nChanging your cookie settings: click Cookie settings at the bottom of any page and choose Accept or Decline again. The new choice takes effect right away."
 },
 {
 "url": "https://abstraction-solutions.com/privacy.html",
 "title": "Privacy Policy",
 "heading": "Cookies and browser storage",
-"text": "rson before the order is sent; it runs only then. Stripe's payment form loads only when you choose to pay, and Google's sign-in button loads only on the order page, where you choose whether to use it. Pledge's donation form loads only on the Give page."
+"text": "Your browser only stores what the site needs to work: your cookie choice, your sign-in (if you sign in), a copy of your order list so it opens instantly (removed when you sign out), and drafts so a form isn't lost if you refresh. When you place an order, Cloudflare Turnstile (\"I am not a robot\") checks that you're a person before the order is sent; it runs only then (see below)."
+},
+{
+"url": "https://abstraction-solutions.com/privacy.html",
+"title": "Privacy Policy",
+"heading": "Cookies and browser storage",
+"text": "the order is sent; it runs only then (see below). Stripe's payment form loads only when you choose to pay, and Google's sign-in button loads only on the order page, where you choose whether to use it. Pledge's donation form loads only on the Give page."
+},
+{
+"url": "https://abstraction-solutions.com/privacy.html",
+"title": "Privacy Policy",
+"heading": "The robot check when you place an order",
+"text": "When you click Place order and the form is filled in correctly, a short \"One quick check\" window shows Cloudflare Turnstile to confirm you're a person and not a robot. Most people pass without clicking; some tick a box. Only then is your order sent. The check runs only when you place an order, and Cloudflare uses it only to tell people from bots."
 },
 {
 "url": "https://abstraction-solutions.com/privacy.html",
