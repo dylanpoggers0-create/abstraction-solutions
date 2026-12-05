@@ -549,7 +549,7 @@
 "url": "https://abstraction-solutions.com/dpa.html",
 "title": "Data Processing Addendum & Subprocessors",
 "heading": "Data Processing Addendum",
-"text": "LEGAL\nEffective November 18, 2026\nThe short version: when we build something that handles your customers' or members' personal data (a chatbot, an automation, a website with a form), you stay in control of that data. We only use it to do the work you asked for, keep it confidential and secure, tell you quickly if something goes wrong, and delete or return it when the project ends. The providers we rely on are listed below ."
+"text": "LEGAL\nEffective November 18, 2026 · Updated December 4, 2026\nThe short version: when we build something that handles your customers' or members' personal data (a chatbot, an automation, a website with a form), you stay in control of that data. We only use it to do the work you asked for, keep it confidential and secure, tell you quickly if something goes wrong, and delete or return it when the project ends. The providers we rely on are listed below ."
 },
 {
 "url": "https://abstraction-solutions.com/dpa.html",
@@ -603,7 +603,13 @@
 "url": "https://abstraction-solutions.com/dpa.html",
 "title": "Data Processing Addendum & Subprocessors",
 "heading": "Subprocessors",
-"text": "ending email\nEmail addresses and message contents\nUnited States\nGoatCounter\nVisit counts without cookies\nPage views, no personal data\nEuropean Union\nHugging Face, jsDelivr\nServe public files for our site search\nVisitors' IP addresses (as any file host does)\nUnited States / global"
+"text": "ending email\nEmail addresses and message contents\nUnited States\nCloudflare (Workers, Turnstile)\nConsultation booking system; \"I am not a robot\" check on orders\nBooking details (name, email, phone, address or city, time); visitors' IP addresses\nUnited States / global\nGoogle (Calendar, Meet)\nConsultation bookings, invites and Meet links\nName, email and booking details\nUnited States / global\nGoatCounter\nVisit counts without cookies\nPage views, no personal data\nEuropean Union"
+},
+{
+"url": "https://abstraction-solutions.com/dpa.html",
+"title": "Data Processing Addendum & Subprocessors",
+"heading": "Subprocessors",
+"text": "okies\nPage views, no personal data\nEuropean Union\nHugging Face, jsDelivr\nServe public files for our site search\nVisitors' IP addresses (as any file host does)\nUnited States / global"
 },
 {
 "url": "https://abstraction-solutions.com/dpa.html",
@@ -1185,7 +1191,7 @@
 "url": "https://abstraction-solutions.com/privacy.html",
 "title": "Privacy Policy",
 "heading": "Privacy Policy",
-"text": "LEGAL\nEffective November 12, 2026 · Updated November 26, 2026\nThe short version: we only collect what we need to quote, build and get paid for your project. We never sell your information. Card details go straight to Stripe, never to us. Some tools on this site use AI, and we say exactly which ones below. You can cancel a project, delete your account or unsubscribe yourself, anytime, and email us to see or delete your data."
+"text": "LEGAL\nEffective November 12, 2026 · Updated December 4, 2026\nThe short version: we only collect what we need to quote, build and get paid for your project. We never sell your information. Card details go straight to Stripe, never to us. Some tools on this site use AI, and we say exactly which ones below. You can cancel a project, delete your account or unsubscribe yourself, anytime, and email us to see or delete your data."
 },
 {
 "url": "https://abstraction-solutions.com/privacy.html",
@@ -1335,25 +1341,37 @@
 "url": "https://abstraction-solutions.com/privacy.html",
 "title": "Privacy Policy",
 "heading": "Services we use",
-"text": "ignups are stored. It is not publicly accessible.\nRender and GitHub Pages : host our server and website.\nResend : sends our emails.\nGoatCounter : counts visits without cookies or personal data.\nHugging Face and jsDelivr : serve the public search model and code files your browser downloads for the site assistant. They see your IP address like any website you load files from.\nStripe : processes payments and keeps any card you choose to save (see Stripe's privacy policy )."
+"text": "ignups are stored. It is not publicly accessible.\nRender and GitHub Pages : host our server and website.\nResend : sends our emails.\nCloudflare : runs the booking system on our consultation page (your booking details pass through it to Google Calendar) and the \"I am not a robot\" check (Turnstile) when you place an order.\nGoogle Calendar and Google Meet : hold consultation bookings, send the calendar invite, and make the Google Meet link for remote meetings."
 },
 {
 "url": "https://abstraction-solutions.com/privacy.html",
 "title": "Privacy Policy",
 "heading": "Services we use",
-"text": "ou choose to save (see Stripe's privacy policy ).\nEvery.org : handles donations made from our Give page (see Every.org's privacy policy ).\nPledge : runs the donation form on our Give page and processes those donations (see Pledge's privacy policy )."
+"text": "nd make the Google Meet link for remote meetings.\nGoatCounter : counts visits without cookies or personal data.\nHugging Face and jsDelivr : serve the public search model and code files your browser downloads for the site assistant. They see your IP address like any website you load files from.\nStripe : processes payments and keeps any card you choose to save (see Stripe's privacy policy ).\nEvery.org : handles donations made from our Give page (see Every.org's privacy policy )."
+},
+{
+"url": "https://abstraction-solutions.com/privacy.html",
+"title": "Privacy Policy",
+"heading": "Services we use",
+"text": "our Give page (see Every.org's privacy policy ).\nPledge : runs the donation form on our Give page and processes those donations (see Pledge's privacy policy )."
 },
 {
 "url": "https://abstraction-solutions.com/privacy.html",
 "title": "Privacy Policy",
 "heading": "Cookies and browser storage",
-"text": "We don't use advertising or tracking cookies, so there's no cookie banner to click through. GoatCounter counts visits without cookies. Your browser only stores what the site needs to work: your sign-in (if you sign in), a copy of your order list so it opens instantly (removed when you sign out), and drafts so a form isn't lost if you refresh."
+"text": "We don't use advertising or tracking cookies. On your first visit, a cookie bar at the bottom of the screen asks you to Accept or Decline . Accept turns on GoatCounter's visit counts (which use no cookies and no personal data); Decline keeps them off, and the rest of the site works the same either way. Your choice is saved in your browser, and you can change it any time with Cookie settings at the bottom of every page."
 },
 {
 "url": "https://abstraction-solutions.com/privacy.html",
 "title": "Privacy Policy",
 "heading": "Cookies and browser storage",
-"text": ", and drafts so a form isn't lost if you refresh. Stripe's payment form loads only when you choose to pay, and Google's sign-in button loads only on the order page, where you choose whether to use it. Pledge's donation form loads only on the Give page."
+"text": "Your browser only stores what the site needs to work: your cookie choice, your sign-in (if you sign in), a copy of your order list so it opens instantly (removed when you sign out), and drafts so a form isn't lost if you refresh. When you place an order, Cloudflare Turnstile (\"I am not a robot\") checks that you're a person before the order is sent; it runs only then."
+},
+{
+"url": "https://abstraction-solutions.com/privacy.html",
+"title": "Privacy Policy",
+"heading": "Cookies and browser storage",
+"text": "rson before the order is sent; it runs only then. Stripe's payment form loads only when you choose to pay, and Google's sign-in button loads only on the order page, where you choose whether to use it. Pledge's donation form loads only on the Give page."
 },
 {
 "url": "https://abstraction-solutions.com/privacy.html",
