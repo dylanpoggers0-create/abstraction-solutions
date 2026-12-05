@@ -590,7 +590,11 @@ function addCounter() {
     if (Consent.get() !== 'all' || document.querySelector('script[data-goatcounter]')) return;   // only with the visitor's OK, once
     const gc = document.createElement('script');
     gc.async = true;
-    gc.src = 'https://gc.zgo.at/count.js';
+    // a fixed version with its published fingerprint: the browser refuses it if one byte changes
+    // (https://www.goatcounter.com/help/countjs-versions)
+    gc.src = 'https://gc.zgo.at/count.v5.js';
+    gc.crossOrigin = 'anonymous';
+    gc.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
     gc.dataset.goatcounter = 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count';
     document.head.appendChild(gc);
 }
