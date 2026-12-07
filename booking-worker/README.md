@@ -13,7 +13,7 @@ strict CSP and no key ever reaches a browser:
 | `POST /api/book` | Checks everything again, re-checks freebusy, creates the event (Google Meet link for remote meetings), then has the confirmation emails sent |
 
 Rules live in `src/rules.js`: 1-hour meetings, weekdays 8:00 to 10:30 AM and weekends 3:00 to 4:00 PM Central (starts every
-30 minutes), at least 24 hours ahead, up to 28 days out. In person within about 50 miles of Memphis (35.1495, -90.0490)
+30 minutes), at least 12 hours ahead, up to 28 days out. In person within about 50 miles of Memphis (35.1495, -90.0490)
 or 40 miles of Gainesville (29.6516, -82.3248); everywhere else is Google Meet.
 
 **Google Meet:** the event is created with `conferenceData.createRequest` (`hangoutsMeet`) and `conferenceDataVersion=1`,
@@ -87,7 +87,7 @@ Never paste a secret into a chat, an issue or a file in this repo: secrets go in
    (adds it to consult.html's CSP connect-src and img-src and the form's data-api together), then
    `python3 tools/check_site.py`, commit and push.
 7. **Test end to end** on the live site with your own email: one Memphis address (in person) and one out-of-area address
-   (Meet link). Check both events, the invites and the two emails each, then delete the test events. A slot under 24 hours
+   (Meet link). Check both events, the invites and the two emails each, then delete the test events. A slot under 12 hours
    away and one outside the windows must be refused.
 
 **Costs:** Cloudflare Workers Free (100,000 requests a day, no card), Google Calendar API free, Google Meet links free with

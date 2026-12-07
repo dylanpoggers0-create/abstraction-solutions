@@ -195,7 +195,7 @@
         const wd = new Date(d + 'T12:00:00Z').getUTCDay();
         (wd === 0 || wd === 6 ? WEEKEND : WEEKDAY).forEach(function (t) {
             const ms = centralToMs(d, t);
-            if (ms < Date.now() + 86400000) return;      // at least 24 hours' notice
+            if (ms < Date.now() + 12 * 3600000) return;  // at least 12 hours' notice (the server checks this too)
             const o = document.createElement('option'); o.value = t;
             o.textContent = fmt(ms, TZ, false) + ' CT' + (offsetMin(ms, visitorTZ) !== offsetMin(ms, TZ) ? ' (' + fmt(ms, visitorTZ, false) + ' your time)' : '');
             els.time.appendChild(o);

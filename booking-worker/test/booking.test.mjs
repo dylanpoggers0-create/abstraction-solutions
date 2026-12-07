@@ -38,7 +38,8 @@ ok(new Date(centralToUtcMs('2026-12-10', '09:00')).toISOString() === '2026-12-10
 ok(new Date(centralToUtcMs('2027-03-15', '09:00')).toISOString() === '2027-03-15T14:00:00.000Z', '9:00 AM CT after the March change is 14:00 UTC (daylight time)');
 ok(isAllowedStart(centralToUtcMs('2027-01-09', '15:00'), centralToUtcMs('2027-01-01', '08:00')) && !isAllowedStart(centralToUtcMs('2027-01-09', '10:00'), centralToUtcMs('2027-01-01', '08:00')), 'Saturday: 3 PM is allowed, 10 AM is not');
 ok(isAllowedStart(centralToUtcMs('2027-01-11', '10:30'), centralToUtcMs('2027-01-01', '08:00')) && !isAllowedStart(centralToUtcMs('2027-01-11', '11:00'), centralToUtcMs('2027-01-01', '08:00')), 'Monday: 10:30 AM is the last start, 11 AM is not allowed');
-ok(!isAllowedStart(centralToUtcMs('2027-01-12', '09:00'), centralToUtcMs('2027-01-11', '10:00')), 'less than 24 hours away is not allowed');
+ok(!isAllowedStart(centralToUtcMs('2027-01-12', '09:00'), centralToUtcMs('2027-01-11', '22:00')), 'less than 12 hours away is not allowed');
+ok(isAllowedStart(centralToUtcMs('2027-01-12', '09:00'), centralToUtcMs('2027-01-11', '20:00')), 'the evening before (13 hours away) is allowed');
 ok(!isAllowedStart(centralToUtcMs('2027-01-11', '09:15'), centralToUtcMs('2027-01-01', '08:00')), 'off the half hour is not allowed');
 ok(areaFor(35.0868, -89.8101).name === 'Memphis' && areaFor(34.9739, -90.0090).name === 'Memphis', 'Germantown and Southaven, MS are in the Memphis area');
 ok(areaFor(29.6519, -82.3229).name === 'Gainesville' && areaFor(36.1612, -86.7757) === null, 'Gainesville is in range; Nashville is outside both');

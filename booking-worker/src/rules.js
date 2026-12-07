@@ -3,7 +3,7 @@
 
 export const TZ = 'America/Chicago';
 export const MEETING_MINUTES = 60;
-export const NOTICE_HOURS = 24;          // never offer a start time less than 24 hours away
+export const NOTICE_HOURS = 12;          // never offer a start time less than 12 hours away (Dylan's email flags anything under a day)
 export const LOOKAHEAD_DAYS = 28;        // how far ahead the form can book
 
 // The two places Dylan meets in person (city centres) and how far out "in person" goes
