@@ -40,7 +40,7 @@ CSS = ["style.css",
        "services/models.page.css",
        "services/workflows.page.css"]
 # nav.js loads the other scripts by name; its condensed copy loads their condensed copies
-LOADS = ["ux", "float", "feel", "gideon", "account"]
+LOADS = ["ux", "feel", "gideon", "account"]
 
 
 def fingerprint(path):

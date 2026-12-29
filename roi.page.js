@@ -71,7 +71,7 @@
             vals.forEach(function (v, i) {
                 const x = 8 + i * 39.5, w = 28;
                 const y0 = Math.min(y(v), zero), h = Math.max(2, Math.abs(y(v) - zero));
-                const col = v >= 0 ? '#7ee96f' : '#ff8a80';
+                const col = v >= 0 ? '#8FA887' : '#ff8a80';
                 s += '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="4" fill="' + col + '" opacity="0.85"/>';
                 if (i % 2 === 1 || i === 0) {
                     s += '<text x="' + (x + w / 2) + '" y="198" fill="#9aa69c" font-size="11" text-anchor="middle">' + (i + 1) + '</text>';

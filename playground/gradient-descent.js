@@ -242,7 +242,7 @@
         grad.addColorStop(0, '#3fbf5a'); grad.addColorStop(0.5, '#e9fbe5'); grad.addColorStop(1, '#3fbf5a');
         ctx.save();
         ctx.strokeStyle = grad; ctx.lineWidth = 3; ctx.lineJoin = 'round';
-        ctx.shadowColor = 'rgba(126,233,111,0.55)'; ctx.shadowBlur = 12;
+        ctx.shadowColor = 'rgba(143,168,135,0.55)'; ctx.shadowBlur = 12;
         ctx.beginPath();
         let pen = false;
         view.pts.forEach(function (p) {
@@ -280,7 +280,7 @@
         // green start marker
         const s0x = sx(steps[0].x), s0y = sy(steps[0].fx);
         if (isFinite(s0y)) {
-            ctx.strokeStyle = '#7ee96f'; ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#8FA887'; ctx.lineWidth = 2.5;
             ctx.beginPath(); ctx.arc(s0x, s0y, 9, 0, 6.2832); ctx.stroke();
         }
 
@@ -319,9 +319,9 @@
         if (isFinite(by)) {
             const X = sx(bx), Y = clamp(sy(by), -50, H + 50);
             const g = ctx.createRadialGradient(X - 3, Y - 3, 1, X, Y, 11);
-            g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#c9f7be'); g.addColorStop(1, '#7ee96f');
+            g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#c9f7be'); g.addColorStop(1, '#8FA887');
             ctx.save();
-            ctx.shadowColor = 'rgba(126,233,111,0.9)'; ctx.shadowBlur = 22;
+            ctx.shadowColor = 'rgba(143,168,135,0.9)'; ctx.shadowBlur = 22;
             ctx.fillStyle = g;
             ctx.beginPath(); ctx.arc(X, Y, 10, 0, 6.2832); ctx.fill();
             ctx.restore();

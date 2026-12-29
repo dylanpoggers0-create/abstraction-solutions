@@ -138,7 +138,7 @@
         if (history.length < 2) return;
         const n = Math.max(history.length - 1, 1);
         cx.save();
-        cx.strokeStyle = '#7ee96f'; cx.lineWidth = 2.2; cx.shadowColor = 'rgba(126,233,111,0.6)'; cx.shadowBlur = 8;
+        cx.strokeStyle = '#8FA887'; cx.lineWidth = 2.2; cx.shadowColor = 'rgba(143,168,135,0.6)'; cx.shadowBlur = 8;
         cx.beginPath();
         history.forEach(function (f, i) { const x = P + w * i / n, y = P + h * (1 - f); i ? cx.lineTo(x, y) : cx.moveTo(x, y); });
         cx.stroke();

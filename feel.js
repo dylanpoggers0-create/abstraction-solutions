@@ -35,7 +35,7 @@
         sparks: false,     // the main buttons throw a ring and sparks where you click
         dimPeers: false    // hovering a card dims the others in its row
     };
-    const PRESSABLE = '[data-af~="btn"], .side-tab, .acct-tab, .coin-tab, button:not([disabled]), [role="button"], .cmdk-item, summary';
+    const PRESSABLE = 'a.pill, .side-tab, .acct-tab, .coin-tab, button:not([disabled]), [role="button"], .cmdk-item, summary';
 
     function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
     function anim(el, frames, opts) { return el.animate ? el.animate(frames, opts) : null; }
@@ -150,14 +150,6 @@
         });
     }
 
-    /* ---------- the footer's gloss follows the cursor ---------- */
-    if (fine) document.addEventListener('pointermove', function (e) {
-        const f = e.target.closest && e.target.closest('footer.site-footer');
-        if (!f) return;
-        const r = f.getBoundingClientRect();
-        f.style.setProperty('--fx', (e.clientX - r.left) + 'px');
-        f.style.setProperty('--fy', (e.clientY - r.top) + 'px');
-    }, { passive: true });
 
     /* ---------- moving in arcs + follow through: menu links swing in one by one ---------- */
     ready(function () {
