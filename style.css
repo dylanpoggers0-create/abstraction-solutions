@@ -5,23 +5,28 @@
    Page-only styles stay in that page's own <style> tag.
    ========================================================= */
 
-/* Brand colors in one place. Change them here and every page updates. */
+/* Brand colors in one place. Change them here and every page updates.
+   Chalk variant: warm off-white page; bright green/pink stay for fills, glows and glitch
+   offsets; --*-ink tokens are darkened for text on chalk (WCAG AA). */
 :root {
+    --page: #f4f1ea;
+    --ink: #1a1a18;
     --green: #7ee96f;
-    --green-soft: rgba(126, 233, 111, 0.12);
-    --green-dim: rgba(126, 233, 111, 0.35);
-    /* Secondary accent: hot pink for glitch channel-split and hover sparks. ~7.4:1 on black (WCAG AAA). */
+    --green-ink: #0d7a18;    /* ~4.9:1 on --page */
+    --green-soft: rgba(13, 122, 24, 0.1);
+    --green-dim: rgba(126, 233, 111, 0.45);
     --pink: #ff4fd8;
-    --pink-soft: rgba(255, 79, 216, 0.14);
-    --pink-dim: rgba(255, 79, 216, 0.4);
-    --text-muted: #9aa69c;
-    --nav-bg: #121212;       /* the really dark gray side nav */
-    --nav-line: #262626;
-    --panel: #0b100c;        /* card backgrounds */
-    --line: #1e2a20;         /* card borders */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* UI responses: hover, press, open */
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* things moving on screen */
-    color-scheme: dark;      /* the browser's own parts (scrollbars, dropdown lists, date pickers, autofill) match the dark site */
+    --pink-ink: #a01288;     /* ~6.3:1 on --page */
+    --pink-soft: rgba(160, 18, 136, 0.12);
+    --pink-dim: rgba(255, 79, 216, 0.35);
+    --text-muted: #5c5a54;
+    --nav-bg: #ebe6dc;
+    --nav-line: #d4cec2;
+    --panel: #fffcf6;
+    --line: #d4cec2;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    color-scheme: light;
 }
 
 * {
@@ -33,12 +38,16 @@ html {
 }
 
 body {
-    background-color: black;
-    color: white;
+    background-color: var(--page);
+    color: var(--ink);
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    /* Cheap matte chalk grain — tiny SVG noise, no image assets */
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    background-attachment: fixed;
 }
 
 /* every icon is a small inline SVG that takes the text color */
@@ -494,11 +503,12 @@ footer {
 
 /* the page itself must be see-through for the video to show */
 body:has(.bg-loop) {
-    background-color: transparent;
+    /* Keep chalk visible under the soft video texture (was transparent → html black showed through) */
+    background-color: var(--page);
 }
 
 html {
-    background-color: black;
+    background-color: var(--page);
 }
 /* ---------------------------------------------------------
    FEATURE STATUS BADGES: say honestly what works today.
@@ -707,15 +717,15 @@ kbd {
 }
 
 :root {
-    --paper: #f5f8f4;                          /* the white */
-    --frost: rgba(255, 255, 255, 0.08);       /* glass fill */
-    --frost-top: rgba(255, 255, 255, 0.16);   /* glass fill, lit edge */
-    --rim: rgba(255, 255, 255, 0.17);          /* glass edge */
-    --rim-hi: rgba(255, 255, 255, 0.34);
-    --text-muted: #c4ccc5;
-    --float-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset,
-                    0 40px 70px -40px rgba(0, 0, 0, 0.95),
-                    0 18px 30px -24px rgba(0, 0, 0, 0.8);
+    --paper: #fffcf6;                          /* light fill / lead buttons on chalk */
+    --frost: rgba(255, 255, 255, 0.55);        /* glass fill on chalk */
+    --frost-top: rgba(255, 255, 255, 0.72);
+    --rim: rgba(26, 26, 24, 0.12);
+    --rim-hi: rgba(26, 26, 24, 0.22);
+    --text-muted: #5c5a54;
+    --float-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset,
+                    0 28px 50px -36px rgba(26, 26, 24, 0.28),
+                    0 12px 24px -18px rgba(26, 26, 24, 0.16);
 }
 
 body,
@@ -730,7 +740,7 @@ body {
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color: var(--paper);
+    color: var(--ink);
 }
 
 h1, h2, h3, .section-title, .brand-name {
@@ -2894,3 +2904,204 @@ footer.site-footer .f-cookies:focus-visible { outline: 2px solid var(--green); o
     .hero-text h1, .hero h1 { margin-bottom: 8px; }
     .ff-clarifier { margin-top: 8px; line-height: 1.45; }
 }
+
+/* =========================================================
+   Chalk variant adaptations — light page, same layout & accents.
+   Bright --green / --pink stay for fills, glows, glitch offsets.
+   --green-ink / --pink-ink are for text on chalk (WCAG AA).
+   ========================================================= */
+
+/* Soften the looping video so it reads as texture on chalk */
+.bg-loop {
+    opacity: 0.07 !important;
+    mix-blend-mode: multiply;
+    filter: grayscale(0.15) contrast(0.9);
+}
+
+/* Floating header: frosted chalk glass instead of black glass */
+.header-container {
+    background-color: rgba(244, 241, 234, 0.82) !important;
+    border-color: rgba(26, 26, 24, 0.18) !important;
+    box-shadow: 0 8px 28px -16px rgba(26, 26, 24, 0.28), 0 0 18px var(--green-soft) !important;
+}
+.header-container:hover {
+    border-color: var(--green-ink) !important;
+    box-shadow: 0 8px 28px -16px rgba(26, 26, 24, 0.3), 0 0 16px var(--green-dim) !important;
+}
+.brand-name,
+.brand-name.af-split .af-ch {
+    color: var(--ink) !important;
+    -webkit-text-fill-color: var(--ink) !important;
+    filter: drop-shadow(0 0 18px rgba(13, 122, 24, 0.18));
+}
+.brand-name.af-split .af-ch.af-glyph,
+.brand-name .af-ch.af-glyph {
+    -webkit-text-fill-color: var(--green-ink) !important;
+    color: var(--green-ink) !important;
+}
+.header-container:hover .brand-name {
+    filter: drop-shadow(0 0 22px rgba(13, 122, 24, 0.28));
+}
+@keyframes af-ch-glint {
+    0%, 7%, 100% { color: var(--ink); text-shadow: none; }
+    3% { color: var(--green-ink); text-shadow: -1px 0 0 var(--pink-dim), 0 0 16px rgba(126, 233, 111, 0.35); }
+}
+@keyframes af-logo {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(13, 122, 24, 0.35), 0 0 16px rgba(126, 233, 111, 0.22), 0 0 40px rgba(126, 233, 111, 0.1); }
+    50% { box-shadow: 0 0 0 1px rgba(13, 122, 24, 0.5), 0 0 20px rgba(126, 233, 111, 0.32), 0 0 48px rgba(126, 233, 111, 0.14), 0 0 28px var(--pink-soft); }
+}
+
+/* Side nav + floating chrome on chalk */
+.side-nav {
+    background-color: var(--nav-bg) !important;
+    border-color: var(--nav-line) !important;
+    color: var(--ink) !important;
+    box-shadow: 8px 0 40px rgba(26, 26, 24, 0.18) !important;
+}
+.side-tab, .acct-tab, .cart-tab, .coin-tab {
+    background-color: rgba(255, 252, 246, 0.92) !important;
+    border-color: rgba(26, 26, 24, 0.2) !important;
+    color: var(--ink) !important;
+    box-shadow: 0 10px 28px -18px rgba(26, 26, 24, 0.35) !important;
+}
+.side-tab:hover, .acct-tab:hover, .cart-tab:hover,
+.side-tab:focus-visible, .acct-tab:focus-visible, .cart-tab:focus-visible {
+    color: var(--green-ink) !important;
+    border-color: var(--green-ink) !important;
+}
+.side-links a { color: var(--ink) !important; }
+.side-links a:hover, .side-links a[aria-current="page"] {
+    color: var(--green-ink) !important;
+    background-color: var(--green-soft) !important;
+}
+
+/* Pills / CTAs */
+.pill {
+    background-color: transparent !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
+}
+.pill:hover {
+    background-color: var(--ink) !important;
+    color: var(--page) !important;
+    box-shadow: 0 0 14px rgba(26, 26, 24, 0.15), 0 0 10px var(--pink-soft) !important;
+}
+.pill.primary {
+    border-color: var(--green-ink) !important;
+    color: var(--green-ink) !important;
+    box-shadow: 0 0 18px rgba(126, 233, 111, 0.28) !important;
+}
+.pill.primary:hover {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #061006 !important;
+    box-shadow: 0 0 20px rgba(126, 233, 111, 0.4), 0 0 12px var(--pink-dim) !important;
+}
+
+/* Text accents: ink greens/pinks on chalk; bright values reserved for fills/glows/glitch */
+.eyebrow,
+.ff-more, .ww-link, .ff-path-go,
+.ff-path:hover .ff-path-name, .ff-path:focus-visible .ff-path-name,
+main a:not([data-af]):not(.pill):not([class*="btn"]),
+.section-sub a,
+footer.site-footer a,
+.consent-bar a,
+.lang-switch {
+    color: var(--green-ink) !important;
+}
+.ff-more:hover, .ww-link:hover, .ff-path-go:hover,
+.ff-more:focus-visible, .ww-link:focus-visible, .ff-path-go:focus-visible,
+main a:not([data-af]):not(.pill):not([class*="btn"]):hover {
+    text-shadow: -1px 0 0 var(--pink-ink), 1px 0 0 rgba(13, 122, 24, 0.35) !important;
+}
+
+/* Body / hero copy that was light-gray on black */
+.hero-text p, .hero .ww-sub, .hero .ww-where, .ff-clarifier,
+.section-sub, .about-text p, .lead, .ww-tier p, .ww-block p,
+.service-card p, .legal p, .legal li {
+    color: #3f3d38 !important;
+}
+h1, h2, h3, .section-title { color: var(--ink) !important; }
+.hero-text h1 span, .about-text strong, .ww-name { color: var(--green-ink) !important; }
+
+/* Cards / panels */
+.service-card, .ff-tier, .ff-path, .ww-tier, .ww-faq-item, .panel,
+.ff-quote, .give-card, .qz-stat, .pg-card {
+    background-color: var(--panel) !important;
+    border-color: var(--line) !important;
+    box-shadow: 0 16px 40px -28px rgba(26, 26, 24, 0.22) !important;
+}
+.service-card:hover, .ff-path:hover, .ff-tier:hover {
+    border-color: var(--green-ink) !important;
+    box-shadow: 0 18px 44px -28px rgba(26, 26, 24, 0.28), 0 0 20px rgba(126, 233, 111, 0.18) !important;
+}
+
+/* Consent bar on chalk */
+.consent-bar {
+    background: rgba(255, 252, 246, 0.96) !important;
+    border-color: rgba(13, 122, 24, 0.35) !important;
+    color: var(--ink) !important;
+    box-shadow: 0 18px 50px rgba(26, 26, 24, 0.22) !important;
+}
+.consent-bar p { color: #3f3d38 !important; }
+
+/* Footer */
+footer, footer.site-footer {
+    color: var(--text-muted) !important;
+}
+footer.site-footer {
+    background: rgba(255, 252, 246, 0.7);
+    border-color: var(--line) !important;
+}
+footer.site-footer .f-brand { color: var(--ink) !important; }
+footer.site-footer .f-cookies { color: #3f3d38 !important; }
+footer.site-footer .f-cookies:hover { color: var(--green-ink) !important; }
+
+/* Chat button (injected styles are dark; soften on chalk) */
+.chat-btn {
+    background: var(--panel) !important;
+    color: var(--ink) !important;
+    border-color: var(--green-ink) !important;
+    box-shadow: 0 8px 24px rgba(26, 26, 24, 0.2) !important;
+}
+
+/* Soften green glows sitewide so they don't blow out on chalk */
+.ff-photo, .founder img, .resume-photo img {
+    box-shadow: 0 0 28px rgba(126, 233, 111, 0.28), 0 12px 28px rgba(26, 26, 24, 0.12) !important;
+    border-color: var(--green-ink) !important;
+}
+.gw .af-ch.af-glyph,
+.home-quote-text .af-ch.af-glyph {
+    color: var(--green-ink) !important;
+    -webkit-text-fill-color: var(--green-ink) !important;
+}
+
+/* Selection / focus remain brand-forward */
+::selection {
+    background: rgba(126, 233, 111, 0.45);
+    color: #061006;
+}
+:focus-visible {
+    outline-color: var(--green-ink);
+}
+
+/* Float surfaces: lighter glass */
+[data-af~="surface"] {
+    background-image:
+        radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), rgba(13, 122, 24, 0.06), transparent 42%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 252, 246, 0.35)) !important;
+    border-color: rgba(26, 26, 24, 0.12) !important;
+}
+.af-light {
+    background: radial-gradient(closest-side, rgba(13, 122, 24, 0.08), rgba(255, 79, 216, 0.03) 55%, transparent 100%) !important;
+}
+.af-aura {
+    background: radial-gradient(closest-side, rgba(126, 233, 111, 0.12), rgba(255, 79, 216, 0.04) 50%, transparent 70%) !important;
+    opacity: 0.55;
+}
+
+/* Scrollbar for light page */
+html { scrollbar-color: #c4bdb0 #f4f1ea; }
+::-webkit-scrollbar-track { background: #f4f1ea; }
+::-webkit-scrollbar-thumb { background: #c4bdb0; border-color: #f4f1ea; }
+::-webkit-scrollbar-thumb:hover { background: #a89f90; }
