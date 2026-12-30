@@ -114,7 +114,7 @@ video {
     font-style: normal;
     color: var(--accent-text);
     text-shadow:
-        -1.5px 0 0 var(--pink),
+        -1.5px 0 0 var(--orange),
         1.5px 0 0 var(--green),
         0 0 14px rgb(var(--accent-rgb) / 0.55);
 }

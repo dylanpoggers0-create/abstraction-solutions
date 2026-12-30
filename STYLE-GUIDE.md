@@ -1,6 +1,6 @@
 # Style guide
 
-The site is pure black with two co-primary brand colors, neon green (`#7ee96f`) and hot pink (`#ff4fd8`), paired green and pink glows, frosted glass on floating chrome, a looping background video, cursor light, and title glitch. Layout still uses the page structure and shared components below. Tokens live in `:root` at the top of `style.css`. The float layer in `float.js` + the float styles at the end of `style.css` own the glowing surfaces, lights and glitch.
+This is the orange variant, a nod to Florida's green and orange. The site is pure black with two co-primary brand colors, neon green (`#7ee96f`) and neon orange (`#ff8a1f`), paired green and orange glows, frosted glass on floating chrome, a looping background video, cursor light, and title glitch. Layout still uses the page structure and shared components below. Tokens live in `:root` at the top of `style.css`. The float layer in `float.js` + the float styles at the end of `style.css` own the glowing surfaces, lights and glitch.
 
 ## Palette
 
@@ -14,23 +14,23 @@ The site is pure black with two co-primary brand colors, neon green (`#7ee96f`) 
 | `--green` | `#7ee96f` | **Primary** brand color: CTAs, links, highlights, card edges |
 | `--green-soft` | `rgba(126, 233, 111, 0.12)` | Soft green fills |
 | `--green-dim` | `rgba(126, 233, 111, 0.35)` | Green glows and borders |
-| `--pink` | `#ff4fd8` | **Primary** brand color, equal weight with green |
-| `--pink-soft` | `rgba(255, 79, 216, 0.12)` | Soft pink fills |
-| `--pink-dim` | `rgba(255, 79, 216, 0.4)` | Pink glows and borders |
-| `--accent`, `--accent-text`, `--accent-soft`, `--accent-dim`, `--accent-rgb` | green by default | What components read. Pink zones switch these to pink |
+| `--orange` | `#ff8a1f` | **Primary** brand color, equal weight with green |
+| `--orange-soft` | `rgba(255, 138, 31, 0.12)` | Soft orange fills |
+| `--orange-dim` | `rgba(255, 138, 31, 0.4)` | Orange glows and borders |
+| `--accent`, `--accent-text`, `--accent-soft`, `--accent-dim`, `--accent-rgb` | green by default | What components read. Orange zones switch these to orange |
 | `--accent-pair` | the other brand color | Hover/focus glow and offset edge on buttons |
-| `--brand-gradient` | green → pink | Dividers and section-title rules |
+| `--brand-gradient` | green → orange | Dividers and section-title rules |
 
-`--green` on black is about 13:1 and `--pink` on black about 7.4:1, both above WCAG AA. Put black text on filled green or pink buttons.
+`--green` on black is about 13:1 and `--orange` on black about 8.9:1, both above WCAG AA. Put black text on filled green or orange buttons.
 
-Green and pink share the page about 50/50:
+Green and orange share the page about 50/50:
 
-- The header sets "SOLUTIONS" in pink over a green-to-pink hairline.
-- Each hero has green light on the left and pink light on the right. "Simple." runs green to pink, and titles carry a pink/green channel split.
-- The headshot has a green edge and a pink offset glow.
-- Primary buttons are filled with their zone's color and edged in the other. Hover and focus glow in the other color; links glow pink.
-- Eyebrows and section labels are pink. Learn / Consult / Build, service cards, values, FAQ rows and other repeated cards alternate green and pink.
-- To make a new block pink, add its selector to the pink-zone list at the end of `style.css`.
+- The header sets "SOLUTIONS" in orange over a green-to-orange hairline.
+- Each hero has green light on the left and orange light on the right. "Simple." runs green to orange, and titles carry an orange/green channel split.
+- The headshot has a green edge and an orange offset glow.
+- Primary buttons are filled with their zone's color and edged in the other. Hover and focus glow in the other color; links glow orange.
+- Eyebrows and section labels are orange. Learn / Consult / Build, service cards, values, FAQ rows and other repeated cards alternate green and orange.
+- To make a new block orange, add its selector to the orange-zone list at the end of `style.css`.
 
 Do not mute the green or replace the black with a warm charcoal. Glows, glass, the background video, cursor light/aura and title glitch are part of the identity.
 
@@ -45,7 +45,7 @@ Do not mute the green or replace the black with a warm charcoal. Glows, glass, t
 - Surfaces get `data-af="surface"` with green-tinted glass and glow shadows.
 - Buttons get `data-af="btn"` variants (`accent`, `solid`, `ghost`, `lead`).
 - `.af-light` follows the cursor; `.af-aura` is a drifting green glow.
-- Title glitch (`FX.titleGlitch` / `FX.titleLoop`) scrambles the brand through the glitch faces. Glitching letters use a pink+green chromatic split (`--pink` / `--green` text-shadow). The home headline keeps a split at rest and glitches every few seconds; under `prefers-reduced-motion` only the still split remains. It must stay off under `prefers-reduced-motion` (float.js already bails out early).
+- Title glitch (`FX.titleGlitch` / `FX.titleLoop`) scrambles the brand through the glitch faces. Glitching letters use an orange+green chromatic split (`--orange` / `--green` text-shadow). The home headline keeps a split at rest and glitches every few seconds; under `prefers-reduced-motion` only the still split remains. It must stay off under `prefers-reduced-motion` (float.js already bails out early).
 - `.bg-loop` is the silent network video behind the page (`nav.js`).
 
 ## Layout and structure
