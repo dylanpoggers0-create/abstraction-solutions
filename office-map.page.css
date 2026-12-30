@@ -13,21 +13,21 @@
 /* inside a page's main text (services/automation.html): a lighter card, so it reads as something to try, not a dark block */
 .office-map.om-in-main { margin-top: 56px; margin-bottom: 56px; }
 .office-map.om-in-main .om-stage {
-    border-color: rgba(126, 233, 111, 0.38);
-    background-color: #0c1a12;
-    background-image: radial-gradient(70% 65% at 50% 56%, rgba(126, 233, 111, 0.2), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%);
-    box-shadow: 0 0 0 6px rgba(126, 233, 111, 0.05), 0 24px 60px rgba(0, 0, 0, 0.45);
+    border-color: rgb(var(--accent-rgb) / 0.38);
+    background-color: #ece7dd;
+    background-image: radial-gradient(70% 65% at 50% 56%, rgb(var(--accent-rgb) / 0.2), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 40%);
+    box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / 0.05), 0 24px 60px -20px rgba(60, 50, 35, 0.3);
 }
 .office-map.om-in-main .om-svg { filter: brightness(1.32) saturate(1.05); }
-.office-map.om-in-main .om-intro .om-lede { color: #dfe7df; }
+.office-map.om-in-main .om-intro .om-lede { color: #2c2b27; }
 .om-intro { max-width: 760px; margin: 0 auto 16px; text-align: center; }
 .om-intro h1, .om-intro h2 { margin: 0 0 6px; text-wrap: balance; }
-.office-map .om-intro h2 { color: #fff; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.office-map .om-intro h2 { color: var(--ink); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; letter-spacing: 0; text-transform: none; }
 .office-map .om-intro h2::before, .office-map .om-intro h2::after { content: none; }
 .om-full .om-intro { margin-bottom: 12px; }
 .om-full .om-intro h1 { font-size: clamp(1.5rem, 2.3vw, 2.15rem); line-height: 1.15; }
 .om-lede { margin: 0; color: var(--text-muted); font-size: 1.02rem; }
-.om-lede a { color: var(--green); font-weight: bold; }
+.om-lede a { color: var(--accent-text); font-weight: bold; }
 
 .om-stage {
     position: relative;
@@ -36,8 +36,8 @@
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 28px;
-    background-color: #020403;
-    background-image: radial-gradient(60% 55% at 50% 58%, rgba(126, 233, 111, 0.09), transparent 70%);
+    background-color: #ece7dd;
+    background-image: radial-gradient(60% 55% at 50% 58%, rgb(var(--accent-rgb) / 0.22), transparent 70%);
     isolation: isolate;
 }
 .om-bob { position: absolute; inset: 0; will-change: transform; animation: om-bob 7s ease-in-out infinite; }
@@ -63,7 +63,7 @@
 .om-floor { transition: fill 0.2s var(--ease-out); }
 .om-room.is-hot .om-lift { transform: translateY(-5px); }
 .om-room.is-hot .om-shadow { opacity: 0.55; }
-.om-room.is-hot .om-edge { stroke: var(--green); }
+.om-room.is-hot .om-edge { stroke: var(--accent); }
 .om-room.is-hot .om-floor { fill: #1a2a1f; }
 /* props move once: on hover (floor), and in a stagger once the camera has arrived (room) */
 .om-stage[data-state="floor"] .om-room.is-hot .om-prop,
@@ -84,7 +84,7 @@
 .om-stage[data-state="zoom"] .om-slab,
 .om-stage[data-state="room"] .om-slab { opacity: 0.12; }
 .om-room.is-open .om-walls { opacity: 0.22; }                       /* walls fade to a cutaway */
-.om-room.is-open .om-edge { stroke: rgba(126, 233, 111, 0.55); }
+.om-room.is-open .om-edge { stroke: rgb(var(--accent-rgb) / 0.55); }
 .om-stage:not([data-state="floor"]) .om-bob { animation-play-state: paused; }
 /* back: the rooms come back to full brightness one after another */
 .om-stage[data-state="out"] .om-svg > .om-room:nth-of-type(3) { transition-delay: 50ms; }
@@ -127,8 +127,8 @@
 .om-tags { position: absolute; inset: 0; pointer-events: none; }
 .om-tag {
     position: absolute; display: grid; gap: 2px; min-width: 140px; padding: 8px 12px;
-    border: 1px solid rgba(126, 233, 111, 0.35); border-radius: 12px; background: rgba(5, 9, 6, 0.92);
-    color: #fff; font-size: 0.85rem; line-height: 1.35; text-align: center;
+    border: 1px solid rgb(var(--accent-rgb) / 0.35); border-radius: 12px; background: rgba(255, 252, 246, 1);
+    color: var(--ink); font-size: 0.85rem; line-height: 1.35; text-align: center;
     transform: translate(-50%, -100%) translateY(4px) scale(0.94); transform-origin: 50% 100%;
     opacity: 0; transition: opacity 0.16s var(--ease-out), transform 0.2s var(--ease-out);
 }
@@ -137,8 +137,8 @@
 .om-tag.is-hot { opacity: 1; transform: translate(-50%, -100%) translateY(-6px) scale(1); }
 .om-stage:not([data-state="floor"]) .om-tag { opacity: 0; }
 .om-chip {
-    position: absolute; top: 14px; left: 14px; padding: 5px 12px; border: 1px solid rgba(126, 233, 111, 0.35);
-    border-radius: 999px; background: rgba(5, 9, 6, 0.85); color: #dff7da; font-size: 0.8rem; pointer-events: none;
+    position: absolute; top: 14px; left: 14px; padding: 5px 12px; border: 1px solid rgb(var(--accent-rgb) / 0.35);
+    border-radius: 999px; background: rgba(255, 252, 246, 0.95); color: #2c2b27; font-size: 0.8rem; pointer-events: none;
     transition: opacity 0.3s var(--ease-out);
 }
 .om-stage.has-used .om-chip, .om-stage:not([data-state="floor"]) .om-chip { opacity: 0; }
@@ -149,8 +149,8 @@
     position: absolute; top: 50%; right: 16px; z-index: 2;
     width: min(340px, 42%); max-height: calc(100% - 32px); overflow: hidden;
     padding: 20px 20px 16px; box-sizing: border-box;
-    border: 1px solid rgba(126, 233, 111, 0.3); border-radius: 22px;
-    background: rgba(8, 13, 9, 0.96); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgb(var(--accent-rgb) / 0.3); border-radius: 22px;
+    background: rgba(255, 252, 246, 1); box-shadow: 0 30px 80px rgba(60, 50, 35, 0.18);
     opacity: 0; transform: translate(28px, -50%);
     transition: opacity 0.3s var(--ease-out), transform 0.45s var(--ease-out);
 }
@@ -163,17 +163,17 @@
 @keyframes om-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .om-stage { container-type: inline-size; }
-.om-card-title { margin: 0 0 6px; color: #fff; font-size: 1.3rem; line-height: 1.2; letter-spacing: 0; text-transform: none; }
-.om-card-task { margin: 0 0 12px; color: #e6ece6; font-size: 1rem; line-height: 1.5; }
+.om-card-title { margin: 0 0 6px; color: var(--ink); font-size: 1.3rem; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.om-card-task { margin: 0 0 12px; color: #2c2b27; font-size: 1rem; line-height: 1.5; }
 .om-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .om-chips li {
-    padding: 5px 11px; border: 1px solid rgba(126, 233, 111, 0.35); border-radius: 999px;
-    background: rgba(126, 233, 111, 0.08); color: #e9f7e6; font-size: 0.86rem; line-height: 1.3;
+    padding: 5px 11px; border: 1px solid rgb(var(--accent-rgb) / 0.35); border-radius: 999px;
+    background: rgb(var(--accent-rgb) / 0.08); color: #2c2b27; font-size: 0.86rem; line-height: 1.3;
 }
-.om-saved { margin: 0 0 10px; color: #dfe6df; line-height: 1.5; font-size: 0.95rem; }
-.om-saved-k { color: var(--green); font-weight: bold; }
-.om-call { margin: 0 0 10px; color: #dfe6df; font-size: 0.95rem; }
-.om-call a { color: var(--green); font-weight: bold; }
+.om-saved { margin: 0 0 10px; color: #2c2b27; line-height: 1.5; font-size: 0.95rem; }
+.om-saved-k { color: var(--accent-text); font-weight: bold; }
+.om-call { margin: 0 0 10px; color: #2c2b27; font-size: 0.95rem; }
+.om-call a { color: var(--accent-text); font-weight: bold; }
 .om-card-cta { margin-top: 4px; }
 .om-card-cta .ff-clarifier { font-size: 0.82rem; line-height: 1.45; margin-bottom: 0; }
 .om-card-cta .pill { margin: 0; }
@@ -200,9 +200,9 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000;
     max-height: min(80vh, max(60vh, 500px)); overflow-y: auto; overscroll-behavior: contain;   /* 60vh, a little taller on short phones */
     padding: 14px 18px calc(12px + env(safe-area-inset-bottom)); box-sizing: border-box;
-    border: 1px solid rgba(126, 233, 111, 0.3); border-bottom: 0; border-radius: 22px 22px 0 0;
-    background-color: #070b08 !important;   /* some pages clear backgrounds on direct children of <body> */
-    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7); opacity: 1;
+    border: 1px solid rgb(var(--accent-rgb) / 0.3); border-bottom: 0; border-radius: 22px 22px 0 0;
+    background-color: var(--panel) !important;   /* some pages clear backgrounds on direct children of <body> */
+    box-shadow: 0 -20px 60px rgba(60, 50, 35, 0.21); opacity: 1;
     transform: translateY(100%); transition: transform 0.4s var(--ease-out);
 }
 .om-card.om-sheet.is-in { transform: translateY(0); }

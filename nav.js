@@ -149,15 +149,15 @@ function fillNewsletters() {
         css.id = 'nl-css';
         css.textContent =
             '.nl{max-width:560px;margin:0 auto;text-align:center}' +
-            '.nl h3{margin:0 0 6px;color:#fff;font-size:1.1rem}' +
+            '.nl h3{margin:0 0 6px;color:#1a1a18;font-size:1.1rem}' +
             '.nl p{margin:0 auto 14px;color:var(--text-muted,#9aa69c);max-width:none}' +
             '.nl form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}' +
             '.nl input{flex:1 1 220px;max-width:320px;padding:12px 16px;border-radius:50px;border:1px solid var(--line,#1e2a20);' +
-                'background:var(--panel,#0b100c);color:#fff;font:inherit}' +
+                'background:var(--panel,#0b100c);color:#1a1a18;font:inherit}' +
             '.nl input:focus{outline:none;border-color:var(--green,#7ee96f)}' +
             '.nl button{padding:12px 22px;border-radius:50px;border:1px solid var(--green,#7ee96f);background:var(--green,#7ee96f);' +
                 'color:#061006;font:inherit;font-weight:bold;cursor:pointer}' +
-            '.nl .nl-thanks{color:var(--green,#7ee96f);font-weight:bold;margin:0}' +
+            '.nl .nl-thanks{color:var(--green-text,#0b6614);font-weight:bold;margin:0}' +
             '.nl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';
         document.head.appendChild(css);
     }
@@ -395,17 +395,17 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
     css.textContent =
         '.site-footer{max-width:1000px;margin:60px auto 0;padding:34px 24px 40px;border-top:1px solid var(--line,#1e2a20);' +
             'display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;text-align:left;color:var(--text-muted,#9aa69c);font-size:.9rem}' +
-        '.site-footer .f-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:bold;letter-spacing:2px;font-size:.85rem}' +
+        '.site-footer .f-brand{display:flex;align-items:center;gap:12px;color:#1a1a18;font-weight:bold;letter-spacing:2px;font-size:.85rem}' +
         '.site-footer .f-brand img{width:34px;height:34px;border-radius:8px}' +
         '.site-footer p{margin:10px 0 0;max-width:280px;line-height:1.5}' +
-        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.85rem;font-weight:700;letter-spacing:0}' +
+        '.site-footer .f-h{margin:0 0 10px;color:var(--green-text,#0b6614);font-size:.85rem;font-weight:700;letter-spacing:0}' +
         '.site-footer ul{list-style:none;margin:0;padding:0}' +
         '.site-footer li{margin:0}' +
         '.site-footer .f-explore{columns:2;column-gap:32px}' +
         '.site-footer .f-explore li{break-inside:avoid}' +
         '.site-footer .f-legal{margin-top:22px}' +
-        '.site-footer a{color:#dfe7df;text-decoration:none}' +
-        '.site-footer a:hover{color:var(--green,#7ee96f)}' +
+        '.site-footer a{color:#2c2b27;text-decoration:none}' +
+        '.site-footer a:hover{color:var(--green-text,#0b6614)}' +
         '.site-footer .f-copy{flex-basis:100%;padding-top:18px;border-top:1px solid var(--line,#1e2a20);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px 18px}' +
         '.site-footer .f-admin{color:var(--text-muted,#9aa69c);font-size:.8rem}' +
         '.site-footer .f-news{flex-basis:100%;padding-bottom:26px;border-bottom:1px solid var(--line,#1e2a20)}' +
@@ -620,12 +620,12 @@ window.CrisisSupport = (function () {
     };
     const css = document.createElement('style');
     css.textContent =
-        '.crisis-card{margin:16px 0;padding:18px 20px;border:2px solid #8bf171;border-radius:14px;background:#0d150d;color:#eef6ec;text-align:left}' +
-        '.crisis-card h3{margin:0 0 6px;font-size:1.05rem;color:#8bf171}' +
+        '.crisis-card{margin:16px 0;padding:18px 20px;border:2px solid #0b6614;border-radius:14px;background:#fffcf6;color:#1a1a18;text-align:left}' +
+        '.crisis-card h3{margin:0 0 6px;font-size:1.05rem;color:#0b6614}' +
         '.crisis-card p{margin:0 0 10px;line-height:1.45}' +
         '.crisis-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}' +
-        '.crisis-card a{display:block;padding:10px 12px;border-radius:10px;background:#162216;color:#fff;text-decoration:none;font-weight:600}' +
-        '.crisis-card a:hover,.crisis-card a:focus{background:#1f301f}';
+        '.crisis-card a{display:block;padding:10px 12px;border-radius:10px;background:#eef6e8;color:#1a1a18;text-decoration:none;font-weight:600}' +
+        '.crisis-card a:hover,.crisis-card a:focus{background:#dcefd4}';
     document.head.appendChild(css);
     function test(text) { return RE.test(String(text || '').replace(/’/g, "'")); }
     function card(support) {

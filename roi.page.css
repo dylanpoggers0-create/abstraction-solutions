@@ -6,7 +6,7 @@
 }
 
 .eyebrow {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 3px;
@@ -29,7 +29,7 @@
 }
 
 .panel {
-    background-color: rgba(11, 16, 12, 0.9);
+    background-color: rgba(255, 252, 246, 1);
     border: 1px solid var(--line);
     border-radius: 24px;
     padding: 28px;
@@ -53,7 +53,7 @@
 
 .field label {
     display: block;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 2px;
@@ -74,14 +74,14 @@
 
 .field input[type="range"] {
     flex: 1;
-    accent-color: var(--green);
+    accent-color: var(--accent-text);
 }
 
 .field .num {
     display: flex;
     align-items: center;
     gap: 4px;
-    background-color: rgba(11, 16, 12, 0.92);
+    background-color: rgba(255, 252, 246, 1);
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 8px 12px;
@@ -92,7 +92,7 @@
     width: 78px;
     background: none;
     border: 0;
-    color: white;
+    color: var(--ink);
     font: inherit;
     font-size: 1rem;
     text-align: right;
@@ -103,8 +103,8 @@
 }
 
 .field .num:focus-within {
-    border-color: var(--green);
-    box-shadow: 0 0 14px var(--green-dim);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-dim);
 }
 
 /* results */
@@ -122,14 +122,14 @@
 }
 
 .big .value {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 3rem;
     font-weight: bold;
     margin: 6px 0 2px;
 }
 
 .big .value.bad {
-    color: #ff8a80;
+    color: #a3201a;
 }
 
 .stats {
@@ -139,20 +139,20 @@
 }
 
 .stat {
-    background-color: var(--green-soft);
-    border: 1px solid var(--green-dim);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
     border-radius: 14px;
     padding: 12px 14px;
 }
 
 .stat strong {
     display: block;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 1.35rem;
 }
 
 .stat span {
-    color: #dfe7df;
+    color: #2c2b27;
     font-size: 0.9rem;
 }
 

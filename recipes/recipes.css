@@ -16,7 +16,7 @@ main {
     border-radius: 50%;
     border: 1px solid var(--green-dim);
     background-color: var(--green-soft);
-    color: var(--green);                                   /* logo green */
+    color: var(--green-text);                                   /* logo green */
     box-shadow: none;        /* faint glow */
     transition: background-color 0.2s ease, color 0.2s ease,
                 box-shadow 0.2s ease, transform 0.2s ease;
@@ -44,7 +44,7 @@ main {
 /* small green label above the title */
 .eyebrow {
     margin-top: 28px;
-    color: var(--green);
+    color: var(--green-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 3px;
@@ -58,7 +58,7 @@ h1 {
 /* section labels, same style as the About page */
 main h2 {
     margin: 0 0 14px;
-    color: var(--green);
+    color: var(--green-text);
     font-size: 0.85rem;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -66,7 +66,7 @@ main h2 {
 
 main p {
     margin: 0 0 18px;
-    color: #EDEBE4;
+    color: #2c2b27;
     font-size: 1.2rem;
     line-height: 1.75;
 }
@@ -78,7 +78,7 @@ main .lead {
 }
 
 main strong {
-    color: var(--green);
+    color: var(--green-text);
 }
 
 /* faint line between sections */
@@ -127,7 +127,7 @@ main .pill-container {
 }
 
 .project a {
-    color: var(--green);
+    color: var(--green-text);
     font-weight: bold;
 }
 
@@ -142,7 +142,7 @@ main .pill-container {
     position: relative;
     padding-left: 28px;
     margin-bottom: 8px;
-    color: #EDEBE4;
+    color: #2c2b27;
     line-height: 1.5;
 }
 
@@ -150,7 +150,7 @@ main .pill-container {
     content: "✓";
     position: absolute;
     left: 0;
-    color: var(--green);
+    color: var(--green-text);
     font-weight: bold;
 }
 
@@ -164,7 +164,7 @@ main .pill-container {
 .tags span {
     background-color: var(--green-soft);
     border: 1px solid var(--green-dim);
-    color: var(--green);
+    color: var(--green-text);
     border-radius: 4px;
     padding: 5px 12px;
     font-size: 0.85rem;
@@ -200,7 +200,7 @@ main .pill-container {
     justify-content: center;
     background-color: var(--green-soft);
     border: 1px solid var(--green-dim);
-    color: var(--green);
+    color: var(--green-text);
     font-weight: bold;
     text-shadow: none;
 }
@@ -224,7 +224,7 @@ main .pill-container {
 .steps p {
     margin: 0;
     font-size: 1.05rem;
-    color: #D2CFC6;
+    color: #403e39;
 }
 
 @media (max-width: 760px) {
@@ -275,7 +275,7 @@ main .pill-container {
     transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .recipe-list a:hover { border-color: var(--green); transform: translateY(-3px); }
-.recipe-list strong { display: block; color: #fff; margin-bottom: 6px; }
+.recipe-list strong { display: block; color: var(--ink); margin-bottom: 6px; }
 .recipe-list span { color: var(--text-muted); line-height: 1.5; }
 .control {
     background: var(--green-soft);
@@ -285,12 +285,12 @@ main .pill-container {
     text-shadow: none;
 }
 .control ul { margin: 8px 0 0; padding-left: 20px; }
-.control li { line-height: 1.7; color: #D2CFC6; }
+.control li { line-height: 1.7; color: #403e39; }
 @media (max-width: 600px) {
     .recipe-list { grid-template-columns: 1fr; }
 }
 
-.muted a { color: var(--green); font-weight: bold; }
+.muted a { color: var(--green-text); font-weight: bold; }
 .control { margin: 30px 0; }
 
 /* ---------- studio layout (see STYLE-GUIDE.md) ---------- */

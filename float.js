@@ -71,21 +71,22 @@
         const bg = rgba(cs.backgroundColor);
         const bw = parseFloat(cs.borderTopWidth) || 0;
         const bc = rgba(cs.borderTopColor);
-        const solid = bg && bg.a > 0.6 && lum(bg) > 0.35;
-        const outlined = bw >= 1 && bc && bc.a > 0.3 && (!bg || bg.a < 0.6 || lum(bg) < 0.15);
+        const plain = function (c) { return Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) < 30; };
+        const solid = bg && bg.a > 0.6 && (!plain(bg) || lum(bg) < 0.4);
+        const outlined = bw >= 1 && bc && bc.a > 0.3 && (!bg || bg.a < 0.6 || (plain(bg) && lum(bg) > 0.85));
         if (!solid && !outlined) return;
         if (radius(cs) < 6) return;
         add(el, 'btn');
         if (solid) add(el, 'solid');
         else if (bc.g > 150 && bc.r < 180 && bc.b < 170) add(el, 'accent');   // green edged
-        else if (lum(bc) > 0.6) add(el, 'ghost');                           // white edged
+        else if (plain(bc) && lum(bc) < 0.4) add(el, 'ghost');                           // ink edged
         buttons.push(makeBody(el, 'btn'));
     }
 
     function tagSurface(el, cs) {
         if (el.closest(SKIP) || has(el, 'surface') || has(el, 'btn')) return;
         const bg = rgba(cs.backgroundColor);
-        if (!bg || bg.a < 0.25 || lum(bg) > 0.2) return;
+        if (!bg || bg.a < 0.25 || lum(bg) < 0.8 || Math.max(bg.r, bg.g, bg.b) - Math.min(bg.r, bg.g, bg.b) > 30) return;
         if (radius(cs) < 8) return;
         const r = el.getBoundingClientRect();
         if (r.width < 54 || r.height < 34) return;
@@ -591,6 +592,7 @@
             }
             function setFace(ch, f) {
                 ch.classList.remove('af-glyph');
+                ch.classList.add('af-glitching');
                 ch.textContent = ch.dataset.c;
                 ch.style.fontFamily = '"' + FACES[f][0] + '", monospace';
                 ch.style.fontSize = FACES[f][1] + 'em';
@@ -607,7 +609,7 @@
                 ch.animate([{ opacity: 0.45, filter: 'blur(0.035em)' }, { opacity: 1, filter: 'blur(0)' }], { duration: Math.max(60, d * 0.8), easing: 'ease-out' });   // blur in em: as soft on a big title as on body text
             }
             function land(ch, done) {
-                ch.classList.remove('af-glyph');
+                ch.classList.remove('af-glyph', 'af-glitching');
                 ch.textContent = ch.dataset.c;
                 ch.style.fontFamily = '';
                 ch.style.fontSize = '';

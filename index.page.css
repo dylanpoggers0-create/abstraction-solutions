@@ -13,7 +13,7 @@
 }
 
 .hero-text .eyebrow {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 3px;
@@ -28,11 +28,11 @@
 .hero-text { max-width: 860px; }
 
 .hero-text h1 span {
-    color: var(--green);
+    color: var(--accent-text);
 }
 
 .hero-text p {
-    color: #d6ddd7;
+    color: #2c2b27;
     font-size: 1.15rem;
     line-height: 1.65;
     margin: 0;
@@ -52,18 +52,18 @@
 .hero-text .pill.primary {
     border-radius: 10px;
     padding: 14px 26px;
-    border-color: white;
-    color: white;
-    background-color: black;
+    border-color: var(--ink);
+    color: var(--ink);
+    background-color: var(--panel);
     box-shadow: none;
 }
 .hero-text .pill:hover,
 .hero-text .pill.primary:hover,
 .hero-text .pill:focus-visible {
-    border-color: var(--green);
-    color: var(--green);
-    background-color: black;
-    box-shadow: 0 0 20px var(--green-dim);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    background-color: var(--panel);
+    box-shadow: 0 0 20px var(--accent-dim);
 }
 
 video {
@@ -101,10 +101,10 @@ video {
     font-weight: 400;
     font-size: clamp(1.45rem, 3vw, 2.5rem);
     line-height: 1.32;
-    color: #ffffff;
+    color: var(--ink);
     text-wrap: balance;
 }
-.home-quote-text .hl { color: var(--green); }
+.home-quote-text .hl { color: var(--accent-text); }
 /* glitching (index.page.js with float.js's glitch kit): words of letters, each with a fixed width */
 .home-quote-text .qw { white-space: nowrap; }
 .home-quote-text .af-ch { display: inline-block; }
@@ -112,16 +112,16 @@ video {
 .home-quote-text .af-ch.af-glyph {
     font-family: "G SpaceMono", "G VT323", ui-monospace, monospace;
     font-style: normal;
-    color: var(--green);
+    color: var(--accent-text);
     text-shadow:
         -1.5px 0 0 var(--pink),
         1.5px 0 0 var(--green),
-        0 0 14px rgba(126, 233, 111, 0.55);
+        0 0 14px rgb(var(--accent-rgb) / 0.55);
 }
 /* the caret that edits one quote into the next */
 .home-quote-text .q-caret {
     display: inline-block; width: 0.08em; height: 1.05em; margin-left: 0.04em; vertical-align: -0.16em;
-    background: var(--green); box-shadow: 0 0 12px rgba(126, 233, 111, 0.8); border-radius: 1px;
+    background: var(--accent); box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.8); border-radius: 1px;
     animation: q-blink 1s steps(1) infinite;
 }
 .home-quote-text .q-caret.is-typing { animation: none; }
@@ -131,7 +131,7 @@ video {
 .home-quote-attr {
     margin-top: 20px;
     font-size: 0.95rem;
-    color: var(--text-muted, #9aa69c);
+    color: var(--text-muted);
 }
 
 .home-quote-dots { display: flex; justify-content: center; gap: 0; margin-top: 16px; }
@@ -141,10 +141,10 @@ video {
 }
 .home-quote-dots button::before {
     content: ""; width: 8px; height: 8px; border-radius: 50%;
-    border: 1px solid rgba(126, 233, 111, 0.7); transition: background-color 0.3s ease, transform 0.3s ease;
+    border: 1px solid rgb(var(--accent-rgb) / 0.7); transition: background-color 0.3s ease, transform 0.3s ease;
 }
-.home-quote-dots button[aria-current="true"]::before { background: var(--green); transform: scale(1.15); }
-.home-quote-dots button:hover::before { border-color: var(--green); }
+.home-quote-dots button[aria-current="true"]::before { background: var(--accent); transform: scale(1.15); }
+.home-quote-dots button:hover::before { border-color: var(--accent); }
 
 @media (max-width: 900px) {
     .hero-split {
@@ -191,7 +191,7 @@ video {
     min-height: 140px;
     resize: vertical;
     background-color: var(--panel);
-    color: white;
+    color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 16px;
@@ -201,8 +201,8 @@ video {
 
 .quote-form textarea:focus {
     outline: none;
-    border-color: var(--green);
-    box-shadow: 0 0 14px var(--green-dim);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-dim);
 }
 
 .quote-form .pill-container {
@@ -237,20 +237,20 @@ video {
     transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.service-card:hover { border-color: var(--green); transform: translateY(-4px); }
+.service-card:hover { border-color: var(--accent); transform: translateY(-4px); }
 .service-card .icon-badge { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 14px; }
 .service-card .icon { width: 22px; height: 22px; }
-.service-card h3 { margin: 0 0 6px; font-size: 1.15rem; color: white; }
+.service-card h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--ink); }
 .service-card p { margin: 0; color: var(--text-muted); line-height: 1.5; font-size: 0.95rem; }
 .wwd-signup .signup-card { padding: 26px; }
 /* Get Started: a full-width rectangle right under the cards */
 .wwd-cta {
     display: block; margin-top: 16px; padding: 16px; text-align: center;
-    border: 2px solid var(--green); border-radius: 12px; color: var(--green);
+    border: 2px solid var(--accent); border-radius: 12px; color: var(--accent-text);
     font-weight: bold; font-size: 1.1rem; text-decoration: none;
-    box-shadow: 0 0 24px var(--green-dim); transition: background-color 0.3s ease, color 0.3s ease;
+    box-shadow: 0 0 24px var(--accent-dim); transition: background-color 0.3s ease, color 0.3s ease;
 }
-.wwd-cta:hover { background-color: var(--green); color: black; }
+.wwd-cta:hover { background-color: var(--accent); color: black; }
 
 @media (max-width: 900px) {
     .wwd-row { grid-template-columns: 1fr; max-width: 640px; }
@@ -265,7 +265,7 @@ video {
 .header-container {
     border: none;
     box-shadow: none;
-    background-color: rgba(0, 0, 0, 0.55);
+    background-color: rgba(255, 252, 246, 0.65);
 }
 
 .header-container:hover { border: none; box-shadow: none; }
@@ -287,11 +287,11 @@ video {
     height: 20px;
     margin: 1px 0 0;
     flex-shrink: 0;
-    accent-color: var(--green);
+    accent-color: var(--accent-text);
     cursor: pointer;
 }
 
-.np-check strong { color: var(--green); }
+.np-check strong { color: var(--accent-text); }
 
 .quote-price s { color: var(--text-muted); font-size: 0.55em; font-weight: normal; margin-left: 8px; }
 
@@ -301,7 +301,7 @@ video {
 }
 
 .quote-error {
-    color: #ff8a80;
+    color: #a3201a;
     min-height: 1.2em;
     margin: 0 20px 10px;
 }
@@ -313,9 +313,9 @@ video {
     padding: 28px;
     text-align: left;
     background-color: var(--panel);
-    border: 1px solid var(--green-dim);
+    border: 1px solid var(--accent-dim);
     border-radius: 18px;
-    box-shadow: 0 0 30px var(--green-soft);
+    box-shadow: 0 0 30px var(--accent-soft);
 }
 
 .quote-result[hidden] {
@@ -331,7 +331,7 @@ video {
 }
 
 .quote-price {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 2.4rem;
     font-weight: bold;
     margin: 6px 0;
@@ -398,14 +398,14 @@ video {
     grid-template-columns: 1fr 1fr 1.1fr;
     gap: 18px;
     align-items: end;
-    background-color: rgba(11, 16, 12, 0.9);
+    background-color: rgba(255, 252, 246, 1);
     border: 1px solid var(--line);
     border-radius: 24px;
     padding: 24px;
 }
 
 .mini-roi-card label {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.75rem;
     font-weight: bold;
     letter-spacing: 0;
@@ -416,8 +416,8 @@ video {
     display: block;
     width: 100%;
     margin-top: 8px;
-    background-color: rgba(11, 16, 12, 0.92);
-    color: white;
+    background-color: rgba(255, 252, 246, 1);
+    color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 12px 14px;
@@ -427,26 +427,26 @@ video {
 
 .mini-roi-card input:focus {
     outline: none;
-    border-color: var(--green);
-    box-shadow: 0 0 14px var(--green-dim);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-dim);
 }
 
 .mini-roi-out {
     text-align: center;
-    background-color: var(--green-soft);
-    border: 1px solid var(--green-dim);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
     border-radius: 16px;
     padding: 12px;
 }
 
 .mini-roi-out strong {
     display: block;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 2rem;
 }
 
 .mini-roi-out span {
-    color: #dfe7df;
+    color: #2c2b27;
     font-size: 0.85rem;
 }
 
@@ -458,11 +458,11 @@ video {
 }
 
 .mini-roi-note strong {
-    color: #dfe7df;
+    color: #2c2b27;
 }
 
 .mini-roi-note a {
-    color: var(--green);
+    color: var(--accent-text);
     font-weight: bold;
 }
 
@@ -483,7 +483,7 @@ video {
 }
 
 .quote-note a {
-    color: var(--green);
+    color: var(--accent-text);
 }
 
 @media (max-width: 600px) {
@@ -499,17 +499,17 @@ video {
 
 /* "Email me this estimate", under the quote result */
 .estimate-mail { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
-.estimate-mail h3 { margin: 0 0 12px; font-size: 1.05rem; color: white; }
+.estimate-mail h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--ink); }
 .estimate-mail-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .estimate-mail-row input {
     flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 12px;
-    border: 1px solid var(--line); background: #050805; color: white; font: inherit;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit;
 }
-.estimate-mail-row input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.estimate-mail-row input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .estimate-mail-row .pill { padding: 12px 22px; }
-.estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #d6ddd7; font-size: 0.92rem; line-height: 1.45; cursor: pointer; }
-.estimate-consent input { margin-top: 3px; accent-color: var(--green); }
-.estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--green); font-size: 0.92rem; }
+.estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #2c2b27; font-size: 0.92rem; line-height: 1.45; cursor: pointer; }
+.estimate-consent input { margin-top: 3px; accent-color: var(--accent-text); }
+.estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--accent-text); font-size: 0.92rem; }
 .estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 0.82rem; }
 
 @media (max-width: 860px) {
