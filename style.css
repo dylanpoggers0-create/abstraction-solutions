@@ -509,7 +509,6 @@ html {
     background-color: var(--page);
     /* Faint chalk grain: a tiny inline SVG noise, no image download */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-    background-attachment: fixed;
 }
 /* ---------------------------------------------------------
    FEATURE STATUS BADGES: say honestly what works today.
@@ -2852,7 +2851,7 @@ footer.site-footer .f-cookies:focus-visible { outline: 2px solid var(--accent-te
 .page-video video {
     display: block; width: 100%; aspect-ratio: 9 / 16;
     border-radius: 20px; border: 1px solid rgb(var(--accent-rgb) / 0.3);
-    background: #000; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    background: #000; box-shadow: 0 18px 44px rgba(60, 50, 35, 0.2);
 }
 .page-video video:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
 .page-video figcaption strong { display: block; margin: 0 0 8px; font-size: 1.25rem; line-height: 1.3; color: var(--ink); }
@@ -2900,47 +2899,45 @@ footer.site-footer .f-cookies:focus-visible { outline: 2px solid var(--accent-te
    Green + pink: the two brand colors share the page.
    Zones below switch their accent to pink; everything else stays green.
    ========================================================= */
-:is(
-    .eyebrow,
-    .lang-switch,
-    .ff-cta .ff-more,
-    .ff-cta .pill:not(.primary),
-    .pill-container > .pill:nth-child(even),
-    .ww-actions > .pill:nth-child(even),
-    .ff-path:nth-child(2),
-    .ff-tier:nth-child(even),
-    .ff-values > li:nth-child(even),
-    .ff-quote:nth-child(even),
-    .service-card:nth-child(4n+2),
-    .service-card:nth-child(4n+3),
-    .ww-tier:nth-of-type(even),
-    .ww-block:nth-of-type(even),
-    .ww-faq-item:nth-child(even),
-    .faq-item:nth-child(even),
-    .panel:nth-child(even),
-    .give-card:nth-child(even),
-    .project:nth-of-type(odd),
-    .wf-cards > li:nth-child(even),
-    .model-pill:nth-child(even),
-    .cert-card:nth-child(even),
-    .news-item:nth-child(even),
-    .entry:nth-child(even),
-    .tags > span:nth-child(even),
-    .page-video,
-    .pg-promo,
-    .give-promo,
-    .mini-roi,
-    .recipes-cta:nth-of-type(even),
-    .about-text,
-    .legal h2,
-    .side-tab,
-    .cart-tab,
-    .site-footer .f-legal,
-    .site-footer .f-legal + ul,
-    .consent-bar a,
-    main > section:nth-of-type(even) > h2,
-    main > h2:nth-of-type(even)
-) {
+.eyebrow,
+.lang-switch,
+.ff-cta .ff-more,
+.ff-cta .pill:not(.primary),
+.pill-container > .pill:nth-child(even),
+.ww-actions > .pill:nth-child(even),
+.ff-path:nth-child(2),
+.ff-tier:nth-child(even),
+.ff-values > li:nth-child(even),
+.ff-quote:nth-child(even),
+.service-card:nth-child(4n+2),
+.service-card:nth-child(4n+3),
+.ww-tier:nth-of-type(even),
+.ww-block:nth-of-type(even),
+.ww-faq-item:nth-child(even),
+.faq-item:nth-child(even),
+.panel:nth-child(even),
+.give-card:nth-child(even),
+.project:nth-of-type(odd),
+.wf-cards > li:nth-child(even),
+.model-pill:nth-child(even),
+.cert-card:nth-child(even),
+.news-item:nth-child(even),
+.entry:nth-child(even),
+.tags > span:nth-child(even),
+.page-video,
+.pg-promo,
+.give-promo,
+.mini-roi,
+.recipes-cta:nth-of-type(even),
+.about-text,
+.legal h2,
+.side-tab,
+.cart-tab,
+.site-footer .f-legal,
+.site-footer .f-legal + ul,
+.consent-bar a,
+main > section:nth-of-type(even) > h2,
+main > h2:nth-of-type(even) {
     --accent: var(--pink);
     --accent-text: var(--pink-text);
     --accent-soft: var(--pink-soft);
@@ -3161,7 +3158,7 @@ hr {
 }
 .service-card .icon-badge { background-color: var(--accent-soft) !important; color: var(--accent-text); border-color: var(--accent-dim) !important; }
 .ww-faq-item, .guide-faq .faq-item { border-color: rgb(var(--accent-rgb) / 0.35); }
-.page-video video { border-color: var(--pink); box-shadow: 0 0 30px -8px rgba(255, 79, 216, 0.35), 0 18px 44px rgba(0, 0, 0, 0.55); }
+.page-video video { border-color: var(--pink); box-shadow: 0 0 30px -8px rgba(255, 79, 216, 0.35), 0 18px 44px rgba(60, 50, 35, 0.2); }
 .guide-answer { border-left: 3px solid var(--pink); }
 footer.site-footer {
     border-color: var(--green-text);
@@ -3186,7 +3183,7 @@ footer.site-footer {
 
 /* Chalk variant: colors written straight into page markup */
 [style*="color: var(--green)"], [style*="color:#8bf171"], [style*="color:#00ff66"] { color: var(--accent-text) !important; }
-body[data-page="hydrocart"] main, body:has(#openChat) main { text-shadow: none; }
+body[data-page="hydrocart"] main, main:has(> .pill-container > #openChat) { text-shadow: none; }
 body[data-page="hydrocart"] main a:not(.pill):not(.crumbs a) { color: var(--accent-text); }
 body[data-page="hydrocart"] .showpiece { background: var(--panel); }
 body[data-page="hydrocart"] .loop li::before { color: var(--accent-text); }

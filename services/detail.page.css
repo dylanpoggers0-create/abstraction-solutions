@@ -116,7 +116,7 @@ main .pill-container {
     display: block;
     border-radius: 16px;
     border: 1px solid var(--line);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-soft);
+    box-shadow: 0 10px 40px rgba(60, 50, 35, 0.2), 0 0 30px var(--accent-soft);
 }
 
 .project h3 {
