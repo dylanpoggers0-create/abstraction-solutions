@@ -19,7 +19,7 @@ Keep the accent rare. Avoid glows, gradients, frosted glass and background video
 
 ## Type
 
-Schibsted Grotesk (`fonts/schibsted-grotesk-latin-wght-normal.woff2`) is the only face on most pages. Newsreader italic (`--serif`) appears only on Home, for "Simple." and the rotating quote.
+Schibsted Grotesk (`fonts/schibsted-grotesk-latin-wght-normal.woff2`) is the only face on most pages. Newsreader italic (`--serif`) appears only on Home, for "Simple." and the rotating quote. `nav.js` adds Newsreader right after the first paint. Matched fallback faces in `style.css` hold the layout while either face loads.
 
 | Role | Size | Weight | Tracking |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Keep paragraphs near 60 characters wide. Labels are sentence case in `--text-mut
 - **Icons**: no tinted tiles behind them.
 - **Badges** (`.badge`): small muted text. `.live` adds a 6px accent dot.
 - **Header**: one fixed bar. At 860px and below the site chat button sits in the bar, and the cookie strip (`.consent-bar`) sits in the page flow under it. Do not add floating buttons on phones.
-- **Portrait**: Dylan's `dylan.jpg` is shown large and rectangular.
+- **Portrait**: Dylan's `dylan.jpg` is shown large and rectangular inside a `<span class="resume-photo">`, which `resume.js` turns into the resume button in place.
 
 ## Motion
 
@@ -66,4 +66,4 @@ A dashed outline around a project illustration marks work that still needs a rea
 
 ## Editing
 
-Edit the readable `.css` and `.js` files, then run `python3 tools/minify.py` and `python3 tools/check_site.py`. For a visual-only change, `python3 tools/seo_parity_check.py` confirms that content and SEO are unchanged.
+Edit the readable `.css` and `.js` files, then run `python3 tools/minify.py` and `python3 tools/check_site.py`. The site chat lives in `chat.js`, which `nav.js` loads after the first paint. For a visual-only change, `python3 tools/seo_parity_check.py` confirms that content and SEO are unchanged.

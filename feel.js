@@ -219,14 +219,18 @@
 
     /* ---------- bigger hit areas (Fitts): small controls get a 44 x 44 touch area ---------- */
     function grow(root) {
+        const hits = [];   // measure everything first, then write, so the page is laid out once
         (root || document).querySelectorAll('a, button, summary, label[for], [role="button"], input[type="checkbox"], input[type="radio"]').forEach(function (el) {
             if (el.classList.contains('af-hit') || el.closest('p, .brand-name')) return;
             const r = el.getBoundingClientRect();
             if (!r.width || !r.height || (r.width >= 44 && r.height >= 44)) return;
             const cs = getComputedStyle(el);
             if (cs.display === 'inline' || getComputedStyle(el, '::after').content !== 'none') return;
-            if (cs.position === 'static') el.classList.add('af-hit-rel');
-            el.classList.add('af-hit');
+            hits.push([el, cs.position === 'static']);
+        });
+        hits.forEach(function (h) {
+            if (h[1]) h[0].classList.add('af-hit-rel');
+            h[0].classList.add('af-hit');
         });
     }
     ready(function () { setTimeout(grow, 600); });

@@ -24,7 +24,7 @@
     --section: clamp(72px, 9vw, 136px);
     --radius: 4px;
     --header-h: 68px;
-    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* UI responses: hover, press, open */
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* things moving on screen */
     color-scheme: dark;      /* the browser's own parts (scrollbars, dropdown lists, date pickers, autofill) match the dark site */
@@ -537,19 +537,32 @@ kbd {
    ========================================================= */
 
 @font-face {
-    font-family: "Newsreader";   /* home page quotes and "Simple." (OFL, fonts/OFL-newsreader.txt) */
-    src: url("fonts/newsreader-latin-italic.woff2") format("woff2");
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-
-@font-face {
     font-family: "Schibsted Grotesk";
     src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
     font-weight: 400 900;
     font-style: normal;
     font-display: swap;
+}
+
+/* Newsreader is added by nav.js right after the first paint. */
+
+/* Local fallbacks sized to match, so text keeps its lines while the web fonts arrive. */
+@font-face {
+    font-family: "Schibsted Fallback";
+    src: local("Arial"), local("Arimo"), local("Liberation Sans"), local("Helvetica");
+    size-adjust: 103.9%;
+    ascent-override: 94.3%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Newsreader Fallback";
+    src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Tinos Italic"), local("Liberation Serif Italic");
+    font-style: italic;
+    size-adjust: 97.9%;
+    ascent-override: 75.6%;
+    descent-override: 27.6%;
+    line-gap-override: 0%;
 }
 
 :root {
@@ -563,7 +576,7 @@ button,
 input,
 select,
 textarea {
-    font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-family: "Schibsted Grotesk", "Schibsted Fallback", "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
@@ -871,7 +884,7 @@ hr { border-top-color: var(--line) !important; }
 
 /* ---------- sign in / account (account.js) ---------- */
 .acct-tab {
-    right: calc(var(--edge) + var(--menu-w, 96px) + 8px);
+    right: calc(var(--edge) + var(--menu-w, 93px) + 8px);
     display: inline-flex;
     gap: 8px;
     padding: 0 14px 0 12px;
@@ -1078,7 +1091,7 @@ hr { border-top-color: var(--line) !important; }
 
 /* ---------- coins (account.js: the balance; rewards.js: the panel) ---------- */
 .coin-tab {
-    right: calc(var(--edge) + var(--menu-w, 96px) + 8px + var(--acct-w, 108px));
+    right: calc(var(--edge) + var(--menu-w, 93px) + 8px + var(--acct-w, 102px));
     display: inline-flex;
     gap: 6px;
     padding: 0 12px 0 10px;
@@ -1103,7 +1116,7 @@ hr { border-top-color: var(--line) !important; }
 
 /* the cart: straight to ordering */
 .cart-tab {
-    right: calc(var(--edge) + var(--menu-w, 96px) + 8px + var(--acct-w, 108px) + var(--coin-w, 0px) + 8px);
+    right: calc(var(--edge) + var(--menu-w, 93px) + 8px + var(--acct-w, 102px) + var(--coin-w, 0px) + 8px);
     display: grid; place-items: center;
     width: 42px;
 }
@@ -1135,7 +1148,7 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
     body .chat-btn > svg { width: 20px; height: 20px; stroke: currentColor; }
     body .chat-btn .chat-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .gideon-peek { display: none; }
-    html.acct-open .chat-btn, html.rw-open .chat-btn, body:has(.nav-check:checked) .chat-btn { opacity: 0; pointer-events: none; }
+    html.acct-open .chat-btn, html.rw-open .chat-btn, #site-nav:has(> .nav-check:checked) ~ .chat-btn { opacity: 0; pointer-events: none; }
 }
 @media (max-width: 480px) {
     .has-coins .brand-name { display: none; }
@@ -1230,7 +1243,7 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
 .rw-panel h2 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: 0; color: #fff; }
 .rw-balance { display: flex; align-items: center; gap: 14px; margin: 14px 0 4px; }
 .rw-balance img { width: 56px; height: 56px; }
-.rw-balance strong { font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.rw-balance strong { font-family: "Schibsted Grotesk", "Schibsted Fallback", "Helvetica Neue", Arial, sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .rw-balance span { color: #A6A297; font-size: 0.95rem; }
 .rw-next { margin: 6px 0 0; color: #D2CFC6; font-size: 0.95rem; }
 /* the bar: 0 to the top tier, a coin on each tier */
@@ -1281,7 +1294,7 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
 }
 .rw-confirm p, .rw-code p { margin: 0 0 12px; }
 .rw-confirm div { display: flex; gap: 10px; flex-wrap: wrap; }
-.rw-code strong { display: block; margin: 2px 0 8px; font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.06em; color: var(--green); user-select: all; }
+.rw-code strong { display: block; margin: 2px 0 8px; font-family: "Schibsted Grotesk", "Schibsted Fallback", "Helvetica Neue", Arial, sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.06em; color: var(--green); user-select: all; }
 .rw-code p:last-child { margin: 0; color: #D2CFC6; font-size: 0.92rem; }
 .rw-msg { min-height: 1.2em; margin: 10px 0 0; font-size: 0.9rem; color: #D2CFC6; }
 .rw-msg.is-bad { color: #ff9a8a; }

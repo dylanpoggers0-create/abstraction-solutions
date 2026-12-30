@@ -11,7 +11,7 @@
 .bk-wide, .bk-place, .bk-mode, .bk-step > .bk-help, .bk-when, .bk-slots, .bk-step > .bk-err { grid-column: 1 / -1; }
 .bk-field label { color: #D2CFC6; font-weight: bold; font-size: 0.95rem; }
 .bk-help { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
-.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="date"], .bk-form select, .bk-form textarea {
+.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="tel"], .bk-form input[type="date"], .bk-form select, .bk-form textarea {
     width: 100%;
     box-sizing: border-box;
     min-height: 46px;
@@ -116,5 +116,5 @@
 /* ---------- studio layout (see STYLE-GUIDE.md) ---------- */
 .bk-step { border-radius: var(--radius); }
 .bk-step legend, .bk-field label { color: var(--ink); font-weight: 600; }
-.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="date"], .bk-form select, .bk-form textarea { border-color: var(--line-strong); background-color: var(--bg); color: var(--ink); }
+.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="tel"], .bk-form input[type="date"], .bk-form select, .bk-form textarea { border-color: var(--line-strong); background-color: var(--bg); color: var(--ink); }
 .bk-form input:focus-visible, .bk-form select:focus-visible, .bk-form textarea:focus-visible { border-color: var(--ink); box-shadow: none; }

@@ -4,6 +4,7 @@ It also runs on GitHub after every push that changes one of these files (.github
 and commits the results, so you only ever edit the readable files:
 
     style.css  ->  style.min.css        nav.js    ->  nav.min.js
+    chat.js    ->  chat.min.js
     ux.js      ->  ux.min.js            float.js  ->  float.min.js
     feel.js    ->  feel.min.js          gideon.js ->  gideon.min.js
     account.js ->  account.min.js     rewards.js ->  rewards.min.js
@@ -17,7 +18,7 @@ import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TERSER = "terser@5.36.0"
 CSSO = "csso-cli@4.0.2"
-JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js", "motion.js", "office-map.page.js", "book.page.js"]
+JS = ["nav.js", "chat.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js", "motion.js", "office-map.page.js", "book.page.js"]
 CSS = ["style.css",
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",
@@ -40,7 +41,7 @@ CSS = ["style.css",
        "services/models.page.css",
        "services/workflows.page.css"]
 # nav.js loads the other scripts by name; its condensed copy loads their condensed copies
-LOADS = ["ux", "feel", "gideon", "account"]
+LOADS = ["ux", "feel", "chat", "account"]
 
 
 def fingerprint(path):

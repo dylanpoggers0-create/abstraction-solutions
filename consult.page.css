@@ -73,7 +73,7 @@
 .es-office { max-width: var(--wrap); margin: var(--section) auto 0; padding: 0 var(--gutter); }
 
 /* Work With Me only: portrait on the left, a contents panel, and chapters with the name in the margin */
-body[data-page="consult"] .hero .ww-intro { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+body[data-page="consult"] .hero .ww-intro { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
 body[data-page="consult"] .hero .ww-intro > :is(.resume-photo, .ff-photo) { order: -1; }
 
 body[data-page="consult"] .ff-paths-band { display: block; margin-top: clamp(64px, 8vw, 112px); }

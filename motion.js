@@ -1,28 +1,21 @@
 /* One quiet entrance, with GSAP (vendor/gsap.min.js, served from this site).
-   1. The hero (data-motion="hero"): its lines and Dylan's photo settle up a few pixels. Nothing starts hidden,
-      so the headline and photo are readable from the first paint.
-   2. The three paths: the first time the band is on screen, its top rule draws across and the paths come in.
+   The hero stays still, so the headline and Dylan's photo are simply there from the first paint.
+   The three paths: the first time the band scrolls into view, its top rule draws across and the paths come in.
    "Reduce motion" on, or GSAP missing: nothing moves and everything is simply there. */
 (function () {
     'use strict';
     const gsap = window.gsap;
     if (!gsap || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
 
-    const hero = document.querySelector('[data-motion="hero"]');
-    if (hero) {
-        const lines = hero.querySelectorAll('.hero-text > *, .ww-intro > div > *');
-        const photo = hero.querySelector('.resume-photo') || hero.querySelector('.ff-photo');
-        const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-        if (lines.length) tl.from(lines, { y: 10, duration: 0.6, stagger: 0.05, clearProps: 'transform' });
-        if (photo) tl.from(photo, { y: 14, duration: 0.8, clearProps: 'transform' }, 0.1);
-    }
-
     document.querySelectorAll('[data-motion="paths"]').forEach(function (band) {
         const rule = band.querySelector('.ff-paths-rule');
         const paths = band.querySelectorAll('.ff-path');
-        if (!('IntersectionObserver' in window) || band.getBoundingClientRect().top < innerHeight) return;
+        if (!('IntersectionObserver' in window)) return;
+        let first = true;
         const io = new IntersectionObserver(function (entries) {
-            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            const seen = entries.some(function (e) { return e.isIntersecting; });
+            if (first) { first = false; if (seen || entries[0].boundingClientRect.top < innerHeight) io.disconnect(); return; }   // already on screen: leave it still
+            if (!seen) return;
             io.disconnect();
             const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
             if (rule) tl.from(rule, { scaleX: 0, duration: 0.7, ease: 'power2.inOut', clearProps: 'transform' });

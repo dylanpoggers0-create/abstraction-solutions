@@ -99,7 +99,7 @@ main .pill-container { justify-content: flex-start; margin: 26px 0 0; }
 
 /* Illustrations standing in for real screenshots (see STYLE-GUIDE.md). */
 img[src*="cbhs-chatbot.svg"], img[src*="price-model.svg"], img[src*="cyberdeck.svg"] {
-    outline: 1px dashed var(--line-strong);
+    outline: 1px dashed var(--text-muted);
     outline-offset: 6px;
 }
 

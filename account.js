@@ -76,11 +76,15 @@
     // measure the header buttons so each one sits beside the next
     function place() {
         const tab = document.querySelector('.side-tab');
-        if (tab) document.documentElement.style.setProperty('--menu-w', Math.round(tab.getBoundingClientRect().width) + 'px');
         const acct = document.querySelector('.acct-tab');
-        if (acct) document.documentElement.style.setProperty('--acct-w', Math.round(acct.getBoundingClientRect().width) + 'px');
         const coin = coinTab();     // joined to Account; the cart button sits just past it
-        document.documentElement.style.setProperty('--coin-w', (coin && !coin.hidden ? Math.round(coin.getBoundingClientRect().width) : 0) + 'px');
+        const tabW = tab && Math.round(tab.getBoundingClientRect().width);
+        const acctW = acct && Math.round(acct.getBoundingClientRect().width);
+        const coinW = coin && !coin.hidden ? Math.round(coin.getBoundingClientRect().width) : 0;
+        const root = document.documentElement.style;
+        if (tab) root.setProperty('--menu-w', tabW + 'px');
+        if (acct) root.setProperty('--acct-w', acctW + 'px');
+        root.setProperty('--coin-w', coinW + 'px');
     }
 
     /* ---------- the panel ---------- */

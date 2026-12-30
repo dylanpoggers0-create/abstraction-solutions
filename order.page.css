@@ -423,7 +423,7 @@ body > .ff-next a { color: var(--ink); }
 
 /* ---------- the way down to "Things we've built": a preview of the work beside the headline ---------- */
 .hero .built-teaser {
-    grid-column: 2; grid-row: 1 / span 6; align-self: center;
+    grid-column: 2; grid-row: 1 / span 6; align-self: start;
     display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center;
     color: var(--ink); text-decoration: none;
 }
@@ -481,7 +481,7 @@ html.rc-open { overflow: hidden; }
 .built .section-sub { max-width: 52ch; }
 .built .built-cta { margin: 48px 0 0; }
 /* the school chatbot: its illustration sits in a marked frame until a real screenshot replaces it */
-#project-school-chatbot .built-stage:has(img[src*="cbhs-chatbot.svg"]) { outline: 1px dashed var(--line-strong); outline-offset: 6px; margin: 7px; }
+#project-school-chatbot .built-stage:has(img[src*="cbhs-chatbot.svg"]) { outline: 1px dashed var(--text-muted); outline-offset: 6px; margin: 7px; }
 
 @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
