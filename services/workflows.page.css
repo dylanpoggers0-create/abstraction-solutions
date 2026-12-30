@@ -13,7 +13,7 @@
 .wf-cards li {
     background-color: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 16px;
     padding: 16px 18px;
 }
 
@@ -41,7 +41,7 @@ main .wf-cards p:last-child { margin-bottom: 0; }
 
 .wf-details {
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 14px;
     padding: 12px 16px;
     margin: 0 0 22px;
 }
@@ -102,5 +102,5 @@ main .wf-cards p:last-child { margin-bottom: 0; }
 .steps p {
     margin: 0;
     font-size: 1.05rem;
-    color: #D2CFC6;
+    color: #d6ddd7;
 }

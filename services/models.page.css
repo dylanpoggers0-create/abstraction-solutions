@@ -11,9 +11,9 @@
 
 /* <details> opens and closes by itself when you click its <summary>: no JavaScript needed */
 .model-pill {
-    background-color: rgba(22, 22, 20, 0.88);
+    background-color: rgba(11, 16, 12, 0.88);
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 30px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s ease;
 }
 
@@ -23,8 +23,8 @@
 
 .model-pill[open] {
     border-color: var(--green-dim);
-    border-radius: 4px;
-    box-shadow: none;
+    border-radius: 22px;
+    box-shadow: 0 0 24px var(--green-soft);
 }
 
 .model-pill summary {
@@ -99,7 +99,7 @@
 .model-body ul {
     margin: 0;
     padding-left: 20px;
-    color: #D2CFC6;
+    color: #d6ddd7;
     line-height: 1.6;
 }
 
@@ -122,6 +122,3 @@
         grid-template-columns: 1fr;   /* one column of pills on phones */
     }
 }
-
-/* ---------- studio layout (see STYLE-GUIDE.md) ---------- */
-.model-pill { background-color: var(--panel); }

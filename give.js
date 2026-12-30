@@ -18,7 +18,7 @@
     if (!key) { say("Use each charity's Every.org button to donate."); return; }
     if (location.protocol !== "https:") { say("The donation form only loads on the live site (https). Use each charity's Every.org button here."); return; }
 
-    var BRAND = "#8FA887";                         // the site's green (--green)
+    var BRAND = "#7ee96f";                         // the site's green (--green)
     // Our "all six" Pledge fundraiser (AI Made Simple, Footprint Made Smaller), widget MSythsDjZqaUx1uv.
     // OFF for now: on Pledge it lists Authors Guild of Tennessee and Rocky Mountain Field Institute instead of
     // the Authors Guild Foundation and RMI. Fix its nonprofits in Pledge, then put the id back here.

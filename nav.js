@@ -150,14 +150,14 @@ function fillNewsletters() {
         css.textContent =
             '.nl{max-width:560px;margin:0 auto;text-align:center}' +
             '.nl h3{margin:0 0 6px;color:#fff;font-size:1.1rem}' +
-            '.nl p{margin:0 auto 14px;color:var(--text-muted,#A6A297);max-width:none}' +
+            '.nl p{margin:0 auto 14px;color:var(--text-muted,#9aa69c);max-width:none}' +
             '.nl form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}' +
-            '.nl input{flex:1 1 220px;max-width:320px;padding:12px 16px;border-radius:4px;border:1px solid var(--line,#33332E);' +
-                'background:var(--panel,#161614);color:#fff;font:inherit}' +
-            '.nl input:focus{outline:none;border-color:var(--green,#8FA887)}' +
-            '.nl button{padding:12px 22px;border-radius:4px;border:1px solid var(--green,#8FA887);background:var(--green,#8FA887);' +
-                'color:#161614;font:inherit;font-weight:bold;cursor:pointer}' +
-            '.nl .nl-thanks{color:var(--green,#8FA887);font-weight:bold;margin:0}' +
+            '.nl input{flex:1 1 220px;max-width:320px;padding:12px 16px;border-radius:50px;border:1px solid var(--line,#1e2a20);' +
+                'background:var(--panel,#0b100c);color:#fff;font:inherit}' +
+            '.nl input:focus{outline:none;border-color:var(--green,#7ee96f)}' +
+            '.nl button{padding:12px 22px;border-radius:50px;border:1px solid var(--green,#7ee96f);background:var(--green,#7ee96f);' +
+                'color:#061006;font:inherit;font-weight:bold;cursor:pointer}' +
+            '.nl .nl-thanks{color:var(--green,#7ee96f);font-weight:bold;margin:0}' +
             '.nl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';
         document.head.appendChild(css);
     }
@@ -284,29 +284,6 @@ document.querySelectorAll('.side-links a').forEach(function (a) {
     });
 });
 
-/* Background helpers start once the first frame is on screen, so they never compete with the page itself. */
-const afterPaint = (function () {
-    let painted = false; const queue = [];
-    function go() { if (painted) return; painted = true; queue.splice(0).forEach(function (fn) { fn(); }); }
-    const types = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes || [];
-    if (types.indexOf('paint') >= 0) {
-        const po = new PerformanceObserver(function (list) {
-            if (list.getEntries().some(function (e) { return e.name === 'first-contentful-paint'; })) { po.disconnect(); setTimeout(go, 0); }
-        });
-        po.observe({ type: 'paint', buffered: true });
-    } else if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(go, 0); });
-    setTimeout(go, 1500);   // background tabs and prerendered pages may not draw a frame
-    return function (fn) { if (painted) fn(); else queue.push(fn); };
-})();
-
-/* Newsreader italic (OFL, fonts/OFL-newsreader.txt) is an accent face, so it loads after the first paint. */
-afterPaint(function () {
-    if (!window.FontFace || !document.fonts) return;
-    document.fonts.add(new FontFace('Newsreader', 'url("' + BASE + 'fonts/newsreader-latin-italic.woff2") format("woff2")',
-        { weight: '400', style: 'italic', display: 'swap' }));
-    document.dispatchEvent(new Event('site-fonts'));
-});
-
 /* UI upgrades (command menu, toasts, gestures, prerendering...): see ux.js.
    Page scripts can wait for it with  window.uxReady.then(function (UX) { ... })  (it loads in the background). */
 window.uxReady = new Promise(function (resolve, reject) {
@@ -314,22 +291,84 @@ window.uxReady = new Promise(function (resolve, reject) {
     s.src = BASE + 'ux.js';
     s.onload = function () { resolve(window.UX); };
     s.onerror = reject;
-    afterPaint(function () { document.head.appendChild(s); });
+    document.head.appendChild(s);
 });
 window.uxReady.catch(function () {});
+
+/* The floating look and gentle movement on every page: see float.js (styles at the end of style.css). */
+(function () {
+    const s = document.createElement('script');
+    s.src = BASE + 'float.js';
+    document.head.appendChild(s);
+})();
 
 /* How the site answers what you do (press, errors, progress, shortcuts): see feel.js. */
 (function () {
     const s = document.createElement('script');
     s.src = BASE + 'feel.js';
-    afterPaint(function () { document.head.appendChild(s); });
+    document.head.appendChild(s);
 })();
 
 /* Sign in / sign up from any page (the button next to Menu and the top of the side menu): see account.js. */
 (function () {
     const s = document.createElement('script');
     s.src = BASE + 'account.js';
-    afterPaint(function () { document.head.appendChild(s); });
+    document.head.appendChild(s);
+})();
+
+/* ---------------------------------------------------------
+   LOOPING BACKGROUND VIDEO
+   Adds the silent network animation behind every page.
+   Skipped for visitors who turned on "reduce motion" on their device.
+   --------------------------------------------------------- */
+(function () {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = navigator.connection || {};
+    const slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');   // phones on mobile data often report "3g": they still get the loop
+    const small = window.matchMedia('(max-width: 900px)').matches;
+
+    // A still frame (22 KB) shows right away, like a saved snapshot of the screen,
+    // so the page looks finished before the moving version arrives.
+    const bg = document.createElement('video');
+    bg.className = 'bg-loop';
+    bg.poster = BASE + 'videos/ml-loop-poster.jpg';
+    // muted + playsinline as attributes too: iPhones only autoplay a video that is marked muted in the page itself
+    bg.muted = true; bg.defaultMuted = true; bg.setAttribute('muted', '');
+    bg.loop = true;
+    bg.playsInline = true; bg.setAttribute('playsinline', ''); bg.setAttribute('webkit-playsinline', '');   // no fullscreen on iPhones
+    bg.setAttribute('autoplay', '');
+    bg.preload = 'none';
+    bg.disablePictureInPicture = true;
+    bg.setAttribute('aria-hidden', 'true');
+    bg.setAttribute('tabindex', '-1');
+    document.body.prepend(bg);
+    if (reduceMotion || slow) return;          // still frame only: no motion, nothing extra to download
+
+    // The moving loop (gradient descent, a neural network, a classifier, clustering, a loss curve) only starts after
+    // the page itself has finished loading, so it never competes with the text, pictures and buttons people came for.
+    // Phones get a 720p copy (about half the size).
+    function play() { const p = bg.play(); if (p && p.catch) p.catch(retry); }
+    // Low Power Mode (iPhone) or Data Saver (Android) can refuse to autoplay: try again on the visitor's first touch or scroll
+    let waiting = false;
+    function retry() {
+        if (waiting) return;
+        waiting = true;
+        const go = function () {
+            ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (t) { window.removeEventListener(t, go); });
+            waiting = false;
+            if (bg.paused) bg.play().catch(function () {});
+        };
+        ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (t) { window.addEventListener(t, go, { passive: true }); });
+    }
+    function start() {
+        bg.src = BASE + (small ? 'videos/ml-loop-720.mp4' : 'videos/ml-loop.mp4');
+        bg.addEventListener('loadedmetadata', function () { try { bg.currentTime = 1; } catch (e) {} }, { once: true });   // the poster is the frame at 1s
+        play();
+    }
+    // coming back to the tab (phones pause background video when you switch apps)
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && bg.src && bg.paused) play(); });
+    function later() { if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 2000 }); else setTimeout(start, 300); }
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
 })();
 
 /* ---------------------------------------------------------
@@ -354,23 +393,23 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
 (function () {
     const css = document.createElement('style');
     css.textContent =
-        '.site-footer{max-width:1000px;margin:60px auto 0;padding:34px 24px 40px;border-top:1px solid var(--line,#33332E);' +
-            'display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;text-align:left;color:var(--text-muted,#A6A297);font-size:.9rem}' +
+        '.site-footer{max-width:1000px;margin:60px auto 0;padding:34px 24px 40px;border-top:1px solid var(--line,#1e2a20);' +
+            'display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;text-align:left;color:var(--text-muted,#9aa69c);font-size:.9rem}' +
         '.site-footer .f-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:bold;letter-spacing:2px;font-size:.85rem}' +
         '.site-footer .f-brand img{width:34px;height:34px;border-radius:8px}' +
         '.site-footer p{margin:10px 0 0;max-width:280px;line-height:1.5}' +
-        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#8FA887);font-size:.85rem;font-weight:700;letter-spacing:0}' +
+        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.85rem;font-weight:700;letter-spacing:0}' +
         '.site-footer ul{list-style:none;margin:0;padding:0}' +
         '.site-footer li{margin:0}' +
         '.site-footer .f-explore{columns:2;column-gap:32px}' +
         '.site-footer .f-explore li{break-inside:avoid}' +
         '.site-footer .f-legal{margin-top:22px}' +
-        '.site-footer a{color:#D2CFC6;text-decoration:none}' +
-        '.site-footer a:hover{color:var(--green,#8FA887)}' +
-        '.site-footer .f-copy{flex-basis:100%;padding-top:18px;border-top:1px solid var(--line,#33332E);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px 18px}' +
-        '.site-footer .f-admin{color:var(--text-muted,#A6A297);font-size:.8rem}' +
-        '.site-footer .f-news{flex-basis:100%;padding-bottom:26px;border-bottom:1px solid var(--line,#33332E)}' +
-        '';
+        '.site-footer a{color:#dfe7df;text-decoration:none}' +
+        '.site-footer a:hover{color:var(--green,#7ee96f)}' +
+        '.site-footer .f-copy{flex-basis:100%;padding-top:18px;border-top:1px solid var(--line,#1e2a20);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px 18px}' +
+        '.site-footer .f-admin{color:var(--text-muted,#9aa69c);font-size:.8rem}' +
+        '.site-footer .f-news{flex-basis:100%;padding-bottom:26px;border-bottom:1px solid var(--line,#1e2a20)}' +
+        '@media(max-width:600px){.site-footer{padding-left:44px}}';
     document.head.appendChild(css);
 
     function link(href, text) {
@@ -464,7 +503,7 @@ document.addEventListener('click', function (e) {
 
 /* ---------------------------------------------------------
    COOKIE CHOICE
-   A strip under the header, in the page flow, until the visitor picks Accept or Decline.
+   A bar at the bottom of the screen (full width on phones) until the visitor picks Accept or Decline.
    Accept: the GoatCounter visit counter loads. Decline: only what the site needs to work (sign-in, cart,
    saved drafts in this browser). The choice is kept in this browser; "Cookie settings" in the footer reopens it.
    --------------------------------------------------------- */
@@ -484,12 +523,17 @@ const Consent = (function () {
     function set(choice) {
         try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, at: new Date().toISOString().slice(0, 10) })); } catch (e) {}
     }
-    let bar = null;
+    let bar = null, ro = null;
+    function place() {   // the buttons along the bottom move up by the bar's height, so nothing is covered
+        if (bar) document.documentElement.style.setProperty('--consent-h', Math.ceil(bar.getBoundingClientRect().height) + 'px');
+    }
     function close() {
         if (!bar) return;
         const b = bar; bar = null;
+        if (ro) { ro.disconnect(); ro = null; }
+        b.classList.remove('is-in');
         document.documentElement.classList.remove('consent-open');
-        b.remove();
+        setTimeout(function () { b.remove(); }, 260);
     }
     function choose(choice) {
         const was = get();
@@ -518,18 +562,19 @@ const Consent = (function () {
             row.appendChild(btn);
         });
         bar.append(p, row);
-        const host = document.getElementById('site-nav');
-        if (host) host.appendChild(bar); else document.body.prepend(bar);
+        document.body.appendChild(bar);
         document.documentElement.classList.add('consent-open');
-        if (focus) { bar.scrollIntoView({ block: 'nearest' }); row.lastChild.focus(); }
+        place();
+        if ('ResizeObserver' in window) { ro = new ResizeObserver(place); ro.observe(bar); }
+        requestAnimationFrame(function () { bar && bar.classList.add('is-in'); });
+        if (focus) row.lastChild.focus();
     }
     document.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('[data-cookie-settings]')) open(true);
     });
     function start() { if (!get()) open(false); }
-    // nav.js runs right after #site-nav, so the strip is in place before the page below it is drawn
-    if (document.getElementById('site-nav') || document.readyState !== 'loading') start();
-    else document.addEventListener('DOMContentLoaded', start, { once: true });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
     return { get: get, open: open, es: es };
 })();
 
@@ -575,12 +620,12 @@ window.CrisisSupport = (function () {
     };
     const css = document.createElement('style');
     css.textContent =
-        '.crisis-card{margin:16px 0;padding:18px 20px;border:2px solid #8FA887;border-radius:4px;background:#161614;color:#EDEBE4;text-align:left}' +
-        '.crisis-card h3{margin:0 0 6px;font-size:1.05rem;color:#8FA887}' +
+        '.crisis-card{margin:16px 0;padding:18px 20px;border:2px solid #8bf171;border-radius:14px;background:#0d150d;color:#eef6ec;text-align:left}' +
+        '.crisis-card h3{margin:0 0 6px;font-size:1.05rem;color:#8bf171}' +
         '.crisis-card p{margin:0 0 10px;line-height:1.45}' +
         '.crisis-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}' +
-        '.crisis-card a{display:block;padding:10px 12px;border-radius:4px;background:#22221E;color:#fff;text-decoration:none;font-weight:600}' +
-        '.crisis-card a:hover,.crisis-card a:focus{background:#33332E}';
+        '.crisis-card a{display:block;padding:10px 12px;border-radius:10px;background:#162216;color:#fff;text-decoration:none;font-weight:600}' +
+        '.crisis-card a:hover,.crisis-card a:focus{background:#1f301f}';
     document.head.appendChild(css);
     function test(text) { return RE.test(String(text || '').replace(/’/g, "'")); }
     function card(support) {
@@ -665,7 +710,7 @@ window.Fuzzy = (function () {
 })();
 
 /* ---------------------------------------------------------
-   SITE ASSISTANT (chat bubble): see chat.js. It loads after the first paint.
+   SITE ASSISTANT (chat bubble): see chat.js.
    A request to open it before then is remembered and carried out once it arrives.
    --------------------------------------------------------- */
 (function () {
@@ -678,5 +723,5 @@ window.Fuzzy = (function () {
         if (window.SiteChat === early) delete window.SiteChat;
         else if (wanted) window.SiteChat.open();
     };
-    afterPaint(function () { document.head.appendChild(s); });
+    document.head.appendChild(s);
 })();

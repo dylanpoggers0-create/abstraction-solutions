@@ -39,9 +39,9 @@
         headingDepth: false,  // headings drift at their own depth while scrolling
         heroLean: false,      // the headline and hero photo lean with the cursor
         wordRise: false,      // headings and intro text rise in word by word
-        titleGlitch: false,   // the title scrambles through other typefaces on hover (off: the name always reads cleanly)
-        titleLoop: false,     // ...and again every few seconds (needs titleGlitch)
-        wordSprinkle: false   // random words in paragraphs glitch now and then
+        titleGlitch: true,    // the title scrambles through other typefaces (hover + loop)
+        titleLoop: true,      // ...and again every few seconds (needs titleGlitch)
+        wordSprinkle: false   // random words in paragraphs glitch now and then (kept off so body copy stays readable)
     };
 
     /* ---------- 1. tagging ---------- */

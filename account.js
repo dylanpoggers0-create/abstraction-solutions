@@ -73,18 +73,67 @@
         if (!a) coinsFor = null;
         place();                              // the account button's width changed (Sign in / initial)
     }
-    // measure the header buttons so each one sits beside the next
+    // measure the buttons: the title starts past Menu (left) and stops before Account, coins and the cart (right)
     function place() {
         const tab = document.querySelector('.side-tab');
+        if (tab) document.documentElement.style.setProperty('--menu-w', Math.round(tab.getBoundingClientRect().width) + 'px');
         const acct = document.querySelector('.acct-tab');
+        if (acct) document.documentElement.style.setProperty('--acct-w', Math.round(acct.getBoundingClientRect().width) + 'px');
         const coin = coinTab();     // joined to Account; the cart button sits just past it
-        const tabW = tab && Math.round(tab.getBoundingClientRect().width);
-        const acctW = acct && Math.round(acct.getBoundingClientRect().width);
-        const coinW = coin && !coin.hidden ? Math.round(coin.getBoundingClientRect().width) : 0;
-        const root = document.documentElement.style;
-        if (tab) root.setProperty('--menu-w', tabW + 'px');
-        if (acct) root.setProperty('--acct-w', acctW + 'px');
-        root.setProperty('--coin-w', coinW + 'px');
+        document.documentElement.style.setProperty('--coin-w', (coin && !coin.hidden ? Math.round(coin.getBoundingClientRect().width) : 0) + 'px');
+        fitTitle();
+    }
+    /* Keep the big title clear of the buttons on its right. The CSS size is a good guess; this measures what's
+       really there (the buttons' widths change with the balance and the Account label) and shrinks the title
+       if it would run under them. float.js locks each letter's width, so after a change it's asked to re-lock. */
+    let fitT = 0, measurer = null;
+    function fitTitle() {
+        cancelAnimationFrame(fitT);
+        fitT = requestAnimationFrame(function () {
+            const name = document.querySelector('.brand-name'), box = document.querySelector('.header-container');
+            if (!name || !box) return;
+            const before = name.style.getPropertyValue('font-size') + (name.classList.contains('is-two-line') ? '2' : '');
+            name.style.removeProperty('font-size');
+            name.classList.remove('is-two-line');
+            let size = '', two = false, maxWord = 0;
+            if (innerWidth > 700) {
+                // the buttons to the title's right (Menu sits to its left, so it never limits the width)
+                const btns = ['.side-tab', '.acct-tab', '.coin-tab', '.cart-tab'].map(function (s) { return document.querySelector(s); })
+                    .filter(function (b) { return b && !b.hidden && b.offsetWidth && b.getBoundingClientRect().left > innerWidth / 2; });
+                const edge = Math.min.apply(null, btns.map(function (b) { return b.getBoundingClientRect().left; }).concat([innerWidth]));
+                const cs = getComputedStyle(name), fs = parseFloat(cs.fontSize);
+                // the name's natural width at the CSS size (its letters may be locked to an older size)
+                if (!measurer) { measurer = document.createElement('span'); measurer.setAttribute('aria-hidden', 'true');
+                                 measurer.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden'; document.body.appendChild(measurer); }
+                ['fontFamily', 'fontSize', 'fontWeight', 'fontStretch', 'letterSpacing', 'textTransform'].forEach(function (k) { measurer.style[k] = cs[k]; });
+                if (!name.dataset.text) name.dataset.text = (name.getAttribute('aria-label') || name.textContent).replace(/\s+/g, ' ').trim();   // never glitch letters
+                function width(t) { measurer.textContent = t; return measurer.getBoundingClientRect().width; }
+                const natural = width(name.dataset.text);
+                const longest = Math.max.apply(null, name.dataset.text.split(' ').map(width));
+                maxWord = longest / fs;                                   // the longest word's width per px of font size
+                const nr = name.getBoundingClientRect(), br = box.getBoundingClientRect();
+                const others = br.width - nr.width;                         // the logo and the gap beside the name
+                const room = edge - 36 - br.left - others;
+                if (room > 0) {
+                    // as big as fits (up to the CSS cap of 5.4rem), on one line if that's still a good size
+                    const cap = 5.4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+                    const one = Math.min(cap, fs * room / natural);
+                    if (one >= 26) size = Math.floor(one) + 'px';
+                    else { two = true; size = Math.max(16, Math.floor(Math.min(cap, 40, fs * room / longest))) + 'px'; }   // too small on one line: two lines
+                }
+            }
+            if (size) name.style.setProperty('font-size', size, 'important');
+            // the three buttons sit on the logo's centre line (they're pinned, so this is for the top of the page)
+            const logo = box.querySelector('img');
+            if (innerWidth > 700 && logo) {
+                const lr = logo.getBoundingClientRect(), mid = lr.top + window.scrollY + lr.height / 2;
+                const h = (document.querySelector('.side-tab') || {}).offsetHeight || 46;
+                document.documentElement.style.setProperty('--bar-top', Math.max(16, Math.min(60, Math.round(mid - h / 2))) + 'px');
+            } else document.documentElement.style.removeProperty('--bar-top');
+            name.classList.toggle('is-two-line', two);
+            name.style.maxWidth = two ? Math.ceil(maxWord * parseFloat(size) + 6) + 'px' : '';
+            if (size + (two ? '2' : '') !== before) window.dispatchEvent(new Event('resize'));  // float.js re-locks the letters
+        });
     }
 
     /* ---------- the panel ---------- */
@@ -547,7 +596,7 @@
 
     function start() {
         labels(); place(); finishFromLink();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
         rewardsFromHash();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

@@ -1,4 +1,4 @@
-/* chat.js: the site assistant. Loaded by nav.js after the first paint; uses BASE, PHONE and PHONE_TEL from nav.js. */
+/* chat.js: the site assistant. Loaded by nav.js; uses BASE, PHONE and PHONE_TEL from nav.js. */
 /* ---------------------------------------------------------
    SITE ASSISTANT (chat bubble, bottom right)
    Searches this website's own pages right in the visitor's browser: no server, so it's always on and instant.
@@ -26,60 +26,61 @@ const CHAT_MIN = /\.min\.js/.test((document.currentScript || {}).src || '');   /
 
     const css = document.createElement('style');
     css.textContent =
-        '.chat-btn{position:fixed;right:20px;bottom:20px;z-index:250;display:flex;align-items:center;gap:8px;padding:11px 16px;' +
-            'border-radius:var(--radius,4px);border:1px solid var(--line-strong,#4A4942);background:var(--panel,#22221E);color:var(--ink,#EDEBE4);font:inherit;font-size:.92rem;font-weight:550;' +
-            'cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background-color .18s ease,color .18s ease}' +
-        '.chat-btn>svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}.chat-btn[hidden]{display:none}' +
-        '.chat-btn{overflow:visible}.chat-btn:hover,.chat-btn:focus-visible{background:var(--ink,#EDEBE4);color:var(--bg,#161614)}' +
+        '.chat-btn{position:fixed;right:18px;bottom:18px;z-index:250;display:flex;align-items:center;gap:8px;padding:12px 18px;' +
+            'border-radius:50px;border:1px solid var(--green,#7ee96f);background:#0b100c;color:#fff;font:inherit;font-weight:bold;' +
+            'cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6)}' +
+        '.chat-btn>svg{width:20px;height:20px;stroke:var(--green,#7ee96f);fill:none;stroke-width:2}.chat-btn[hidden]{display:none}' +
+        '.chat-btn{overflow:visible}.chat-btn:hover>svg,.chat-btn:focus-visible>svg{stroke:#061006}' +
         '.chat-avatar{display:flex;width:34px;height:34px;flex:none}' +
         '.chat-box{position:fixed;right:18px;bottom:18px;z-index:260;width:360px;max-width:calc(100vw - 36px);height:520px;' +
-            'max-height:calc(100vh - 36px);display:flex;flex-direction:column;background:#161614;border:1px solid var(--line,#33332E);' +
-            'border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.7);overflow:hidden}' +
+            'max-height:calc(100vh - 36px);display:flex;flex-direction:column;background:#0b100c;border:1px solid var(--line,#1e2a20);' +
+            'border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.7);overflow:hidden}' +
         '.chat-box[hidden]{display:none}' +
         '.chat-box{transform-origin:bottom right;transition:opacity .2s cubic-bezier(0.23,1,0.32,1),transform .25s cubic-bezier(0.23,1,0.32,1)}' +
         '.chat-box.closed{opacity:0;transform:translateY(14px) scale(.97);pointer-events:none}' +
         '@media(prefers-reduced-motion:reduce){.chat-box{transition:none}}' +
         '.chat-grab{display:none}' +
-        '.chat-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line,#33332E);font-weight:bold}' +
-        '.chat-head .demo{font-size:.65rem;letter-spacing:1.5px;color:#f5c451;border:1px solid #f5c451;border-radius:4px;padding:2px 8px}' +
-        '.chat-head button{margin-left:auto;background:none;border:0;color:#A6A297;font-size:1.4rem;cursor:pointer;line-height:1}' +
-        '.chat-note{margin:0;padding:10px 16px;font-size:.78rem;color:#A6A297;border-bottom:1px solid var(--line,#33332E)}' +
+        '.chat-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line,#1e2a20);font-weight:bold}' +
+        '.chat-head .demo{font-size:.65rem;letter-spacing:1.5px;color:#f5c451;border:1px solid #f5c451;border-radius:50px;padding:2px 8px}' +
+        '.chat-head button{margin-left:auto;background:none;border:0;color:#9aa69c;font-size:1.4rem;cursor:pointer;line-height:1}' +
+        '.chat-note{margin:0;padding:10px 16px;font-size:.78rem;color:#9aa69c;border-bottom:1px solid var(--line,#1e2a20)}' +
         '.chat-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}' +
-        '.chat-msg{max-width:88%;padding:10px 13px;border-radius:4px;line-height:1.5;font-size:.92rem;word-wrap:break-word}' +
-        '.chat-msg.me{align-self:flex-end;background:var(--green-soft,rgba(143, 168, 135, .12));border:1px solid var(--green-dim,rgba(143, 168, 135, .35))}' +
-        '.chat-msg.bot{align-self:flex-start;background:#22221E;border:1px solid var(--line,#33332E)}' +
-        '.chat-src{margin-top:8px;font-size:.78rem;color:#A6A297}' +
-        '.chat-src a{color:var(--green,#8FA887);margin-right:10px}' +
-        '.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line,#33332E)}' +
-        '.chat-form input{flex:1;min-width:0;padding:11px 14px;border-radius:4px;border:1px solid var(--line,#33332E);background:#161614;color:#fff;font:inherit}' +
-        '.chat-form input:focus{outline:none;border-color:var(--green,#8FA887)}' +
-        '.chat-form button{padding:10px 16px;border-radius:4px;border:0;background:var(--green,#8FA887);color:#161614;font:inherit;font-weight:bold;cursor:pointer}' +
+        '.chat-msg{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.5;font-size:.92rem;word-wrap:break-word}' +
+        '.chat-msg.me{align-self:flex-end;background:var(--green-soft,rgba(126,233,111,.12));border:1px solid var(--green-dim,rgba(126,233,111,.35))}' +
+        '.chat-msg.bot{align-self:flex-start;background:#141a15;border:1px solid var(--line,#1e2a20)}' +
+        '.chat-src{margin-top:8px;font-size:.78rem;color:#9aa69c}' +
+        '.chat-src a{color:var(--green,#7ee96f);margin-right:10px}' +
+        '.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line,#1e2a20)}' +
+        '.chat-form input{flex:1;min-width:0;padding:11px 14px;border-radius:50px;border:1px solid var(--line,#1e2a20);background:#050805;color:#fff;font:inherit}' +
+        '.chat-form input:focus{outline:none;border-color:var(--green,#7ee96f)}' +
+        '.chat-form button{padding:10px 16px;border-radius:50px;border:0;background:var(--green,#7ee96f);color:#061006;font:inherit;font-weight:bold;cursor:pointer}' +
         '.chat-p{margin:0 0 8px}' +
-        '.chat-lead{color:#A6A297;font-size:.85rem}' +
-        '.chat-quote{margin:0;padding:8px 12px;border-left:3px solid var(--green,#8FA887);background:#161614;border-radius:0 10px 10px 0;white-space:pre-line}' +
-        '.chat-msg.bot a{color:var(--green,#8FA887)}' +
+        '.chat-lead{color:#9aa69c;font-size:.85rem}' +
+        '.chat-quote{margin:0;padding:8px 12px;border-left:3px solid var(--green,#7ee96f);background:#0f1510;border-radius:0 10px 10px 0;white-space:pre-line}' +
+        '.chat-msg.bot a{color:var(--green,#7ee96f)}' +
         '.chat-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
         '.chat-head .chat-title{display:flex;flex-direction:column;line-height:1.25}' +
         '.chat-list{margin:4px 0 8px;padding-left:18px}.chat-list li{margin-bottom:6px}' +
         '.chat-list strong{color:#fff}' +
         '.chat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}' +
-        '.chat-chip{padding:8px 12px;border-radius:4px;border:1px solid var(--line,#33332E);background:#161614;color:#D2CFC6;' +
+        '.chat-chip{padding:8px 12px;border-radius:50px;border:1px solid var(--line,#1e2a20);background:#050805;color:#dfe7df;' +
             'font:inherit;font-size:.85rem;cursor:pointer}' +
-        '.chat-chip:hover{border-color:var(--green,#8FA887);color:#fff}' +
+        '.chat-chip:hover{border-color:var(--green,#7ee96f);color:#fff}' +
         // PHONES: the chat opens as its own full screen (like a messaging app) instead of a small floating panel,
         // and the button shrinks to a round icon so it doesn't cover the page
-        // TABLETS: a compact icon in the corner; at 860px and below style.css moves it into the header bar
+        // TABLETS AND PHONES: a small round icon in the corner, and room under the page so the last lines never sit beneath it
         '@media(max-width:1100px){' +
-            '.chat-btn{right:16px;bottom:16px;width:46px;height:46px;padding:0;justify-content:center}' +
+            '.chat-btn{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}' +
             '.chat-btn .chat-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
-            '.chat-btn>svg{width:20px;height:20px}' +
+            '.chat-btn>svg{width:24px;height:24px}' +
+            'body{padding-bottom:76px}' +
         '}' +
         '@media(max-width:600px){' +
             '.chat-box{inset:0;right:0;bottom:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;' +
                 'border:0;border-radius:0;z-index:400}' +
             '.chat-head{padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));touch-action:none}' +
             '.chat-box.closed{transform:translateY(100%)}' +
-            '.chat-grab{display:block;position:absolute;left:50%;top:calc(5px + env(safe-area-inset-top));width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#33332E}' +
+            '.chat-grab{display:block;position:absolute;left:50%;top:calc(5px + env(safe-area-inset-top));width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#3a453b}' +
             '.chat-head button{font-size:2rem;width:44px;height:44px}' +
             '.chat-form{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}' +
             '.chat-form input{font-size:16px}' +          // 16px stops iPhones zooming in on the box
@@ -308,6 +309,7 @@ const CHAT_MIN = /\.min\.js/.test((document.currentScript || {}).src || '');   /
     btn.className = 'chat-btn';
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Ask our site');
+    btn.setAttribute('data-af', 'btn accent');        // same highlight, spring and bounce as every other button (float.js, feel.js)
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
                     '<span class="chat-label">Ask our site</span>';
 
@@ -576,9 +578,8 @@ const CHAT_MIN = /\.min\.js/.test((document.currentScript || {}).src || '');   /
         document.head.appendChild(s);
     }
     ['pointerenter', 'focus', 'touchstart'].forEach(function (ev) { btn.addEventListener(ev, loadGideon, { once: true, passive: true }); });
-    function idleGideon() {
+    window.addEventListener('load', function () {
         if ('requestIdleCallback' in window) requestIdleCallback(loadGideon, { timeout: 4000 });
         else setTimeout(loadGideon, 2500);
-    }
-    if (document.readyState === 'complete') idleGideon(); else window.addEventListener('load', idleGideon);
+    });
 })();

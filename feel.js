@@ -35,7 +35,7 @@
         sparks: false,     // the main buttons throw a ring and sparks where you click
         dimPeers: false    // hovering a card dims the others in its row
     };
-    const PRESSABLE = 'a.pill, .side-tab, .acct-tab, .coin-tab, button:not([disabled]), [role="button"], .cmdk-item, summary';
+    const PRESSABLE = '[data-af~="btn"], .side-tab, .acct-tab, .coin-tab, button:not([disabled]), [role="button"], .cmdk-item, summary';
 
     function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
     function anim(el, frames, opts) { return el.animate ? el.animate(frames, opts) : null; }
@@ -150,6 +150,14 @@
         });
     }
 
+    /* ---------- the footer's gloss follows the cursor ---------- */
+    if (fine) document.addEventListener('pointermove', function (e) {
+        const f = e.target.closest && e.target.closest('footer.site-footer');
+        if (!f) return;
+        const r = f.getBoundingClientRect();
+        f.style.setProperty('--fx', (e.clientX - r.left) + 'px');
+        f.style.setProperty('--fy', (e.clientY - r.top) + 'px');
+    }, { passive: true });
 
     /* ---------- moving in arcs + follow through: menu links swing in one by one ---------- */
     ready(function () {
@@ -219,18 +227,14 @@
 
     /* ---------- bigger hit areas (Fitts): small controls get a 44 x 44 touch area ---------- */
     function grow(root) {
-        const hits = [];   // measure everything first, then write, so the page is laid out once
         (root || document).querySelectorAll('a, button, summary, label[for], [role="button"], input[type="checkbox"], input[type="radio"]').forEach(function (el) {
             if (el.classList.contains('af-hit') || el.closest('p, .brand-name')) return;
             const r = el.getBoundingClientRect();
             if (!r.width || !r.height || (r.width >= 44 && r.height >= 44)) return;
             const cs = getComputedStyle(el);
             if (cs.display === 'inline' || getComputedStyle(el, '::after').content !== 'none') return;
-            hits.push([el, cs.position === 'static']);
-        });
-        hits.forEach(function (h) {
-            if (h[1]) h[0].classList.add('af-hit-rel');
-            h[0].classList.add('af-hit');
+            if (cs.position === 'static') el.classList.add('af-hit-rel');
+            el.classList.add('af-hit');
         });
     }
     ready(function () { setTimeout(grow, 600); });

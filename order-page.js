@@ -901,12 +901,12 @@
                 inputs: 'spaced',
                 labels: 'auto',
                 variables: {
-                    borderRadius: '4px',
-                    colorBackground: '#161614',
-                    colorPrimary: '#8FA887',
+                    borderRadius: '12px',
+                    colorBackground: '#0b100c',
+                    colorPrimary: '#7ee96f',
                     colorText: '#ffffff',
                     colorDanger: '#ff8a80',
-                    colorSuccess: '#8FA887',
+                    colorSuccess: '#7ee96f',
                     fontSizeBase: '16px',
                     spacingUnit: '4px'
                 }

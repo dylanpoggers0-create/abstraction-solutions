@@ -1,6 +1,6 @@
 /* Styles only dpa.html use (on top of legal.page.css, which it shares with the legal pages).
    Edit this file, then run python3 tools/minify.py. */
 .subs { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: .95rem; text-shadow: none; }
-.subs th, .subs td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; color: #D2CFC6; }
+.subs th, .subs td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; color: #e8eee8; }
 .subs th { color: var(--green); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; }
 .table-wrap { overflow-x: auto; }
