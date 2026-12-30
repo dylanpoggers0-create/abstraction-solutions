@@ -897,16 +897,16 @@
         const checkout = stripe.initCheckoutFormSdk({
             clientSecret: clientSecret,
             appearance: {
-                theme: 'night',
+                theme: 'stripe',
                 inputs: 'spaced',
                 labels: 'auto',
                 variables: {
                     borderRadius: '12px',
-                    colorBackground: '#0b100c',
-                    colorPrimary: '#7ee96f',
-                    colorText: '#ffffff',
-                    colorDanger: '#ff8a80',
-                    colorSuccess: '#7ee96f',
+                    colorBackground: '#fffcf6',
+                    colorPrimary: '#0b6614',
+                    colorText: '#1a1a18',
+                    colorDanger: '#a3201a',
+                    colorSuccess: '#0b6614',
                     fontSizeBase: '16px',
                     spacingUnit: '4px'
                 }

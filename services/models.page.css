@@ -11,7 +11,7 @@
 
 /* <details> opens and closes by itself when you click its <summary>: no JavaScript needed */
 .model-pill {
-    background-color: rgba(11, 16, 12, 0.88);
+    background-color: rgba(255, 252, 246, 0.98);
     border: 1px solid var(--line);
     border-radius: 30px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s ease;
@@ -44,7 +44,7 @@
     display: block;
     font-weight: bold;
     font-size: 1.05rem;
-    color: white;
+    color: var(--ink);
 }
 
 .model-tagline {
@@ -99,7 +99,7 @@
 .model-body ul {
     margin: 0;
     padding-left: 20px;
-    color: #d6ddd7;
+    color: #2c2b27;
     line-height: 1.6;
 }
 

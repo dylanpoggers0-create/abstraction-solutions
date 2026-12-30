@@ -20,7 +20,7 @@
 .wf-cards h3 {
     margin: 0 0 6px;
     font-size: 1.05rem;
-    color: white;
+    color: var(--ink);
 }
 
 main .wf-cards p {
@@ -102,5 +102,5 @@ main .wf-cards p:last-child { margin-bottom: 0; }
 .steps p {
     margin: 0;
     font-size: 1.05rem;
-    color: #d6ddd7;
+    color: #2c2b27;
 }

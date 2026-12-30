@@ -4,7 +4,7 @@ main {
     max-width: 820px;
     margin: 0 auto;
     padding: 130px 24px 40px;   /* top padding keeps content below the floating header */
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);   /* keeps text sharp over the background video */
+    text-shadow: 0 2px 12px rgba(244, 241, 234, 0.9);   /* keeps text sharp over the background video */
 }
 
 /* round green back button */
@@ -67,7 +67,7 @@ main h2 {
 
 main p {
     margin: 0 0 18px;
-    color: #f2f6f2;
+    color: var(--ink);
     font-size: 1.2rem;
     line-height: 1.75;
 }
@@ -116,7 +116,7 @@ main .pill-container {
     display: block;
     border-radius: 16px;
     border: 1px solid var(--line);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-soft);
+    box-shadow: 0 10px 40px rgba(60, 50, 35, 0.2), 0 0 30px var(--accent-soft);
 }
 
 .project h3 {
@@ -144,7 +144,7 @@ main .pill-container {
     position: relative;
     padding-left: 28px;
     margin-bottom: 8px;
-    color: #f2f6f2;
+    color: var(--ink);
     line-height: 1.5;
 }
 
@@ -208,7 +208,7 @@ main .pill-container {
     border: 1px solid var(--accent-dim);
     border-radius: 18px;
     background: linear-gradient(180deg, rgb(var(--accent-rgb) / 0.08), transparent 55%), var(--panel);
-    box-shadow: 0 0 40px rgb(var(--accent-rgb) / 0.18), 0 20px 60px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 40px rgb(var(--accent-rgb) / 0.18), 0 20px 60px rgba(60, 50, 35, 0.17);
 }
 .project:has(img[src*="cbhs-chatbot"]) > div { display: contents; }
 .project:has(img[src*="cbhs-chatbot"]) h3 {
@@ -219,7 +219,7 @@ main .pill-container {
 .project:has(img[src*="cbhs-chatbot"]) h3 + p { order: 2; max-width: 40em; font-size: 1.2rem; }
 .project:has(img[src*="cbhs-chatbot"]) img {
     order: 3;
-    box-shadow: 0 0 36px rgb(var(--accent-rgb) / 0.22), 0 16px 48px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 36px rgb(var(--accent-rgb) / 0.22), 0 16px 48px rgba(60, 50, 35, 0.17);
 }
 .project:has(img[src*="cbhs-chatbot"]) ul {
     order: 4;

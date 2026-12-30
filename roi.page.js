@@ -67,17 +67,17 @@
             const span = (top - bot) || 1;
             const H = 170, y = function (v) { return 10 + (top - v) / span * H; };
             const zero = y(0);
-            let s = '<line x1="0" x2="480" y1="' + zero + '" y2="' + zero + '" stroke="#4a5a4c" stroke-width="1"/>';
+            let s = '<line x1="0" x2="480" y1="' + zero + '" y2="' + zero + '" stroke="#8a857a" stroke-width="1"/>';
             vals.forEach(function (v, i) {
                 const x = 8 + i * 39.5, w = 28;
                 const y0 = Math.min(y(v), zero), h = Math.max(2, Math.abs(y(v) - zero));
-                const col = v >= 0 ? '#7ee96f' : '#ff8a80';
+                const col = v >= 0 ? '#2f9a26' : '#c0392b';
                 s += '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="4" fill="' + col + '" opacity="0.85"/>';
                 if (i % 2 === 1 || i === 0) {
-                    s += '<text x="' + (x + w / 2) + '" y="198" fill="#9aa69c" font-size="11" text-anchor="middle">' + (i + 1) + '</text>';
+                    s += '<text x="' + (x + w / 2) + '" y="198" fill="#55524b" font-size="11" text-anchor="middle">' + (i + 1) + '</text>';
                 }
             });
-            s += '<text x="472" y="' + (zero - 6) + '" fill="#9aa69c" font-size="11" text-anchor="end">$0</text>';
+            s += '<text x="472" y="' + (zero - 6) + '" fill="#55524b" font-size="11" text-anchor="end">$0</text>';
             svg.innerHTML = s;   // only numbers we computed go in here, never user text
         }
 

@@ -22,7 +22,7 @@
     line-height: 1.12;
     margin: 14px 0 16px;
 }
-.hero .ww-sub { margin: 0; color: #d6ddd7; font-size: 1.15rem; line-height: 1.65; max-width: 600px; }
+.hero .ww-sub { margin: 0; color: #2c2b27; font-size: 1.15rem; line-height: 1.65; max-width: 600px; }
 
 /* the three offers: same layout each */
 .ww-main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
@@ -33,9 +33,9 @@
     border-radius: 18px;
     background-color: var(--panel);
 }
-.ww-tier h2, .ww-block h2 { margin: 0 0 12px; font-size: 1.7rem; color: white; }
-.ww-tier p, .ww-block p { margin: 0 0 14px; color: #e3e9e4; font-size: 1.08rem; line-height: 1.7; max-width: 760px; }
-.ww-tier ul { margin: 0 0 20px; padding-left: 1.2em; color: #e3e9e4; line-height: 1.7; }
+.ww-tier h2, .ww-block h2 { margin: 0 0 12px; font-size: 1.7rem; color: var(--ink); }
+.ww-tier p, .ww-block p { margin: 0 0 14px; color: #2c2b27; font-size: 1.08rem; line-height: 1.7; max-width: 760px; }
+.ww-tier ul { margin: 0 0 20px; padding-left: 1.2em; color: #2c2b27; line-height: 1.7; }
 .ww-tier li { margin-bottom: 4px; }
 .ww-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .ww-actions .pill { display: inline-block; padding: 12px 26px; font-size: 1rem; }
@@ -44,7 +44,7 @@
 .ww-tier .ff-clarifier { margin-top: 12px; max-width: 640px; }
 
 .ww-block { margin-top: 56px; }
-.ww-steps { margin: 0; padding-left: 1.4em; color: #e3e9e4; font-size: 1.05rem; line-height: 1.7; max-width: 760px; }
+.ww-steps { margin: 0; padding-left: 1.4em; color: #2c2b27; font-size: 1.05rem; line-height: 1.7; max-width: 760px; }
 .ww-steps li { margin-bottom: 10px; padding-left: 4px; }
 
 .ww-end { text-align: center; margin: 64px auto 80px; }
@@ -76,7 +76,7 @@
 .ww-faq-item { border: 1px solid var(--line); border-radius: 14px; background-color: var(--panel); }
 .ww-faq-item summary {
     cursor: pointer; list-style: none; padding: 16px 48px 16px 18px; position: relative;
-    color: white; font-weight: bold; font-size: 1.05rem;
+    color: var(--ink); font-weight: bold; font-size: 1.05rem;
 }
 .ww-faq-item summary::-webkit-details-marker { display: none; }
 .ww-faq-item summary::after {
@@ -84,12 +84,12 @@
     color: var(--accent-text); font-size: 1.4rem; line-height: 1; transition: transform 0.25s ease;
 }
 .ww-faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-.ww-faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
-.ww-faq-item p { margin: 0; padding: 0 18px 18px; color: #e3e9e4; font-size: 1rem; line-height: 1.65; }
+.ww-faq-item summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 14px; }
+.ww-faq-item p { margin: 0; padding: 0 18px 18px; color: #2c2b27; font-size: 1rem; line-height: 1.65; }
 .ww-faq-item a { color: var(--accent-text); font-weight: bold; }
 .ww-block .ff-quotes { padding: 0; margin: 18px 0 0; max-width: none; }
 /* Memphis / Gainesville pages */
-.ww-list { margin: 0 0 14px; padding-left: 1.2em; color: #e3e9e4; font-size: 1.05rem; line-height: 1.7; max-width: 760px; }
+.ww-list { margin: 0 0 14px; padding-left: 1.2em; color: #2c2b27; font-size: 1.05rem; line-height: 1.7; max-width: 760px; }
 .ww-list li { margin-bottom: 6px; }
 .ww-list a { color: var(--accent-text); font-weight: bold; }
 .ww-end .ww-other { margin: 18px 0 0; color: var(--text-muted); font-size: 0.92rem; }

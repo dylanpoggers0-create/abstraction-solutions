@@ -1,27 +1,30 @@
 # Style guide
 
-The site is pure black with two co-primary brand colors, neon green (`#7ee96f`) and hot pink (`#ff4fd8`), paired green and pink glows, frosted glass on floating chrome, a looping background video, cursor light, and title glitch. Layout still uses the page structure and shared components below. Tokens live in `:root` at the top of `style.css`. The float layer in `float.js` + the float styles at the end of `style.css` own the glowing surfaces, lights and glitch.
+This is the chalk variant: a warm off-white page with a faint grain and two co-primary brand colors, green (`#7ee96f`) and hot pink (`#ff4fd8`). It keeps the layouts, paired glows, frosted glass, looping background video, cursor light and title glitch of the black version. Tokens live in `:root` at the top of `style.css`. The float layer in `float.js` + the float styles in `style.css` own the surfaces, lights and glitch.
 
 ## Palette
 
 | Token | Value | Use |
 | --- | --- | --- |
-| page background | `#000` (`body`) | Pure black |
-| `--panel` | `#0b100c` | Cards and raised surfaces |
-| `--line` | `#1e2a20` | Borders |
-| `--nav-bg` | `#121212` | Side nav |
-| `--text-muted` | `#9aa69c` | Secondary text |
-| `--green` | `#7ee96f` | **Primary** brand color: CTAs, links, highlights, card edges |
-| `--green-soft` | `rgba(126, 233, 111, 0.12)` | Soft green fills |
-| `--green-dim` | `rgba(126, 233, 111, 0.35)` | Green glows and borders |
-| `--pink` | `#ff4fd8` | **Primary** brand color, equal weight with green |
+| `--page` | `#f4f1ea` | Chalk page background, with an inline SVG grain on `html` |
+| `--ink` | `#1a1a18` | Main text and the Menu button |
+| `--panel` | `#fffcf6` | Cards and raised surfaces |
+| `--line` | `#d4cec2` | Borders |
+| `--nav-bg` | `#f8f5ee` | Side nav |
+| `--text-muted` | `#55524b` | Secondary text |
+| `--green` | `#7ee96f` | **Primary** brand color: button fills, card edges, glows, glitch splits |
+| `--green-text` | `#0b6614` | Green text, links and icons on chalk |
+| `--green-soft` | `rgba(126, 233, 111, 0.2)` | Soft green fills |
+| `--green-dim` | `rgba(60, 170, 50, 0.5)` | Green glows and borders |
+| `--pink` | `#ff4fd8` | **Primary** brand color, equal weight with green: fills, edges, glows, glitch splits |
+| `--pink-text` | `#a01288` | Pink text, links and icons on chalk |
 | `--pink-soft` | `rgba(255, 79, 216, 0.12)` | Soft pink fills |
-| `--pink-dim` | `rgba(255, 79, 216, 0.4)` | Pink glows and borders |
+| `--pink-dim` | `rgba(255, 79, 216, 0.5)` | Pink glows and borders |
 | `--accent`, `--accent-text`, `--accent-soft`, `--accent-dim`, `--accent-rgb` | green by default | What components read. Pink zones switch these to pink |
 | `--accent-pair` | the other brand color | Hover/focus glow and offset edge on buttons |
 | `--brand-gradient` | green → pink | Dividers and section-title rules |
 
-`--green` on black is about 13:1 and `--pink` on black about 7.4:1, both above WCAG AA. Put black text on filled green or pink buttons.
+`--green-text` and `--pink-text` on chalk are each about 6.3:1, above WCAG AA. Use the `-text` tokens (or `--accent-text`) for any colored text. Put black text on filled green or pink buttons.
 
 Green and pink share the page about 50/50:
 
@@ -32,7 +35,7 @@ Green and pink share the page about 50/50:
 - Eyebrows and section labels are pink. Learn / Consult / Build, service cards, values, FAQ rows and other repeated cards alternate green and pink.
 - To make a new block pink, add its selector to the pink-zone list at the end of `style.css`.
 
-Do not mute the green or replace the black with a warm charcoal. Glows, glass, the background video, cursor light/aura and title glitch are part of the identity.
+Glows are softer than on black. Glass, the background video (inverted so it reads on chalk), cursor light/aura and title glitch stay part of the identity. Videos, the 3D model stage and the Playground canvases keep their dark backdrops.
 
 ## Type
 
@@ -53,7 +56,7 @@ Do not mute the green or replace the black with a warm charcoal. Glows, glass, t
 - Floating header, Menu / Account / Cart tabs, and the chat bubble are intentional. On small screens, keep them, but clear the hero: pad the first viewport under the chrome row. While the cookie bar is open on phones, that bottom chrome is hidden. Phones also use tighter hero spacing so the hero's buttons and links sit above the chrome.
 - Dylan's headshot should stay large (home hero column up to ~420px, About ~320px).
 - The CBHS Information Chatbot on `services/automation.html` is a featured case study: full-width panel, larger title, green glow. Use only existing copy.
-- Learn / Consult / Build, service cards and other page bands keep the black/green/glow treatment.
+- Learn / Consult / Build, service cards and other page bands keep the chalk, green and pink treatment.
 
 ## Placeholders
 

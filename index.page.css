@@ -32,7 +32,7 @@
 }
 
 .hero-text p {
-    color: #d6ddd7;
+    color: #2c2b27;
     font-size: 1.15rem;
     line-height: 1.65;
     margin: 0;
@@ -52,9 +52,9 @@
 .hero-text .pill.primary {
     border-radius: 10px;
     padding: 14px 26px;
-    border-color: white;
-    color: white;
-    background-color: black;
+    border-color: var(--ink);
+    color: var(--ink);
+    background-color: var(--panel);
     box-shadow: none;
 }
 .hero-text .pill:hover,
@@ -62,7 +62,7 @@
 .hero-text .pill:focus-visible {
     border-color: var(--accent);
     color: var(--accent-text);
-    background-color: black;
+    background-color: var(--panel);
     box-shadow: 0 0 20px var(--accent-dim);
 }
 
@@ -101,7 +101,7 @@ video {
     font-weight: 400;
     font-size: clamp(1.45rem, 3vw, 2.5rem);
     line-height: 1.32;
-    color: #ffffff;
+    color: var(--ink);
     text-wrap: balance;
 }
 .home-quote-text .hl { color: var(--accent-text); }
@@ -131,7 +131,7 @@ video {
 .home-quote-attr {
     margin-top: 20px;
     font-size: 0.95rem;
-    color: var(--text-muted, #9aa69c);
+    color: var(--text-muted);
 }
 
 .home-quote-dots { display: flex; justify-content: center; gap: 0; margin-top: 16px; }
@@ -191,7 +191,7 @@ video {
     min-height: 140px;
     resize: vertical;
     background-color: var(--panel);
-    color: white;
+    color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 16px;
@@ -240,7 +240,7 @@ video {
 .service-card:hover { border-color: var(--accent); transform: translateY(-4px); }
 .service-card .icon-badge { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 14px; }
 .service-card .icon { width: 22px; height: 22px; }
-.service-card h3 { margin: 0 0 6px; font-size: 1.15rem; color: white; }
+.service-card h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--ink); }
 .service-card p { margin: 0; color: var(--text-muted); line-height: 1.5; font-size: 0.95rem; }
 .wwd-signup .signup-card { padding: 26px; }
 /* Get Started: a full-width rectangle right under the cards */
@@ -265,7 +265,7 @@ video {
 .header-container {
     border: none;
     box-shadow: none;
-    background-color: rgba(0, 0, 0, 0.55);
+    background-color: rgba(255, 252, 246, 0.65);
 }
 
 .header-container:hover { border: none; box-shadow: none; }
@@ -287,7 +287,7 @@ video {
     height: 20px;
     margin: 1px 0 0;
     flex-shrink: 0;
-    accent-color: var(--accent);
+    accent-color: var(--accent-text);
     cursor: pointer;
 }
 
@@ -301,7 +301,7 @@ video {
 }
 
 .quote-error {
-    color: #ff8a80;
+    color: #a3201a;
     min-height: 1.2em;
     margin: 0 20px 10px;
 }
@@ -398,7 +398,7 @@ video {
     grid-template-columns: 1fr 1fr 1.1fr;
     gap: 18px;
     align-items: end;
-    background-color: rgba(11, 16, 12, 0.9);
+    background-color: rgba(255, 252, 246, 1);
     border: 1px solid var(--line);
     border-radius: 24px;
     padding: 24px;
@@ -416,8 +416,8 @@ video {
     display: block;
     width: 100%;
     margin-top: 8px;
-    background-color: rgba(11, 16, 12, 0.92);
-    color: white;
+    background-color: rgba(255, 252, 246, 1);
+    color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 12px 14px;
@@ -446,7 +446,7 @@ video {
 }
 
 .mini-roi-out span {
-    color: #dfe7df;
+    color: #2c2b27;
     font-size: 0.85rem;
 }
 
@@ -458,7 +458,7 @@ video {
 }
 
 .mini-roi-note strong {
-    color: #dfe7df;
+    color: #2c2b27;
 }
 
 .mini-roi-note a {
@@ -499,16 +499,16 @@ video {
 
 /* "Email me this estimate", under the quote result */
 .estimate-mail { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
-.estimate-mail h3 { margin: 0 0 12px; font-size: 1.05rem; color: white; }
+.estimate-mail h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--ink); }
 .estimate-mail-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .estimate-mail-row input {
     flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 12px;
-    border: 1px solid var(--line); background: #050805; color: white; font: inherit;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit;
 }
-.estimate-mail-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.estimate-mail-row input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .estimate-mail-row .pill { padding: 12px 22px; }
-.estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #d6ddd7; font-size: 0.92rem; line-height: 1.45; cursor: pointer; }
-.estimate-consent input { margin-top: 3px; accent-color: var(--accent); }
+.estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #2c2b27; font-size: 0.92rem; line-height: 1.45; cursor: pointer; }
+.estimate-consent input { margin-top: 3px; accent-color: var(--accent-text); }
 .estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--accent-text); font-size: 0.92rem; }
 .estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 0.82rem; }
 

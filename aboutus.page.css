@@ -24,7 +24,7 @@
     max-width: 760px;
     margin: 30px auto 10px;
     padding: 0 24px;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 2px 12px rgba(244, 241, 234, 0.9);
 }
 
 .about-text h2 {
@@ -37,7 +37,7 @@
 
 .about-text p {
     margin: 0 0 18px;
-    color: #f2f6f2;
+    color: var(--ink);
     font-size: 1.25rem;
     line-height: 1.75;
 }
@@ -82,7 +82,7 @@
 
 .founder figcaption {
     margin-top: 14px;
-    color: #f2f6f2;
+    color: var(--ink);
     font-weight: bold;
 }
 

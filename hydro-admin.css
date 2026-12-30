@@ -8,22 +8,22 @@
 .hy-dot.on { background: var(--green); box-shadow: 0 0 10px var(--green); }
 .hy-conn { color: var(--text-muted); font-size: 0.85rem; }
 .hy-conn input { width: 210px; padding: 6px 10px; font-size: 0.85rem; margin-left: 6px; }
-.hy-help { background: rgba(255, 138, 128, 0.08); border: 1px solid rgba(255, 138, 128, 0.4);
+.hy-help { background: rgba(255, 138, 128, 0.08); border: 1px solid #a3201a;
            border-radius: 14px; padding: 16px 18px; line-height: 1.5; }
 .hy-help[hidden] { display: none; }
 .hy-help p { margin: 6px 0; color: var(--text-muted); }
-.hy-help code { display: inline-block; background: #000; border: 1px solid var(--line); border-radius: 8px;
-                padding: 6px 10px; color: var(--green); }
+.hy-help code { display: inline-block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+                padding: 6px 10px; color: var(--green-text); }
 .hy-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .hy-card, .hy-panel { background-color: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
 .hy-card { padding: 14px 16px; }
 .hy-panel { padding: 18px; }
 .hy-label, .hy-sub { color: var(--text-muted); font-size: 0.85rem; }
 .hy-value { font-size: 1.8rem; font-weight: bold; margin: 4px 0 2px; }
-.hy-card.ok .hy-value { color: var(--green); }
-.hy-card.warn .hy-value { color: #f5c451; }
-.hy-card.urgent .hy-value { color: #ff8a80; }
-.hy-h { margin: 0 0 12px; color: var(--green); font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; }
+.hy-card.ok .hy-value { color: var(--green-text); }
+.hy-card.warn .hy-value { color: #7a5200; }
+.hy-card.urgent .hy-value { color: #a3201a; }
+.hy-h { margin: 0 0 12px; color: var(--green-text); font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; }
 .hy-h2 { margin-top: 22px; }
 .hy-two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
 .hy-sugg { display: flex; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
@@ -31,18 +31,18 @@
 .hy-sugg p { margin: 0; color: var(--text-muted); line-height: 1.5; }
 .hy-badge { flex-shrink: 0; align-self: flex-start; font-size: 0.68rem; font-weight: bold; letter-spacing: 1px;
             padding: 4px 9px; border-radius: 20px; text-transform: uppercase; }
-.lvl-ok .hy-badge { background: var(--green-soft); color: var(--green); }
-.lvl-info .hy-badge { background: rgba(138, 180, 255, 0.12); color: #8ab4ff; }
-.lvl-warn .hy-badge { background: rgba(245, 196, 81, 0.12); color: #f5c451; }
-.lvl-urgent .hy-badge { background: rgba(255, 138, 128, 0.14); color: #ff8a80; }
-.lvl-urgent { border-color: rgba(255, 138, 128, 0.45); }
+.lvl-ok .hy-badge { background: var(--green-soft); color: var(--green-text); }
+.lvl-info .hy-badge { background: rgba(138, 180, 255, 0.12); color: #1d4fa8; }
+.lvl-warn .hy-badge { background: rgba(245, 196, 81, 0.12); color: #7a5200; }
+.lvl-urgent .hy-badge { background: rgba(255, 138, 128, 0.14); color: #a3201a; }
+.lvl-urgent { border-color: #a3201a; }
 .hy-events { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; }
 .hy-events li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
 .hy-events time { color: var(--text-muted); flex-shrink: 0; width: 112px; }
-.ev-clear { color: var(--green); } .ev-info { color: #8ab4ff; } .ev-warn { color: #f5c451; } .ev-urgent { color: #ff8a80; }
+.ev-clear { color: var(--green-text); } .ev-info { color: #1d4fa8; } .ev-warn { color: #7a5200; } .ev-urgent { color: #a3201a; }
 .hy-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .hy-range { display: flex; flex-wrap: wrap; gap: 8px; }
-.hy-range .active { border-color: var(--green); color: var(--green); }
+.hy-range .active { border-color: var(--green); color: var(--green-text); }
 a.small-btn { text-decoration: none; }
 .hy-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
 .hy-chart { position: relative; height: 220px; }
@@ -52,20 +52,20 @@ a.small-btn { text-decoration: none; }
 .hy-table th, .hy-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .hy-table th { color: var(--text-muted); font-weight: normal; }
 .hy-model { font-weight: bold; }
-.hy-best { color: var(--green); font-weight: bold; }
-.hy-bad { color: #ff8a80; }
+.hy-best { color: var(--green-text); font-weight: bold; }
+.hy-bad { color: #a3201a; }
 .hy-muted { color: var(--text-muted); white-space: normal !important; }
 .hy-sys { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .hy-stat { background: var(--green-soft); border: 1px solid var(--green-dim); border-radius: 12px; padding: 12px 14px; }
-.hy-stat strong { display: block; color: var(--green); font-size: 1.3rem; }
-.hy-stat span { color: #dfe7df; font-size: 0.85rem; }
+.hy-stat strong { display: block; color: var(--green-text); font-size: 1.3rem; }
+.hy-stat span { color: #2c2b27; font-size: 0.85rem; }
 @media (max-width: 860px) { .hy-two { grid-template-columns: 1fr; } }
 
-.small-btn.hy-danger { border-color: #ff6b6b; color: #ff6b6b; }
+.small-btn.hy-danger { border-color: #a3201a; color: #a3201a; }
 .hy-sub { color: var(--text-muted); font-size: 0.78rem; font-weight: normal; margin-top: 2px; }
-.hy-alert { background: rgba(245, 196, 81, 0.1); border: 1px solid #f5c451; color: #f5c451; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.9rem; }
+.hy-alert { background: rgba(245, 196, 81, 0.1); border: 1px solid #7a5200; color: #7a5200; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.9rem; }
 .hy-rigor .hy-range { margin-bottom: 12px; }
-.hy-list { margin: 0 0 12px; padding-left: 20px; color: #dfe7df; font-size: 0.88rem; line-height: 1.6; }
+.hy-list { margin: 0 0 12px; padding-left: 20px; color: #2c2b27; font-size: 0.88rem; line-height: 1.6; }
 .hy-details { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
 .hy-details summary { cursor: pointer; margin-bottom: 8px; }
 .small-btn:disabled { opacity: 0.45; cursor: default; }
