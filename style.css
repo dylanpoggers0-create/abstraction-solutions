@@ -10,6 +10,10 @@
     --green: #7ee96f;
     --green-soft: rgba(126, 233, 111, 0.12);
     --green-dim: rgba(126, 233, 111, 0.35);
+    /* Secondary accent: hot pink for glitch channel-split and hover sparks. ~7.4:1 on black (WCAG AAA). */
+    --pink: #ff4fd8;
+    --pink-soft: rgba(255, 79, 216, 0.14);
+    --pink-dim: rgba(255, 79, 216, 0.4);
     --text-muted: #9aa69c;
     --nav-bg: #121212;       /* the really dark gray side nav */
     --nav-line: #262626;
@@ -393,6 +397,10 @@ section {
 .pill:hover {
     background-color: white;
     color: black;
+    box-shadow: 0 0 18px rgba(245, 248, 244, 0.2), 0 0 10px var(--pink-soft);
+}
+.pill:active {
+    box-shadow: 0 0 12px var(--pink-dim);
 }
 
 .pill.primary {
@@ -404,6 +412,8 @@ section {
 .pill.primary:hover {
     background-color: var(--green);
     color: black;
+    /* Green fill stays primary; pink is a thin outer spark only */
+    box-shadow: 0 0 24px var(--green-dim), 0 0 14px var(--pink-dim);
 }
 
 hr {
@@ -818,7 +828,7 @@ p, li { text-wrap: pretty; }
     background-color: var(--green) !important;
     border-color: var(--green) !important;
     color: #000 !important;
-    box-shadow: 0 18px 40px -16px rgba(126, 233, 111, 0.45) !important;
+    box-shadow: 0 18px 40px -16px rgba(126, 233, 111, 0.45), 0 0 16px var(--pink-dim) !important;
 }
 /* solid buttons: no glow, a soft lift instead */
 [data-af~="btn"][data-af~="solid"] {
@@ -938,6 +948,8 @@ p, li { text-wrap: pretty; }
 }
 .header-container:hover .brand-name {
     filter: drop-shadow(0 0 30px rgba(126, 233, 111, 0.5));
+    /* Tiny pink/green channel offset on hover — green stays the read color */
+    text-shadow: -1px 0 0 var(--pink-dim), 1px 0 0 var(--green-dim);
 }
 .header-container:hover .brand-box img {
     animation-duration: 2s;
@@ -948,7 +960,8 @@ p, li { text-wrap: pretty; }
 }
 @keyframes af-logo {
     0%, 100% { box-shadow: 0 0 0 1px rgba(126, 233, 111, 0.4), 0 0 22px rgba(126, 233, 111, 0.38), 0 0 60px rgba(126, 233, 111, 0.16); }
-    50% { box-shadow: 0 0 0 1px rgba(126, 233, 111, 0.55), 0 0 28px rgba(126, 233, 111, 0.5), 0 0 76px rgba(126, 233, 111, 0.24); }
+    /* Peak of the pulse: green glow stays dominant, a hair of pink at the outer rim */
+    50% { box-shadow: 0 0 0 1px rgba(126, 233, 111, 0.55), 0 0 28px rgba(126, 233, 111, 0.5), 0 0 76px rgba(126, 233, 111, 0.24), 0 0 40px var(--pink-soft); }
 }
 @keyframes af-breathe {
     0%, 100% { opacity: 0.75; scale: 0.96; }
@@ -1066,6 +1079,12 @@ main a:not([data-af]):not(.pill):not([class*="btn"]):hover,
 .section-sub a:hover {
     text-decoration-color: currentColor;
     text-underline-offset: 5px;
+    /* Secondary pink spark on hover; link color stays green/white */
+    text-shadow: -1px 0 0 var(--pink-dim);
+}
+main a:not([data-af]):not(.pill):not([class*="btn"]):active,
+.section-sub a:active {
+    text-shadow: -1px 0 0 var(--pink), 1px 0 0 var(--green-dim);
 }
 
 :focus-visible {
@@ -1147,7 +1166,11 @@ af-w { display: inline-block; }
 .brand-name .af-ch.af-glyph {
     font-family: "G SpaceMono", "G VT323", ui-monospace, monospace;
     -webkit-text-fill-color: var(--green);
-    text-shadow: 0 0 18px rgba(126, 233, 111, 0.55);
+    /* Chromatic split: pink left / green right — secondary accent only while glitching */
+    text-shadow:
+        -2px 0 0 var(--pink),
+        2px 0 0 var(--green),
+        0 0 18px rgba(126, 233, 111, 0.55);
 }
 
 /* once float.js splits the title into letters, the light sweep runs letter by letter instead,
@@ -1163,10 +1186,18 @@ af-w { display: inline-block; }
     animation: af-ch-glint 9s ease-in-out 1;            /* one light pass across the name after load, then it rests */
     animation-delay: calc(1.4s + var(--i) * 55ms);
 }
-.brand-name.af-split .af-ch.af-glyph { -webkit-text-fill-color: var(--green); }
+.brand-name.af-split .af-ch.af-glyph {
+    -webkit-text-fill-color: var(--green);
+    /* Glint keyframes zero text-shadow; keep the pink/green split while scrambling */
+    animation: none;
+    text-shadow:
+        -2px 0 0 var(--pink),
+        2px 0 0 var(--green),
+        0 0 18px rgba(126, 233, 111, 0.55) !important;
+}
 @keyframes af-ch-glint {
     0%, 7%, 100% { color: #ffffff; text-shadow: none; }
-    3% { color: #c9f7be; text-shadow: 0 0 22px rgba(126, 233, 111, 0.7); }
+    3% { color: #c9f7be; text-shadow: -1px 0 0 var(--pink-dim), 0 0 22px rgba(126, 233, 111, 0.7); }
 }
 @media (prefers-reduced-motion: reduce) {
     .brand-name.af-split .af-ch { animation: none; }
@@ -1954,7 +1985,10 @@ body[data-page="order"] .cart-tab { border-color: var(--green); color: var(--gre
     font-weight: 700;
     color: var(--green);
     -webkit-text-fill-color: var(--green);
-    text-shadow: 0 0 12px rgba(126, 233, 111, 0.55);
+    text-shadow:
+        -1.5px 0 0 var(--pink),
+        1.5px 0 0 var(--green),
+        0 0 12px rgba(126, 233, 111, 0.55);
 }
 
 /* ---------- the AI Education quiz (services/education.quiz.js) ---------- */
@@ -2711,7 +2745,10 @@ input, textarea, select { caret-color: var(--green); }
     transition: background-size 0.3s var(--ease-out), color 0.2s var(--ease-out);
 }
 .ff-more:hover, .ww-link:hover, .ff-more:focus-visible, .ww-link:focus-visible,
-.ff-path:hover .ff-path-go, .ff-path:focus-visible .ff-path-go { background-size: 100% 1px; }
+.ff-path:hover .ff-path-go, .ff-path:focus-visible .ff-path-go {
+    background-size: 100% 1px;
+    text-shadow: -1px 0 0 var(--pink), 1px 0 0 var(--green-dim);
+}
 
 @media (prefers-reduced-motion: reduce) {
     .pill:hover, [data-af~="btn"]:hover { translate: none; }
@@ -2780,10 +2817,18 @@ html.consent-open .chat-btn { bottom: calc(var(--consent-h, 0px) + 30px + env(sa
     }
     .consent-bar p { font-size: 0.92rem; }
     .consent-actions .pill { flex: 1; min-width: 0; }
+    /* Phones: do not lift Menu/Account/Cart/Chat above the cookie bar —
+       that shoved them into the hero. Hide until the bar is dismissed. */
     html.consent-open .side-tab,
     html.consent-open .acct-tab,
     html.consent-open .cart-tab,
-    html.consent-open .chat-btn { bottom: calc(var(--consent-h, 0px) + 12px) !important; }
+    html.consent-open .coin-tab,
+    html.consent-open .chat-btn,
+    html.consent-open .mobile-cta {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+    }
 }
 @media (prefers-reduced-motion: reduce) { .consent-bar { transition: none; transform: none; } }
 /* "Cookie settings" in the footer looks like the links beside it */
@@ -2817,11 +2862,8 @@ footer.site-footer .f-cookies:focus-visible { outline: 2px solid var(--green); o
 
 
 /* ---------- mobile overlap: keep floating chrome, clear the hero ---------- */
-html.consent-open .mobile-cta {
-    bottom: calc(var(--consent-h, 0px) + 12px + env(safe-area-inset-bottom)) !important;
-}
 @media (max-width: 860px) {
-    /* room for the floating Menu / Account / Cart / Chat row so hero CTAs stay readable */
+    /* reserve the Menu / Account / Cart / Chat row under the hero */
     .hero, .hero-split, .ff-hero, .intro, body[data-page="services"] .hero {
         padding-bottom: 120px;
     }
@@ -2832,10 +2874,23 @@ html.consent-open .mobile-cta {
     html.consent-open body[data-page="services"] .hero {
         padding-bottom: calc(120px + var(--consent-h, 0px));
     }
-    /* floating Menu / Account / Cart sit above the cookie bar when it is open */
-    html.consent-open .side-tab,
-    html.consent-open .acct-tab,
-    html.consent-open .cart-tab {
-        bottom: calc(var(--consent-h, 0px) + 12px) !important;
+}
+/* Short phones (360–430 wide, short viewports): pull the hero up so the
+   clarifier / “See how I work” sit above the floating chrome once cookies clear. */
+@media (max-width: 700px) and (max-height: 780px) {
+    .hero, .hero-split, .ff-hero, .intro {
+        padding-top: 48px !important;
     }
+    .lang-switch { margin-bottom: 8px !important; }
+    .ff-cta { margin-top: 14px; }
+    .ff-cta .ff-more { margin-top: 10px; }
+    .hero-text h1, .hero h1 { margin-bottom: 12px; }
+}
+@media (max-width: 700px) and (max-height: 680px) {
+    .hero, .hero-split, .ff-hero, .intro {
+        padding-top: 28px !important;
+    }
+    .ff-cta { margin-top: 10px; }
+    .hero-text h1, .hero h1 { margin-bottom: 8px; }
+    .ff-clarifier { margin-top: 8px; line-height: 1.45; }
 }

@@ -113,7 +113,10 @@ video {
     font-family: "G SpaceMono", "G VT323", ui-monospace, monospace;
     font-style: normal;
     color: var(--green);
-    text-shadow: 0 0 14px rgba(126, 233, 111, 0.55);
+    text-shadow:
+        -1.5px 0 0 var(--pink),
+        1.5px 0 0 var(--green),
+        0 0 14px rgba(126, 233, 111, 0.55);
 }
 /* the caret that edits one quote into the next */
 .home-quote-text .q-caret {
