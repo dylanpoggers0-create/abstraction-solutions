@@ -6,7 +6,7 @@
 }
 
 .eyebrow {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 3px;
@@ -53,7 +53,7 @@
 
 .field label {
     display: block;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 2px;
@@ -74,7 +74,7 @@
 
 .field input[type="range"] {
     flex: 1;
-    accent-color: var(--green);
+    accent-color: var(--accent);
 }
 
 .field .num {
@@ -103,8 +103,8 @@
 }
 
 .field .num:focus-within {
-    border-color: var(--green);
-    box-shadow: 0 0 14px var(--green-dim);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-dim);
 }
 
 /* results */
@@ -122,7 +122,7 @@
 }
 
 .big .value {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 3rem;
     font-weight: bold;
     margin: 6px 0 2px;
@@ -139,15 +139,15 @@
 }
 
 .stat {
-    background-color: var(--green-soft);
-    border: 1px solid var(--green-dim);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
     border-radius: 14px;
     padding: 12px 14px;
 }
 
 .stat strong {
     display: block;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 1.35rem;
 }
 

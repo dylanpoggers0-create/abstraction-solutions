@@ -591,6 +591,7 @@
             }
             function setFace(ch, f) {
                 ch.classList.remove('af-glyph');
+                ch.classList.add('af-glitching');
                 ch.textContent = ch.dataset.c;
                 ch.style.fontFamily = '"' + FACES[f][0] + '", monospace';
                 ch.style.fontSize = FACES[f][1] + 'em';
@@ -607,7 +608,7 @@
                 ch.animate([{ opacity: 0.45, filter: 'blur(0.035em)' }, { opacity: 1, filter: 'blur(0)' }], { duration: Math.max(60, d * 0.8), easing: 'ease-out' });   // blur in em: as soft on a big title as on body text
             }
             function land(ch, done) {
-                ch.classList.remove('af-glyph');
+                ch.classList.remove('af-glyph', 'af-glitching');
                 ch.textContent = ch.dataset.c;
                 ch.style.fontFamily = '';
                 ch.style.fontSize = '';

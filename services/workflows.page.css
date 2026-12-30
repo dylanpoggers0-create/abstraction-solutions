@@ -33,7 +33,7 @@ main .wf-cards p {
 main .wf-cards p:last-child { margin-bottom: 0; }
 
 .wf-cards a.more {
-    color: var(--green);
+    color: var(--accent-text);
     font-weight: bold;
     font-size: 0.92rem;
     text-decoration: none;
@@ -46,7 +46,7 @@ main .wf-cards p:last-child { margin-bottom: 0; }
     margin: 0 0 22px;
 }
 
-.wf-details summary { cursor: pointer; color: var(--green); font-weight: bold; }
+.wf-details summary { cursor: pointer; color: var(--accent-text); font-weight: bold; }
 .wf-details ul { margin: 12px 0 0; padding-left: 20px; color: var(--text-muted); line-height: 1.6; }
 .wf-details li { margin-bottom: 8px; }
 
@@ -76,9 +76,9 @@ main .wf-cards p:last-child { margin-bottom: 0; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--green-soft);
-    border: 1px solid var(--green-dim);
-    color: var(--green);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
+    color: var(--accent-text);
     font-weight: bold;
     text-shadow: none;
 }
@@ -91,7 +91,7 @@ main .wf-cards p:last-child { margin-bottom: 0; }
     top: 44px;
     bottom: 4px;
     width: 1px;
-    background-color: var(--green-dim);
+    background-color: var(--accent-dim);
 }
 
 .steps h3 {

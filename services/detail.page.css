@@ -15,10 +15,10 @@ main {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 1px solid var(--green-dim);
-    background-color: var(--green-soft);
-    color: var(--green);                                   /* logo green */
-    box-shadow: 0 0 14px rgba(126, 233, 111, 0.15);        /* faint glow */
+    border: 1px solid var(--accent-dim);
+    background-color: var(--accent-soft);
+    color: var(--accent-text);                                   /* logo green */
+    box-shadow: 0 0 14px rgb(var(--accent-rgb) / 0.15);        /* faint glow */
     transition: background-color 0.2s ease, color 0.2s ease,
                 box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -36,16 +36,16 @@ main {
 
 /* hover: fills green, arrow turns black, nudges left */
 .back-btn:hover {
-    background-color: var(--green);
+    background-color: var(--accent);
     color: black;
-    box-shadow: 0 0 22px var(--green-dim);
+    box-shadow: 0 0 22px var(--accent-dim);
     transform: translateX(-3px);
 }
 
 /* small green label above the title */
 .eyebrow {
     margin-top: 28px;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 3px;
@@ -59,7 +59,7 @@ h1 {
 /* section labels, same style as the About page */
 main h2 {
     margin: 0 0 14px;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.85rem;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -79,7 +79,7 @@ main .lead {
 }
 
 main strong {
-    color: var(--green);
+    color: var(--accent-text);
 }
 
 /* faint line between sections */
@@ -87,7 +87,7 @@ main strong {
     border: 0;
     height: 1px;
     margin: 44px auto;
-    background: linear-gradient(90deg, transparent, var(--green-dim), transparent);
+    background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
 }
 
 main .pill-container {
@@ -116,7 +116,7 @@ main .pill-container {
     display: block;
     border-radius: 16px;
     border: 1px solid var(--line);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--green-soft);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-soft);
 }
 
 .project h3 {
@@ -129,7 +129,7 @@ main .pill-container {
 }
 
 .project a {
-    color: var(--green);
+    color: var(--accent-text);
     font-weight: bold;
 }
 
@@ -152,7 +152,7 @@ main .pill-container {
     content: "✓";
     position: absolute;
     left: 0;
-    color: var(--green);
+    color: var(--accent-text);
     font-weight: bold;
 }
 
@@ -164,9 +164,9 @@ main .pill-container {
 }
 
 .tags span {
-    background-color: var(--green-soft);
-    border: 1px solid var(--green-dim);
-    color: var(--green);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
+    color: var(--accent-text);
     border-radius: 50px;
     padding: 5px 12px;
     font-size: 0.85rem;
@@ -205,10 +205,10 @@ main .pill-container {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     padding: clamp(28px, 4vw, 48px);
-    border: 1px solid var(--green-dim);
+    border: 1px solid var(--accent-dim);
     border-radius: 18px;
-    background: linear-gradient(180deg, rgba(126, 233, 111, 0.08), transparent 55%), var(--panel);
-    box-shadow: 0 0 40px rgba(126, 233, 111, 0.18), 0 20px 60px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(180deg, rgb(var(--accent-rgb) / 0.08), transparent 55%), var(--panel);
+    box-shadow: 0 0 40px rgb(var(--accent-rgb) / 0.18), 0 20px 60px rgba(0, 0, 0, 0.55);
 }
 .project:has(img[src*="cbhs-chatbot"]) > div { display: contents; }
 .project:has(img[src*="cbhs-chatbot"]) h3 {
@@ -219,7 +219,7 @@ main .pill-container {
 .project:has(img[src*="cbhs-chatbot"]) h3 + p { order: 2; max-width: 40em; font-size: 1.2rem; }
 .project:has(img[src*="cbhs-chatbot"]) img {
     order: 3;
-    box-shadow: 0 0 36px rgba(126, 233, 111, 0.22), 0 16px 48px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 36px rgb(var(--accent-rgb) / 0.22), 0 16px 48px rgba(0, 0, 0, 0.55);
 }
 .project:has(img[src*="cbhs-chatbot"]) ul {
     order: 4;
@@ -235,6 +235,6 @@ main .pill-container {
 
 /* Placeholders for illustrations awaiting real screenshots (see STYLE-GUIDE.md). */
 img[src*="cbhs-chatbot.svg"], img[src*="price-model.svg"], img[src*="cyberdeck.svg"] {
-    outline: 1px dashed var(--green-dim);
+    outline: 1px dashed var(--accent-dim);
     outline-offset: 6px;
 }
