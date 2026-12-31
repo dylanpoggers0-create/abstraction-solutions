@@ -2613,11 +2613,36 @@ html.resume-open { overflow: hidden; }
 /* text for screen readers only (a label the design shows another way) */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* What clients say (testimonials.js): hidden until testimonials.json has an approved quote */
-.ff-testimonials .ff-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 1100px; margin: 30px auto 0; padding: 0 24px; }
-.ff-quote { margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background-color: var(--panel); }
-.ff-quote blockquote { margin: 0 0 14px; color: var(--ink); font-size: 1.05rem; line-height: 1.65; }
-.ff-quote figcaption strong { display: block; color: var(--ink); }
-.ff-quote figcaption span { color: var(--text-muted); font-size: 0.9rem; }
+.ff-testimonials .ff-quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding: 0 24px;
+}
+.ff-quote {
+    margin: 0;
+    padding: 26px 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background-color: var(--panel);
+}
+.ff-quote blockquote {
+    margin: 0 0 16px;
+    color: var(--ink);
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+.ff-quote figcaption strong { display: block; color: var(--ink); font-size: 1rem; }
+.ff-quote figcaption span { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.45; }
+@media (max-width: 700px) {
+    .ff-testimonials .ff-quotes { padding: 0 16px; gap: 14px; margin-top: 22px; }
+    .ff-quote { padding: 20px 18px; }
+    .ff-quote blockquote { font-size: 1.02rem; line-height: 1.65; }
+}
 /* English / Español switch at the top of Home and Work With Me (and their Spanish versions) */
 .lang-switch {
     display: inline-block; margin-bottom: 14px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
