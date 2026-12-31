@@ -2634,6 +2634,7 @@ html.resume-open { overflow: hidden; }
 .ff-quote figcaption span { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.45; }
 @media (max-width: 700px) {
     .ff-testimonials .ff-quotes { padding: 0 16px; gap: 14px; margin-top: 22px; }
+    .ff-testimonials { padding-bottom: 96px; }
     .ff-quote { padding: 20px 18px; }
     .ff-quote blockquote { font-size: 1.02rem; line-height: 1.65; }
 }
