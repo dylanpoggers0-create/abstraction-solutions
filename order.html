@@ -25,6 +25,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Qgci8qoVcpLYlrWEl50yYbLIR43Y9zABH79QrKMQgfw=' 'sha256-LAPf5fTmP5d4R8l3LIzKV4aafYc/NBSKYxfCuqHTuAI=' 'wasm-unsafe-eval' https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com https://accounts.google.com/gsi/client https://gc.zgo.at https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.stripe.com https://*.goatcounter.com; font-src 'self' data:; media-src 'self'; connect-src 'self' https://abstraction-quote-engine.onrender.com https://api.stripe.com https://checkout.stripe.com https://accounts.google.com/gsi/ https://*.goatcounter.com https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://huggingface.co https://*.huggingface.co https://*.hf.co https://challenges.cloudflare.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://accounts.google.com/gsi/ https://challenges.cloudflare.com; worker-src 'self' blob:; form-action 'self' https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
     <script>if (window.top !== window.self) document.documentElement.style.visibility = "hidden";</script>
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="expect" href="#ordering" blocking="render">
     <link rel="stylesheet" href="style.min.css">
 
     <!-- Stripe's payment form. Always load it from js.stripe.com (never copy it), so card data stays with Stripe -->
@@ -402,7 +403,7 @@
                         <img class="viewer-still" src="videos/projects/cyberdeck-model.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
                         <p class="viewer-hint" aria-hidden="true">Drag to turn · tap YES or NO</p>
                     </div>
-                    <video hidden controls playsinline preload="none" poster="videos/projects/email-cyberdeck-poster.jpg" aria-label="Email Cyberdeck video">
+                    <video hidden loading="lazy" controls playsinline preload="none" poster="videos/projects/email-cyberdeck-poster.jpg" aria-label="Email Cyberdeck video">
                         <source src="videos/projects/email-cyberdeck.mp4" type="video/mp4">
                     </video>
                 </div>
@@ -429,7 +430,7 @@
                         <img class="viewer-still" src="videos/projects/hydrocart-model.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
                         <p class="viewer-hint" aria-hidden="true">Drag to turn</p>
                     </div>
-                    <video hidden controls playsinline preload="none" poster="videos/projects/hydrocart-poster.jpg" aria-label="HydroCart video">
+                    <video hidden loading="lazy" controls playsinline preload="none" poster="videos/projects/hydrocart-poster.jpg" aria-label="HydroCart video">
                         <source src="videos/projects/hydrocart.mp4" type="video/mp4">
                     </video>
                 </div>
@@ -455,7 +456,7 @@
 
             <article class="built-card" id="project-pantry" data-thumb="videos/projects/pantry-app-poster.jpg" data-built data-af-skip>
                 <div class="built-stage">
-                    <video controls playsinline preload="none" poster="videos/projects/pantry-app-poster.jpg" aria-label="Pantry app video">
+                    <video loading="lazy" controls playsinline preload="none" poster="videos/projects/pantry-app-poster.jpg" aria-label="Pantry app video">
                         <source src="videos/projects/pantry-app.mp4" type="video/mp4">
                     </video>
                 </div>

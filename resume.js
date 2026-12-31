@@ -245,13 +245,23 @@
 
     function enhance() {
         document.querySelectorAll('img[data-resume]').forEach(function (img) {
-            if (img.closest('.resume-photo')) return;
-            const btn = el('button', 'resume-photo ' + (img.getAttribute('data-resume') || ''));
-            btn.type = 'button';
+            let btn = img.parentNode;
+            if (btn.classList.contains('resume-photo')) {
+                // the page already wraps the photo: enhance it in place so the picture is never moved or repainted
+                if (btn.hasAttribute('aria-haspopup')) return;
+                btn.setAttribute('role', 'button');
+                btn.tabIndex = 0;
+                btn.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(btn); }
+                });
+            } else {
+                btn = el('button', 'resume-photo ' + (img.getAttribute('data-resume') || ''));
+                btn.type = 'button';
+                img.parentNode.insertBefore(btn, img);
+                btn.append(img);
+            }
             btn.setAttribute('aria-haspopup', 'dialog');
             btn.setAttribute('aria-label', 'View resume: Dylan Pogue');   // starts with the words the label shows
-            img.parentNode.insertBefore(btn, img);
-            btn.append(img);
             if (img.getAttribute('data-resume') !== 'small') btn.append(el('span', 'resume-tag', 'View resume'));
             btn.addEventListener('click', function () { show(btn); });
         });

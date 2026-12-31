@@ -10,6 +10,7 @@ on:
     paths:
       - 'style.css'
       - 'nav.js'
+      - 'chat.js'
       - 'ux.js'
       - 'float.js'
       - 'feel.js'
@@ -45,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add style.min.css nav.min.js ux.min.js float.min.js feel.min.js gideon.min.js account.min.js rewards.min.js ':(glob)**/*.page.min.css' ':(glob)**/*.page-*.min.css'
+          git add style.min.css nav.min.js chat.min.js ux.min.js float.min.js feel.min.js gideon.min.js account.min.js rewards.min.js ':(glob)**/*.page.min.css' ':(glob)**/*.page-*.min.css'
           if git diff --cached --quiet; then echo "Condensed files already up to date"; exit 0; fi
           git commit -m "Rebuild condensed files"
           git pull --rebase

@@ -1,7 +1,7 @@
 /* Styles the legal pages (privacy, terms, returns) and dpa.html use.
    Moved out of the HTML so pages are smaller and the browser can cache it. Edit this file, then run python3 tools/minify.py. */
 .hero { padding: 150px 24px 10px; text-align: center; }
-.eyebrow { color: var(--green); font-size: 0.8rem; font-weight: bold; letter-spacing: 3px; }
+.eyebrow { color: var(--accent-text); font-size: 0.8rem; font-weight: bold; letter-spacing: 3px; }
 .hero h1 { font-size: 2.8rem; margin: 14px 0 10px; }
 .updated { color: var(--text-muted); font-size: 0.9rem; }
 
@@ -13,7 +13,7 @@
 }
 .legal h2 {
     margin: 40px 0 12px;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.85rem;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -23,13 +23,13 @@
 .legal ul { margin: 0 0 14px; padding-left: 22px; }
 .legal li { margin-bottom: 6px; }
 .legal strong { color: #fff; }
-.legal a { color: var(--green); font-weight: bold; }
+.legal a { color: var(--accent-text); font-weight: bold; }
 
 /* short plain-English summary at the top */
 .summary {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--green);
+    border-left: 3px solid var(--accent);
     border-radius: 12px;
     padding: 18px 22px;
     text-shadow: none;

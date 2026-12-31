@@ -18,13 +18,13 @@
 }
 
 .model-pill:hover {
-    border-color: var(--green-dim);
+    border-color: var(--accent-dim);
 }
 
 .model-pill[open] {
-    border-color: var(--green-dim);
+    border-color: var(--accent-dim);
     border-radius: 22px;
-    box-shadow: 0 0 24px var(--green-soft);
+    box-shadow: 0 0 24px var(--accent-soft);
 }
 
 .model-pill summary {
@@ -65,9 +65,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--green-soft);
-    border: 1px solid var(--green-dim);
-    color: var(--green);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
+    color: var(--accent-text);
     font-size: 1.3rem;
     font-weight: bold;
     transition: transform 0.2s ease;
@@ -89,7 +89,7 @@
 
 .model-body small {
     display: block;
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.75rem;
     font-weight: bold;
     letter-spacing: 2px;

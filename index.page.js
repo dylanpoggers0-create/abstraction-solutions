@@ -301,9 +301,14 @@
     });
 
     fill(0); mark();
-    reserve();
-    // measure again once the quote font has arrived, since it changes line breaks
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 1em "Newsreader"').then(reserve, function () {});
-    window.addEventListener('load', reserve);
+    // measure once the quote font has arrived, since it sets the line breaks (the card's CSS min-height holds until then)
+    let reserved = false;
+    function reserveOnce() { if (!reserved) { reserved = true; reserve(); } }
+    function reserveWithFont() {
+        if (document.fonts && document.fonts.load) document.fonts.load('italic 400 1em "Newsreader"').then(function (f) { if (f.length) reserveOnce(); }, reserveOnce);
+    }
+    reserveWithFont();
+    document.addEventListener('site-fonts', reserveWithFont, { once: true });
+    window.addEventListener('load', function () { setTimeout(reserveOnce, 1600); });
     restart();
 })();

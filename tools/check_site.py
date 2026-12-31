@@ -78,7 +78,7 @@ summary = os.environ.get("GITHUB_STEP_SUMMARY")
 import hashlib
 import glob as _glob
 _page_css = sorted(os.path.relpath(f, ROOT) for f in _glob.glob(os.path.join(ROOT, "**", "*.page*.css"), recursive=True) if ".min." not in f)
-for src in ["style.css", "nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js"] + _page_css:
+for src in ["style.css", "nav.js", "chat.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js"] + _page_css:
     base, ext = os.path.splitext(src); mn = os.path.join(ROOT, base + ".min" + ext)
     if not os.path.exists(mn):
         bad(mn, 1, f"missing: run python3 tools/minify.py to build it from {src}"); continue

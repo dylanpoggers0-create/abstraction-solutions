@@ -72,6 +72,8 @@
 }
     </script>
 
+    <link rel="preload" as="image" href="dylan.jpg" fetchpriority="high">
+    <link rel="expect" href="#founder" blocking="render">
     <link rel="stylesheet" href="style.min.css">
 
     <!-- Styles only this page uses -->
@@ -96,7 +98,7 @@
         <section class="intro">
             <!-- Dylan's photo: save it as dylan.jpg in the main folder -->
             <figure class="founder">
-                <img src="dylan.jpg" data-resume alt="Dylan Pogue, founder and CEO of Abstraction Solutions" data-blurhash="LED]k[8^%|Wn?7%K4.t8IS%N%Mjv">
+                <span class="resume-photo"><img src="dylan.jpg" data-resume alt="Dylan Pogue, founder and CEO of Abstraction Solutions" data-blurhash="LED]k[8^%|Wn?7%K4.t8IS%N%Mjv"></span>
                 <figcaption>Dylan Pogue<span>FOUNDER &amp; CEO</span></figcaption>
             </figure>
             <div>
@@ -141,7 +143,7 @@
             <li><a href="give.html"><strong>Generosity</strong><span>50% off for registered nonprofits, and giving through Pledge.</span></a></li>
         </ul>
         <figure class="page-video">
-            <video controls preload="none" playsinline poster="videos/promo/what-we-stand-for-thumbnail.jpg" aria-label="What We Stand For (video)">
+            <video loading="lazy" controls preload="none" playsinline poster="videos/promo/what-we-stand-for-thumbnail.jpg" aria-label="What We Stand For (video)">
                 <source src="videos/promo/what-we-stand-for.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>

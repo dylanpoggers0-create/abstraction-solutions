@@ -8,7 +8,7 @@ and questions never leave the visitor's device.
 1. `rag.py` (Dylan's retrieval design) reads every public page, splits each one by its headings into chunks of
    up to 500 characters, and embeds them with **all-MiniLM-L6-v2**.
 2. It writes `index/chunks.json` (the text) and `index/vectors.json` (the MiniLM vectors).
-3. The chat bubble in `nav.js` loads those files when someone opens it:
+3. The chat bubble in `chat.js` loads those files when someone opens it:
    - **Keyword search (BM25)** works instantly.
    - When `vectors.json` is there, the browser also loads MiniLM (via transformers.js) and switches to
      meaning-based search: the same model and the same 0.35 "I don't know" cutoff as `rag.py`.
@@ -21,4 +21,4 @@ To build it yourself: `pip install -r requirements.txt` then `python build_index
 (or `python build_index.py --no-vectors` for keyword search only, no model download).
 
 ## Turning it off
-Set `CHAT_ON = false` in `nav.js`.
+Set `CHAT_ON = false` in `chat.js`.

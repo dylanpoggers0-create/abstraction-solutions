@@ -8,7 +8,7 @@
 }
 
 .eyebrow {
-    color: var(--green);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 3px;
@@ -42,14 +42,14 @@
 }
 
 .service-card:hover {
-    border-color: var(--green);
+    border-color: var(--accent);
     transform: translateY(-4px);
 }
 
 /* highlight the card you jumped to from the home page */
 .service-card:target {
-    border-color: var(--green);
-    box-shadow: 0 0 30px var(--green-dim);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--accent-dim);
 }
 
 .service-card .icon-badge {
@@ -87,8 +87,8 @@
     display: flex;
     align-items: center;
     gap: 18px;
-    border: 1px solid var(--green-dim);
-    background-color: var(--green-soft);
+    border: 1px solid var(--accent-dim);
+    background-color: var(--accent-soft);
     border-radius: 18px;
     padding: 22px 26px;
 }
@@ -99,7 +99,7 @@
 }
 
 .promise strong {
-    color: var(--green);
+    color: var(--accent-text);
 }
 
 @media (max-width: 600px) {
@@ -114,4 +114,8 @@
     .services-grid {
         grid-template-columns: 1fr;
     }
+}
+
+@media (max-width: 860px) {
+    .hero { padding-bottom: calc(160px + var(--consent-h, 0px)); }
 }

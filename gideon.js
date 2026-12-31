@@ -1,7 +1,7 @@
 /* =========================================================
-   gideon.js: Gideon, the face of the site assistant. nav.js loads it lazily (first hover/focus/tap of
+   gideon.js: Gideon, the face of the site assistant. chat.js loads it lazily (first hover/focus/tap of
    "Ask our site", opening the chat, or browser idle time), so it never holds up the page;
-   styles are at the end of style.css. The chat itself (search, answers) stays in nav.js.
+   styles are at the end of style.css. The chat itself (search, answers) stays in chat.js.
 
    What's here:
    1. face()       builds Gideon's robot face as SVG. It's articulated: the antenna wobbles on a

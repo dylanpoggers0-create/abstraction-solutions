@@ -39,9 +39,9 @@
         headingDepth: false,  // headings drift at their own depth while scrolling
         heroLean: false,      // the headline and hero photo lean with the cursor
         wordRise: false,      // headings and intro text rise in word by word
-        titleGlitch: false,   // the title scrambles through other typefaces on hover (off: the name always reads cleanly)
-        titleLoop: false,     // ...and again every few seconds (needs titleGlitch)
-        wordSprinkle: false   // random words in paragraphs glitch now and then
+        titleGlitch: true,    // the title scrambles through other typefaces (hover + loop)
+        titleLoop: true,      // ...and again every few seconds (needs titleGlitch)
+        wordSprinkle: false   // random words in paragraphs glitch now and then (kept off so body copy stays readable)
     };
 
     /* ---------- 1. tagging ---------- */
@@ -591,6 +591,7 @@
             }
             function setFace(ch, f) {
                 ch.classList.remove('af-glyph');
+                ch.classList.add('af-glitching');
                 ch.textContent = ch.dataset.c;
                 ch.style.fontFamily = '"' + FACES[f][0] + '", monospace';
                 ch.style.fontSize = FACES[f][1] + 'em';
@@ -607,7 +608,7 @@
                 ch.animate([{ opacity: 0.45, filter: 'blur(0.035em)' }, { opacity: 1, filter: 'blur(0)' }], { duration: Math.max(60, d * 0.8), easing: 'ease-out' });   // blur in em: as soft on a big title as on body text
             }
             function land(ch, done) {
-                ch.classList.remove('af-glyph');
+                ch.classList.remove('af-glyph', 'af-glitching');
                 ch.textContent = ch.dataset.c;
                 ch.style.fontFamily = '';
                 ch.style.fontSize = '';
