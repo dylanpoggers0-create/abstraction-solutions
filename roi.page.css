@@ -1,32 +1,11 @@
 /* Styles only roi.html use.
    Moved out of the HTML so pages are smaller and the browser can cache it. Edit this file, then run python3 tools/minify.py. */
-.hero {
-    padding: 150px 24px 10px;   /* room for the floating header */
-    text-align: center;
-}
-
-.eyebrow {
-    color: var(--green);
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin: 14px 0 16px;
-}
-
-/* two columns: inputs on the left, results on the right (stacked on phones) */
-.roi {
-    max-width: 1100px;
-    margin: 30px auto 20px;
-    padding: 0 24px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    align-items: start;
-}
+/* the answer comes first and big; the sliders are the narrow pink column beside it */
+.hero { max-width: 1280px; margin: 0 auto; padding: clamp(128px, 12vw, 176px) clamp(24px, 5.5vw, 80px) 0; }
+.hero h1 { margin: 0; font-size: clamp(2.9rem, 8.6vw, 8rem); line-height: 0.92; letter-spacing: -0.05em; font-weight: 760; }
+.hero .section-sub { margin: 24px 0 0; padding: 0; text-align: left; }
+.roi { max-width: 1280px; margin: 50px auto 20px; padding: 0 clamp(24px, 5.5vw, 80px); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: clamp(36px, 5vw, 76px); align-items: start; }
+.roi > :first-child { order: 2; }
 
 .panel {
     background-color: rgba(11, 16, 12, 0.9);
@@ -53,7 +32,7 @@
 
 .field label {
     display: block;
-    color: var(--green);
+    color: var(--accent);
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 2px;
@@ -74,7 +53,7 @@
 
 .field input[type="range"] {
     flex: 1;
-    accent-color: var(--green);
+    accent-color: var(--accent);
 }
 
 .field .num {
@@ -103,8 +82,8 @@
 }
 
 .field .num:focus-within {
-    border-color: var(--green);
-    box-shadow: 0 0 14px var(--green-dim);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-dim);
 }
 
 /* results */
@@ -122,7 +101,7 @@
 }
 
 .big .value {
-    color: var(--green);
+    color: var(--accent);
     font-size: 3rem;
     font-weight: bold;
     margin: 6px 0 2px;
@@ -139,15 +118,15 @@
 }
 
 .stat {
-    background-color: var(--green-soft);
-    border: 1px solid var(--green-dim);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
     border-radius: 14px;
     padding: 12px 14px;
 }
 
 .stat strong {
     display: block;
-    color: var(--green);
+    color: var(--accent);
     font-size: 1.35rem;
 }
 
@@ -211,3 +190,10 @@
         font-size: 2.4rem;
     }
 }
+
+.roi .panel + .panel[class] { padding: 0; border: 0; background: none !important; box-shadow: none !important; }
+.big { text-align: left; border-bottom: 3px solid; border-image: var(--neon) 1; }
+.big .value { font-size: clamp(4.6rem, 14vw, 12rem); line-height: 0.9; letter-spacing: -0.06em; text-shadow: 0 0 70px rgb(var(--green-rgb) / 0.4); }
+.big .note[class] { font-size: 1.3rem; color: #fff; }
+.field label, .big .label { letter-spacing: 0; font-size: 0.95rem; }
+@media (max-width: 820px) { .roi { grid-template-columns: minmax(0, 1fr); } .roi > :first-child { order: 0; } }

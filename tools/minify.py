@@ -21,6 +21,7 @@ JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewa
 CSS = ["style.css",
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",
+       "services/automation.page.css",
        "consult.page.css",
        "guide.page.css",
        "office-map.page.css",     # the office tour (office.html)

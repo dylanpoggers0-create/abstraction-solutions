@@ -40,45 +40,38 @@
     <noscript><nav class="nojs-nav" aria-label="Main" style="padding:16px 24px;text-align:center"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="/ai-for-nonprofits.html">Nonprofits</a> · <a href="/ai-questions.html">AI questions</a></nav></noscript>
     <script src="../nav.min.js"></script>
 
-    <main>
+    <main class="mo">
+        <header class="mo-open wrap">
         <a href="../services.html" class="back-btn" aria-label="Back to services" title="Back to services">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="19" y1="12" x2="5" y2="12"/>
                 <polyline points="12 19 5 12 12 5"/>
             </svg>
         </a>
+            <h1>Models, Tools &amp; Code</h1>
+            <p>We design <strong>custom machine learning models, tools and code</strong> for people, researchers and companies. Tell us what you want to predict, automate or understand. We study your data, build a model that fits the problem, and hand it over with code you can run and a plain-language explanation of how it works.</p>
+        </header>
 
-        <div class="eyebrow">SERVICES</div>
-        <h1>Models, Tools &amp; Code</h1>
-
-        <p>We design <strong>custom machine learning models, tools and code</strong> for people, researchers and
-            companies.</p>
-
-        <hr class="divider">
-
-        <section>
-            <h2>How it works</h2>
-            <p>Tell us what you want to <strong>predict</strong>, <strong>automate</strong> or <strong>understand</strong>.
-                We study your data, build a model that fits the problem, and hand it over with code you can run and a
-                plain-language explanation of how it works. You can get a quote estimate here:</p>
-            <div class="pill-container">
-                <a class="pill" href="../services.html">Get a quote</a>
-                <a class="pill primary" href="../index.html#quote">Free quote in seconds</a>
+        <!-- ONE REAL MODEL, full width: the drawing takes two thirds, the facts a narrow column -->
+        <section class="mo-job bleed is-pink" aria-labelledby="jobTitle">
+            <img width="640" height="420" decoding="async" src="../videos/price-model.svg"
+                     alt="Drawing of the price optimization model: past sales data feeds a machine learning model, which points to the price at the top of the profit curve">
+            <div>
+                <h2 id="jobTitle">Price Optimization Model</h2>
+                <p>Learns from past sales and suggests price changes that <strong>increase profit</strong>. It's <strong>in use every week</strong>.</p>
+                <ul>
+                    <li>Keeps sales high while raising the price per unit</li>
+                    <li>Finds the price where profit is highest</li>
+                    <li>Comes with a data cleanup algorithm that prepares the sales data</li>
+                </ul>
             </div>
         </section>
 
-        <hr class="divider">
-
-        <section id="local-models">
-            <h2>Models that can run on a local device</h2>
-            <p>When the job calls for it, we can build models that run on a device you control instead of sending every request to a cloud API. That can mean lower ongoing cost and data that stays in your shop.</p>
-        </section>
-
-        <hr class="divider">
-
-        <section>
-            <h2>Models we build <span class="badge live">Live</span></h2>
-            <p class="section-intro">Tap a model to see what it does and where it's used.</p>
+        <section class="mo-index wrap" aria-labelledby="modelsTitle">
+            <div class="mo-side">
+                <h2 id="modelsTitle">Models we build</h2>
+                <p>Open one to see what it does and where it's used.</p>
+            </div>
             <!-- ONE MODEL = one <details> block. Copy one to add another. -->
             <div class="model-grid">
                 <details class="model-pill">
@@ -262,42 +255,15 @@
             </div>
         </section>
 
-        <hr class="divider">
-
-        <section>
-            <h2>Past projects</h2>
-            <!-- ONE PROJECT. To add another, copy everything from <article> to </article>. -->
-            <article class="project">
-                <img src="../videos/price-model.svg"
-                     alt="Drawing of the price optimization model: past sales data feeds a machine learning model, which points to the price at the top of the profit curve">
-                <div>
-                    <h3>Price Optimization Model</h3>
-                    <p>A machine learning model that learns from <strong>historical pricing data</strong> and suggests
-                        price changes that <strong>increase profit</strong>.</p>
-                    <ul>
-                        <li><strong>In use every week</strong>, suggesting price adjustments based on past sales</li>
-                        <li>Paired with a data cleanup algorithm that prepares the sales data</li>
-                        <li>Keeps sales high while raising the price per unit</li>
-                        <li>Finds the price where profit is highest</li>
-                    </ul>
-                    <div class="tags">
-                        <span>Machine Learning</span>
-                        <span>Pricing</span>
-                        <span>Sales Data</span>
-                    </div>
-                </div>
-            </article>
+        <section id="local-models" class="mo-local wrap is-pink">
+            <h2>Models that can run on a local device</h2>
+            <p>When the job calls for it, we can build models that run on a device you control instead of sending every request to a cloud API. That can mean lower ongoing cost and data that stays in your shop.</p>
         </section>
 
-        <hr class="divider">
-
-        <!-- ORDER BUTTON (points to the home page for now) -->
-        <section class="order-cta">
-            <h2>Ready to build?</h2>
+        <section class="mo-end wrap">
             <p>Tell us about your data and what you want it to do, and we'll build a model around it.</p>
-            <div class="pill-container">
-                <a class="pill primary" href="../order.html">Order a custom ML model</a>
-            </div>
+            <a class="pill primary" href="../order.html">Order a custom ML model</a>
+            <a class="pill" href="../index.html#quote">Free quote in seconds</a>
         </section>
     </main>
 

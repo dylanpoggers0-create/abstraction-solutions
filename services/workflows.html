@@ -40,26 +40,23 @@
     <noscript><nav class="nojs-nav" aria-label="Main" style="padding:16px 24px;text-align:center"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="/ai-for-nonprofits.html">Nonprofits</a> · <a href="/ai-questions.html">AI questions</a></nav></noscript>
     <script src="../nav.min.js"></script>
 
-    <main>
+    <main class="wf">
+        <!-- The words on the left stay put while the five steps scroll past on the right -->
+        <div class="wf-top wrap">
+            <header class="wf-open">
         <a href="../services.html" class="back-btn" aria-label="Back to services" title="Back to services">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="19" y1="12" x2="5" y2="12"/>
                 <polyline points="12 19 5 12 12 5"/>
             </svg>
         </a>
-
-        <div class="eyebrow">SERVICES</div>
-        <h1>Custom Workflows</h1>
-
-        <p>Your team already has a way of working. We build <strong>custom workflows around it</strong>,
-            connecting the tools you use every day so information moves between them on its own,
-            <strong>instead of replacing them</strong> with something new to learn.</p>
-
-        <hr class="divider">
-
-        <section>
-            <h2>How it works</h2>
-            <ol class="steps">
+                <h1>Custom Workflows</h1>
+                <p>Your team already has a way of working. We build <strong>custom workflows around it</strong>, connecting the tools you use every day so information moves between them on its own, instead of replacing them with something new to learn.</p>
+                <a class="pill primary" href="../index.html#quote">Free quote in seconds</a>
+            </header>
+            <section class="wf-steps" aria-labelledby="howTitle">
+                <h2 id="howTitle">How it works</h2>
+                <ol class="steps">
                 <li>
                     <h3>Walk us through your day</h3>
                     <p>You show us your day-to-day tasks, and we note every step.</p>
@@ -73,7 +70,7 @@
                     <p>We design software that cuts the overhead and repetition out of those tasks.</p>
                 </li>
                 <li>
-                    <h3>Get your quote <span class="badge live">Live</span></h3>
+                    <h3>Get your quote</h3>
                     <p>We send you a quote. Once you approve it, we build a workflow that frees up your time.</p>
                 </li>
                 <li>
@@ -81,21 +78,15 @@
                     <p>You spend more time on the work that matters and less on the same data cleanup.</p>
                 </li>
             </ol>
-            <p>You can get a quote estimate here:</p>
-            <div class="pill-container">
-                <a class="pill" href="../services.html">Get a quote</a>
-                <a class="pill primary" href="../index.html#quote">Free quote in seconds</a>
-            </div>
-        </section>
-
-        <hr class="divider">
+            </section>
+        </div>
 
         <!-- NONPROFITS (this used to be its own page, clubs-nonprofits.html, which now forwards here) -->
-        <section id="nonprofits">
-            <h2>Workflows for nonprofit teams</h2>
-            <p>A plain website and simple tools for nonprofits: volunteer updates, event signups, newsletters,
-                donation pages, and AI your supporters can follow. Written for a director or volunteer lead. No technical background needed.</p>
-            <ul class="wf-cards">
+        <section id="nonprofits" class="wf-np is-pink bleed">
+            <div class="wrap">
+                <h2 class="hed">Workflows for nonprofit teams</h2>
+                <p class="wf-npintro">A plain website and simple tools, written for a director or volunteer lead. No technical background needed.</p>
+            <ul class="wf-ledger">
                 <li><h3>Nonprofit websites</h3><p>Who you are, what you do, when things happen, and how to reach someone.</p></li>
                 <li><h3>Volunteer communication</h3><p>One place for announcements, so the same update isn't copied across email threads.</p></li>
                 <li><h3>Event RSVPs and signups</h3><p>A form for a meeting, fundraiser or volunteer shift. Responses go to the person you name.</p></li>
@@ -104,46 +95,39 @@
                 <li><h3>Simple AI and AI education</h3><p>Small helpers, like sorting incoming messages or drafting reminders you approve.
                     <a class="more" href="education.html">See AI education</a></p></li>
             </ul>
-            <details class="wf-details" id="discount">
-                <summary>How the nonprofit discount works</summary>
+            <div class="wf-disc slab" id="discount">
+                <h3>How the nonprofit discount works</h3>
                 <ul>
                     <li><strong>Who gets 50%:</strong> registered nonprofits.</li>
                     <li><strong>What it covers:</strong> our price for the project. Outside costs like hosting, domain names, software subscriptions or payment fees are separate, and we tell you about those up front.</li>
                     <li><strong>How to get it:</strong> check "We're a nonprofit" on the instant quote to see your 50% estimate. The discount is confirmed in your final price by email. We may ask you to confirm nonprofit status before work starts.</li>
                 </ul>
-            </details>
-            <div class="pill-container">
-                <a class="pill primary" href="../index.html?nonprofit=1#quote">Get a free instant quote</a>
-                <a class="pill" href="mailto:dylanpogue@abstraction-solutions.com">Email us</a>
+            </div>
+                <div class="pill-container">
+                    <a class="pill primary" href="../index.html?nonprofit=1#quote">Get a free instant quote</a>
+                    <a class="pill" href="mailto:dylanpogue@abstraction-solutions.com">Email us</a>
+                </div>
             </div>
         </section>
-
-        <hr class="divider">
 
         <!-- BUILT IN MEMPHIS (this used to be its own page, memphis.html, which now forwards here) -->
-        <section id="memphis">
-            <h2>Built in Memphis</h2>
-            <p>Abstraction Solutions was founded by Memphian Dylan Pogue. We build AI tools and websites for the small businesses
-                and nonprofits that keep Memphis running, in person in Memphis and Gainesville or by Google Meet, with everything explained in plain English. See <a href="../ai-consulting-memphis.html">AI consulting in Memphis</a>.</p>
-            <p class="muted">One concrete automation for each trade we serve. Every business is different, so your quote reflects what you actually need.</p>
-            <ul class="wf-cards">
-                <li><h3>Dental offices</h3><p>Sort and answer after-hours patient requests, and send recall reminders.</p><p><a class="more" href="../recipes/dental.html">See the recipe &rarr;</a></p></li>
-                <li><h3>Property management</h3><p>Triage maintenance requests and route them to the right vendor.</p><p><a class="more" href="../recipes/property-management.html">See the recipe &rarr;</a></p></li>
-                <li><h3>Plumbing and HVAC</h3><p>Turn every request into a complete job ticket and flag emergencies first.</p><p><a class="more" href="../recipes/plumbing-hvac.html">See the recipe &rarr;</a></p></li>
-                <li><h3>Roofing and landscaping</h3><p>Collect project details and photos up front, and follow up on open estimates.</p><p><a class="more" href="../index.html?describe=Roofing%2Flandscaping%20automation%3A%20collect%20project%20details%20and%20photos%20with%20an%20online%20intake%20form%2C%20summarize%20each%20job%20for%20estimating%2C%20and%20send%20follow-ups%20on%20open%20estimates.#quote">Quote this &rarr;</a></p></li>
-                <li><h3>Veterinary clinics</h3><p>Send vaccine reminders with each pet&#x27;s name and a booking link.</p><p><a class="more" href="../recipes/vet.html">See the recipe &rarr;</a></p></li>
-                <li><h3>Salons</h3><p>Nudge regulars to rebook when they&#x27;re due for their next visit.</p><p><a class="more" href="../recipes/salon.html">See the recipe &rarr;</a></p></li>
-                <li><h3>Cleaning services</h3><p>Handle quote requests, booking confirmations and recurring-visit reminders.</p><p><a class="more" href="../index.html?describe=Cleaning%20service%20automation%3A%20online%20quote%20intake%2C%20booking%20confirmation%20emails%2C%20and%20reminders%20for%20recurring%20visits.#quote">Quote this &rarr;</a></p></li>
-                <li><h3>CPA and accounting firms</h3><p>Send each client a document checklist and chase what&#x27;s missing.</p><p><a class="more" href="../recipes/cpa.html">See the recipe &rarr;</a></p></li>
-            </ul>
-            <div class="pill-container">
-                <a class="pill primary" href="../index.html#quote">Get a free instant quote</a>
-                <a class="pill" href="../recipes/">All automation recipes</a>
+        <section id="memphis" class="wf-mem wrap">
+            <div class="wf-memhead">
+                <h2 class="hed">Built in Memphis</h2>
+                <p>Abstraction Solutions was founded by Memphian Dylan Pogue. We build AI tools and websites for the small businesses and nonprofits that keep Memphis running, in person in Memphis and Gainesville or by Google Meet. See <a href="../ai-consulting-memphis.html">AI consulting in Memphis</a>.</p>
             </div>
+            <ul class="wf-rows">
+                <li><h3>Dental offices</h3><p>Sort and answer after-hours patient requests, and send recall reminders.</p><p><a class="more" href="../recipes/dental.html">See the recipe</a></p></li>
+                <li><h3>Property management</h3><p>Triage maintenance requests and route them to the right vendor.</p><p><a class="more" href="../recipes/property-management.html">See the recipe</a></p></li>
+                <li><h3>Plumbing and HVAC</h3><p>Turn every request into a complete job ticket and flag emergencies first.</p><p><a class="more" href="../recipes/plumbing-hvac.html">See the recipe</a></p></li>
+                <li><h3>Roofing and landscaping</h3><p>Collect project details and photos up front, and follow up on open estimates.</p><p><a class="more" href="../index.html?describe=Roofing%2Flandscaping%20automation%3A%20collect%20project%20details%20and%20photos%20with%20an%20online%20intake%20form%2C%20summarize%20each%20job%20for%20estimating%2C%20and%20send%20follow-ups%20on%20open%20estimates.#quote">Quote this</a></p></li>
+                <li><h3>Veterinary clinics</h3><p>Send vaccine reminders with each pet&#x27;s name and a booking link.</p><p><a class="more" href="../recipes/vet.html">See the recipe</a></p></li>
+                <li><h3>Salons</h3><p>Nudge regulars to rebook when they&#x27;re due for their next visit.</p><p><a class="more" href="../recipes/salon.html">See the recipe</a></p></li>
+                <li><h3>Cleaning services</h3><p>Handle quote requests, booking confirmations and recurring-visit reminders.</p><p><a class="more" href="../index.html?describe=Cleaning%20service%20automation%3A%20online%20quote%20intake%2C%20booking%20confirmation%20emails%2C%20and%20reminders%20for%20recurring%20visits.#quote">Quote this</a></p></li>
+                <li><h3>CPA and accounting firms</h3><p>Send each client a document checklist and chase what&#x27;s missing.</p><p><a class="more" href="../recipes/cpa.html">See the recipe</a></p></li>
+            </ul>
+            <p class="wf-more">Every business is different, so your quote reflects what you actually need. <a href="../recipes/">See all automation recipes</a></p>
         </section>
-
-        <hr class="divider">
-
     </main>
 
     <footer>© 2026 Abstraction Solutions</footer>
