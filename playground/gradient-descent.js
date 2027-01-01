@@ -44,7 +44,8 @@
     function checkSource(src) {
         if (!SAFE_CHARS.test(src)) return FRIENDLY;
         if (/[;=`'\"\\]|\/{2}/.test(src)) return FRIENDLY;
-        const words = src.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
+        // Drop number tokens first so 1e3 / 2e-4 / 0xff are not treated as identifier words.
+        const words = src.replace(/\b0x[0-9a-fA-F]+\b|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g, ' ').match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
         for (let i = 0; i < words.length; i++) {
             if (!SAFE_WORDS.test(words[i])) {
                 return 'I don\'t know "' + words[i] + '". Try sin, cos, tan, exp, log, sqrt or abs.';
