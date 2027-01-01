@@ -11,7 +11,7 @@
 .bk-wide, .bk-place, .bk-mode, .bk-step > .bk-help, .bk-when, .bk-slots, .bk-step > .bk-err { grid-column: 1 / -1; }
 .bk-field label { color: #e6ece6; font-weight: bold; font-size: 0.95rem; }
 .bk-help { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
-.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="date"], .bk-form select, .bk-form textarea {
+.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="tel"], .bk-form input[type="date"], .bk-form select, .bk-form textarea {
     width: 100%;
     box-sizing: border-box;
     min-height: 46px;
