@@ -14,7 +14,7 @@
 .ff-cta .pill { margin: 4px 10px 4px 0; }
 .hero .ff-cta .ff-more { display: inline; color: var(--accent); font-weight: 700; }
 .ww-pick { margin: 14px 0 0; color: #e3e9e4; }
-.ww-pick .ff-more:nth-of-type(2) { color: var(--pink) !important; }
+.ww-pick .ff-more:nth-of-type(odd) { color: var(--pink) !important; }
 
 .ww-main { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px, 5.5vw, 80px); }
 .ww-block p, .ww-tier p { margin: 0 0 14px; color: #e3e9e4; font-size: 1.1rem; line-height: 1.68; max-width: 62ch; }

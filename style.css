@@ -781,7 +781,7 @@ p, li { text-wrap: pretty; }
     height: 900px;
     margin: -450px 0 0 -450px;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(var(--pink-rgb) / 0.2), rgb(var(--pink-rgb) / 0.07) 55%, transparent 100%);
+    background: radial-gradient(closest-side, rgb(var(--pink-rgb) / 0.3), rgb(var(--pink-rgb) / 0.1) 55%, transparent 100%);
     pointer-events: none;
     z-index: -1;
     will-change: translate;
@@ -2813,7 +2813,7 @@ hr, .divider {
 }
 .ff-path:nth-child(2) { margin-left: 11%; }
 .ff-path:nth-child(3) { margin-left: 22%; }
-.ff-path:nth-child(2) {
+.ff-path:nth-child(odd) {
     --accent: var(--pink); --accent-rgb: 255 61 184; --other: var(--green); --other-rgb: 126 233 111;
 }
 .ff-path-name {
@@ -2905,3 +2905,30 @@ footer.site-footer { border-color: rgb(var(--pink-rgb) / 0.75); box-shadow: 0 0 
 .is-pink { --frost-top: rgba(255, 255, 255, 0.09); --frost: rgba(255, 255, 255, 0.06); }
 /* the Spanish names are longer */
 @media (min-width: 761px) { :lang(es) .ff-path-name, :lang(es) .ww-name { font-size: clamp(2.1rem, 4.7vw, 4.3rem); } }
+
+/* ---------- more pink (January 2027): the small things that were all green ---------- */
+/* logo ring, Menu button and Sign in */
+.brand-box img { animation-name: af-logo-two; box-shadow: -3px 0 0 var(--green), 3px 0 0 var(--pink), 0 0 60px rgb(var(--pink-rgb) / 0.4); }
+@keyframes af-logo-two {
+    0%, 100% { box-shadow: -3px 0 0 var(--green), 3px 0 0 var(--pink), -12px 0 40px rgb(var(--green-rgb) / 0.35), 14px 0 50px rgb(var(--pink-rgb) / 0.45); }
+    50% { box-shadow: -3px 0 0 var(--green), 3px 0 0 var(--pink), -16px 0 50px rgb(var(--green-rgb) / 0.5), 20px 0 70px rgb(var(--pink-rgb) / 0.65); }
+}
+.side-tab { box-shadow: 4px 4px 0 var(--pink), 0 0 40px -6px rgb(var(--pink-rgb) / 0.7) !important; }
+.acct-tab[class], .cart-tab[class] { border-color: rgb(var(--pink-rgb) / 0.75) !important; }
+/* the page you're on, and its hover, in the side menu */
+.side-links a.active { background: rgb(var(--pink-rgb) / 0.16); border-left-color: var(--pink); color: #ff8fd5; }
+.current-page .icon-badge { background: rgb(var(--pink-rgb) / 0.16); color: var(--pink); }
+/* in green sections the details are pink: bullets, link underlines, every second highlighted phrase */
+main li::marker { color: var(--other) !important; }
+main p a:not(.pill), main li a:not(.pill), .copy a { text-decoration-color: var(--other) !important; text-decoration-thickness: 2px; }
+main p strong:nth-of-type(even) { color: var(--other); }
+.slab strong:nth-of-type(n), .control strong { color: #000 !important; }
+/* text caret, scrollbar, badges and the reading-progress line */
+html, input, textarea, select { caret-color: var(--pink); }
+html { scrollbar-color: #7a2459 #030503; }
+::-webkit-scrollbar-thumb { background: #7a2459; }
+::-webkit-scrollbar-thumb:hover { background: var(--pink); }
+.af-progress { background: var(--neon) !important; }
+/* the ball that rolls down the curve */
+.pg-steps circle { fill: rgb(var(--pink-rgb) / 0.55); }
+.pg-ball { fill: var(--pink); filter: drop-shadow(0 0 10px rgb(var(--pink-rgb) / 0.95)); }

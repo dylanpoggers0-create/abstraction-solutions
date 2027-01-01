@@ -371,3 +371,11 @@ video {
 .estimate-consent input { margin-top: 3px; accent-color: var(--accent); }
 .estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--accent); font-size: 0.92rem; }
 .estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 0.82rem; }
+
+/* more pink: the second highlighted word, the dots, and the address running from green to pink */
+.home-quote-text .hl ~ .hl { color: var(--pink); }
+.home-quote-dots button:nth-child(even)::before { border-color: var(--pink); }
+.home-quote-dots button:nth-child(even)[aria-current="true"]::before { background: var(--pink); }
+.contact-mail { width: fit-content; background: linear-gradient(95deg, var(--green) 10%, var(--pink) 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.contact-mail:hover, .contact-mail:focus-visible { text-shadow: none; filter: drop-shadow(0 0 22px rgb(var(--pink-rgb) / 0.8)); }
+.home-office .om-intro h2, .mini-roi h2, .home-values > h2 { color: var(--pink) !important; }

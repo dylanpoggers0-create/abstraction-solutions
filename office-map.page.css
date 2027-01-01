@@ -100,6 +100,11 @@
 .om-flicker-2 { animation-delay: -2.5s; }
 .om-room[data-room="sales"] .om-flicker { animation-delay: -4s; }
 @keyframes om-flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: 0.78; } 53% { opacity: 1; } 80% { opacity: 0.9; } }
+/* every other room is lit pink instead of green */
+.om-room:is([data-room="training"], [data-room="sales"], [data-room="front"]) [fill="#7ee96f"] { fill: #ff3db8; }
+.om-room:is([data-room="training"], [data-room="sales"], [data-room="front"]) [fill="#6fd862"] { fill: #e834a6; }
+.om-room:is([data-room="training"], [data-room="sales"], [data-room="front"]) [fill="#5fbf55"] { fill: #c42a8b; }
+.om-room:is([data-room="training"], [data-room="sales"], [data-room="front"]) [fill="#4a9a43"] { fill: #9a216d; }
 .om-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: om-bar 6s ease-in-out infinite; }
 .om-bar-2 { animation-delay: 0.4s; }
 .om-bar-3 { animation-delay: 0.8s; }

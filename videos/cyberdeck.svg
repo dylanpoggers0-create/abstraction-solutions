@@ -29,25 +29,25 @@
   <g transform="translate(58 150)">
     <rect width="96" height="66" rx="10" fill="#0b100c" stroke="#7ee96f" stroke-width="2.5"/>
     <path d="M8 10 48 40 88 10" fill="none" stroke="#7ee96f" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="92" cy="2" r="13" fill="#7ee96f"/>
+    <circle cx="92" cy="2" r="13" fill="#ff3db8"/>
     <text x="92" y="7" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#06120a">3</text>
   </g>
-  <path d="M160 190 C 200 190, 205 230, 232 238" fill="none" stroke="#7ee96f" stroke-width="2" stroke-dasharray="6 7" stroke-opacity=".7"/>
+  <path d="M160 190 C 200 190, 205 230, 232 238" fill="none" stroke="#ff3db8" stroke-width="2" stroke-dasharray="6 7" stroke-opacity=".7"/>
 
   <!-- calendar (right) -->
   <g transform="translate(650 150)">
-    <rect width="88" height="84" rx="10" fill="#0b100c" stroke="#7ee96f" stroke-width="2.5"/>
-    <rect width="88" height="24" rx="10" fill="#7ee96f"/>
-    <rect y="14" width="88" height="10" fill="#7ee96f"/>
+    <rect width="88" height="84" rx="10" fill="#0b100c" stroke="#ff3db8" stroke-width="2.5"/>
+    <rect width="88" height="24" rx="10" fill="#ff3db8"/>
+    <rect y="14" width="88" height="10" fill="#ff3db8"/>
     <line x1="24" y1="-8" x2="24" y2="8" stroke="#eaf8d0" stroke-width="4" stroke-linecap="round"/>
     <line x1="64" y1="-8" x2="64" y2="8" stroke="#eaf8d0" stroke-width="4" stroke-linecap="round"/>
     <g fill="#2c4a2f">
       <rect x="12" y="34" width="14" height="12" rx="2"/><rect x="37" y="34" width="14" height="12" rx="2"/><rect x="62" y="34" width="14" height="12" rx="2"/>
       <rect x="12" y="56" width="14" height="12" rx="2"/><rect x="62" y="56" width="14" height="12" rx="2"/>
     </g>
-    <rect x="37" y="56" width="14" height="12" rx="2" fill="#7ee96f"/>
+    <rect x="37" y="56" width="14" height="12" rx="2" fill="#ff3db8"/>
   </g>
-  <path d="M568 238 C 600 230, 610 205, 642 196" fill="none" stroke="#7ee96f" stroke-width="2" stroke-dasharray="6 7" stroke-opacity=".7"/>
+  <path d="M568 238 C 600 230, 610 205, 642 196" fill="none" stroke="#ff3db8" stroke-width="2" stroke-dasharray="6 7" stroke-opacity=".7"/>
 
   <!-- soft glow under the device -->
   <ellipse cx="400" cy="460" rx="230" ry="22" fill="#7ee96f" opacity=".18" filter="url(#glow)"/>
@@ -77,8 +77,8 @@
   <circle cx="300" cy="250" r="10" fill="#7ee96f"/>
   <text x="286" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#9aa69c" letter-spacing="1.5">ON</text>
   <!-- status LED -->
-  <circle cx="346" cy="250" r="6" fill="#7ee96f"/>
-  <circle cx="346" cy="250" r="12" fill="#7ee96f" opacity=".5" filter="url(#glow)"/>
+  <circle cx="346" cy="250" r="6" fill="#ff3db8"/>
+  <circle cx="346" cy="250" r="12" fill="#ff3db8" opacity=".5" filter="url(#glow)"/>
   <!-- confirm / edit buttons -->
   <circle cx="452" cy="250" r="20" fill="#7ee96f"/>
   <path d="M443 250 l6 6 l12 -12" fill="none" stroke="#06120a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>

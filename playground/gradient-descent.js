@@ -346,9 +346,9 @@
         if (isFinite(by)) {
             const X = sx(bx), Y = clamp(sy(by), -50, H + 50);
             const g = ctx.createRadialGradient(X - 3, Y - 3, 1, X, Y, 11);
-            g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#c9f7be'); g.addColorStop(1, '#7ee96f');
+            g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#ffc4e8'); g.addColorStop(1, '#ff3db8');
             ctx.save();
-            ctx.shadowColor = 'rgba(126,233,111,0.9)'; ctx.shadowBlur = 22;
+            ctx.shadowColor = 'rgba(255,61,184,0.9)'; ctx.shadowBlur = 22;
             ctx.fillStyle = g;
             ctx.beginPath(); ctx.arc(X, Y, 10, 0, 6.2832); ctx.fill();
             ctx.restore();
