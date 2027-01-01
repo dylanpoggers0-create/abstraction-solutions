@@ -4,8 +4,9 @@
      - parse f(x), take its derivative symbolically (math.js stands in for sympy)
      - start at x0, repeat x_new = x - lr * f'(x), stop early when the step is under 1e-6
      - frame the plot around the path with a margin, mark the start and the minimum
-   Typed text is never run as code: math.js parses it into a tree, and the tree is checked against a short
-   allowlist (numbers, x, pi, e, + - * / ^, and sin cos tan exp log/ln sqrt abs) before anything is evaluated.
+   Typed text is never run as code. It's checked twice against a short allowlist (numbers, x, pi, e, + - * / ^,
+   and sin cos tan exp log/ln sqrt abs): the text itself before math.js parses it, then the parsed tree before
+   anything is evaluated.
    ========================================================= */
 (function () {
     'use strict';
@@ -37,19 +38,27 @@
             .replace(/\bmath\./g, '')               // np.sin / math.sin from Python habits
             .replace(/\bnp\./g, '');
     }
-    // Reject anything that can't appear in the allowlisted grammar before math.parse sees it.
-    // Letters are only accepted as the known symbols/functions (checked again on the AST below).
-    const SAFE_CHARS = /^[0-9a-zA-Z+\-*/^().,\s]*$/;
-    const SAFE_WORDS = /^(?:x|pi|e|sin|cos|tan|exp|log|sqrt|abs)$/;
+    // First gate, BEFORE math.parse: read the text left to right and accept only known tokens. Anything else
+    // (quotes, brackets, =, ;, dots between names, unknown words) is refused, so the parser never sees it.
+    // Numbers are read whole, so 1e3, 2e3*x and 1e-3*x work. checkTree() below is the second gate.
+    const MAX_LENGTH = 200, MAX_DEPTH = 20;     // long or deeply nested input would freeze the page
+    const TOKEN = /\s+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z_][A-Za-z0-9_]*|[-+*\/^(),]/y;
+    const WORDS = { x: 1, pi: 1, e: 1 };
     function checkSource(src) {
-        if (!SAFE_CHARS.test(src)) return FRIENDLY;
-        if (/[;=`'\"\\]|\/{2}/.test(src)) return FRIENDLY;
-        // Drop number tokens first so 1e3 / 2e-4 / 0xff are not treated as identifier words.
-        const words = src.replace(/\b0x[0-9a-fA-F]+\b|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g, ' ').match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
-        for (let i = 0; i < words.length; i++) {
-            if (!SAFE_WORDS.test(words[i])) {
-                return 'I don\'t know "' + words[i] + '". Try sin, cos, tan, exp, log, sqrt or abs.';
+        if (src.length > MAX_LENGTH) return 'That\'s a long one. Keep it under ' + MAX_LENGTH + ' characters.';
+        let depth = 0;
+        TOKEN.lastIndex = 0;
+        while (TOKEN.lastIndex < src.length) {
+            const m = TOKEN.exec(src);
+            if (!m) return FRIENDLY;            // a character that isn't part of any allowed token
+            const tok = m[0];
+            if (/^[A-Za-z_]/.test(tok) && !Object.hasOwn(WORDS, tok) && !Object.hasOwn(FUNCS, tok)) {
+                return tok.length === 1
+                    ? 'Use x as the only letter (pi and e are fine too). "' + tok + '" isn\'t something I can graph.'
+                    : 'I don\'t know "' + tok + '". Try sin, cos, tan, exp, log, sqrt or abs.';
             }
+            if (tok === '(' && ++depth > MAX_DEPTH) return 'That has too many brackets inside brackets. Try something simpler.';
+            if (tok === ')') depth--;
         }
         return null;
     }
@@ -60,9 +69,9 @@
             switch (n.type) {
                 case 'ConstantNode': if (typeof n.value !== 'number') problem = FRIENDLY; break;
                 case 'ParenthesisNode': break;
-                case 'OperatorNode': if (!OPS[n.fn]) problem = FRIENDLY; break;
+                case 'OperatorNode': if (!Object.hasOwn(OPS, n.fn)) problem = FRIENDLY; break;
                 case 'FunctionNode':
-                    if (n.fn.type !== 'SymbolNode' || !FUNCS[n.fn.name]) problem = 'I don\'t know "' + (n.fn.name || '?') + '". Try sin, cos, tan, exp, log, sqrt or abs.';
+                    if (n.fn.type !== 'SymbolNode' || !Object.hasOwn(FUNCS, n.fn.name)) problem = 'I don\'t know "' + (n.fn.name || '?') + '". Try sin, cos, tan, exp, log, sqrt or abs.';
                     else if (n.args.length !== 1) problem = n.fn.name + ' takes one thing in brackets, like ' + n.fn.name + '(x).';
                     break;
                 case 'SymbolNode':
