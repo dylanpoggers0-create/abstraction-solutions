@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll): keep vendored assets, but do not publish vendor/README.md as /vendor/.
+# That index had no Content-Security-Policy and loaded anchor-js from a CDN.
+exclude:
+  - vendor/README.md

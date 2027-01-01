@@ -37,6 +37,22 @@
             .replace(/\bmath\./g, '')               // np.sin / math.sin from Python habits
             .replace(/\bnp\./g, '');
     }
+    // Reject anything that can't appear in the allowlisted grammar before math.parse sees it.
+    // Letters are only accepted as the known symbols/functions (checked again on the AST below).
+    const SAFE_CHARS = /^[0-9a-zA-Z+\-*/^().,\s]*$/;
+    const SAFE_WORDS = /^(?:x|pi|e|sin|cos|tan|exp|log|sqrt|abs)$/;
+    function checkSource(src) {
+        if (!SAFE_CHARS.test(src)) return FRIENDLY;
+        if (/[;=`'\"\\]|\/{2}/.test(src)) return FRIENDLY;
+        // Drop number tokens first so 1e3 / 2e-4 / 0xff are not treated as identifier words.
+        const words = src.replace(/\b0x[0-9a-fA-F]+\b|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g, ' ').match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
+        for (let i = 0; i < words.length; i++) {
+            if (!SAFE_WORDS.test(words[i])) {
+                return 'I don\'t know "' + words[i] + '". Try sin, cos, tan, exp, log, sqrt or abs.';
+            }
+        }
+        return null;
+    }
     function checkTree(node) {
         let problem = null;
         node.traverse(function (n, path, parent) {
@@ -61,6 +77,8 @@
     function read(text) {
         const src = normalize(text.trim());
         if (!src) return { error: 'Type an equation, like x^2 + 3x.' };
+        const before = checkSource(src);
+        if (before) return { error: before };
         let node;
         try { node = math.parse(src); } catch (e) { return { error: FRIENDLY }; }
         const problem = checkTree(node);
