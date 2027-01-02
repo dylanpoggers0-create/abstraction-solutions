@@ -133,47 +133,18 @@
                 <div class="ff-cta">
                     <a class="pill primary" href="#book">Book a free consultation</a>
                     <a class="pill" href="tel:+19012037209">Call (901) 203-7209</a>
-                    <a class="ff-more" href="#learn">See the three ways to work with me</a>
+                    <p class="ww-pick"><a class="ff-more" href="#learn">Learn</a>, <a class="ff-more" href="#consult">consult</a> or <a class="ff-more" href="#build">build</a>: pick the one that fits.</p>
                 </div>
             </div>
             <img class="ff-photo" data-resume src="dylan.jpg" srcset="dylan-360.jpg 360w, dylan.jpg 560w" sizes="(max-width: 860px) 230px, 350px" width="560" height="560" alt="Dylan Pogue, founder of Abstraction Solutions">
         </div>
     </section>
 
-    <section class="ff-paths-band" data-motion="paths" data-af-skip aria-labelledby="pathsTitle">
-    <div class="ff-paths-head">
-        <h2 id="pathsTitle">Three ways to work with me</h2>
-        <p>Pick the one that fits. Each opens its details below.</p>
-    </div>
-    <div class="ff-paths-wrap">
-        <span class="ff-paths-rule" aria-hidden="true"></span>
-        <div class="ff-paths">
-            <a class="ff-path" href="#learn">
-                <span class="ff-path-name">Learn</span>
-                <h3 class="ff-path-title">AI explained simply</h3>
-                <p class="ff-path-text">Understand how AI works, in plain English.</p>
-                <span class="ff-path-go">See how I teach</span>
-            </a>
-            <a class="ff-path" href="#consult">
-                <span class="ff-path-name">Consult</span>
-                <h3 class="ff-path-title">Find out where AI helps</h3>
-                <p class="ff-path-text">A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p>
-                <span class="ff-path-go">What the free visit includes</span>
-            </a>
-            <a class="ff-path" href="#build">
-                <span class="ff-path-name">Build</span>
-                <h3 class="ff-path-title">Private AI tools</h3>
-                <p class="ff-path-text">Custom AI tools, private to you, built around how you already work.</p>
-                <span class="ff-path-go">See what I build</span>
-            </a>
-        </div>
-    </div>
-    </section>
-
     <main class="ww-main">
 
-        <section class="ww-tier" id="learn" aria-labelledby="learnTitle">
+        <section class="ww-tier is-pink" id="learn" aria-labelledby="learnTitle">
             <span class="ww-name">Learn</span>
+            <a class="ww-pic" href="services/education.html" tabindex="-1" aria-hidden="true"><img class="edge" src="images/lessons.webp" width="1140" height="722" loading="lazy" decoding="async" alt=""></a>
             <h2 id="learnTitle">AI explained simply</h2>
             <p>You don't need a math or engineering background. I'll walk you and your team through how AI really works, what it's good and bad at, and how to use it safely.</p>
             <ul>
@@ -204,7 +175,7 @@
 
         <!-- BOOK A FREE CONSULTATION. The email link shows until the booking backend answers (no JavaScript, an outage, or
              not set up yet); then the form replaces it. The form talks only to booking-worker/ (see its README). -->
-        <section class="ww-block bk" id="book" aria-labelledby="bookTitle">
+        <section class="ww-block bk is-pink bleed" id="book" aria-labelledby="bookTitle">
             <h2 id="bookTitle">Book a free consultation</h2>
             <p>Tell me a little about your work, where you are and when suits you. In the Memphis or Gainesville area I can come to you; anywhere else we meet by Google Meet.</p>
             <figure class="page-video">
@@ -336,8 +307,9 @@
             </div>
         </section>
 
-        <section class="ww-tier" id="build" aria-labelledby="buildTitle">
+        <section class="ww-tier is-pink" id="build" aria-labelledby="buildTitle">
             <span class="ww-name">Build</span>
+            <a class="ww-pic" href="services/automation.html#past-projects" tabindex="-1" aria-hidden="true"><img class="edge" src="videos/cbhs-chatbot.svg" width="640" height="420" loading="lazy" decoding="async" alt=""></a>
             <h2 id="buildTitle">Private AI tools made for you</h2>
             <p>When an off-the-shelf tool doesn't fit, I build one around how you already work and keep it private, so your information stays yours. You get the scope and price by email before any work starts, and a person reviews every quote.</p>
             <ul>
@@ -352,7 +324,7 @@
             <p class="ww-small">Registered nonprofits get 50% off. We may ask you to confirm your nonprofit status before work starts.</p>
         </section>
 
-        <section class="ww-block" id="free-consultation" aria-labelledby="freeTitle">
+        <section class="ww-block ww-free" id="free-consultation" aria-labelledby="freeTitle">
             <h2 id="freeTitle">What a free AI consultation includes</h2>
             <p>A visit in person in Memphis or Gainesville, or by Google Meet anywhere else, where I explain how AI could help. There's no charge and no obligation.</p>
             <figure class="page-video">
@@ -364,7 +336,7 @@
         </figure>
         </section>
 
-        <section class="ww-block" id="how-it-works" aria-labelledby="howTitle">
+        <section class="ww-block ww-how" id="how-it-works" aria-labelledby="howTitle">
             <h2 id="howTitle">How it works</h2>
             <ol class="ww-steps">
                 <li>You book with the form above, call or email.</li>
@@ -374,13 +346,8 @@
             </ol>
         </section>
 
-        <!-- WHAT CLIENTS SAY: stays hidden until testimonials.json has a quote the client approved in writing -->
-        <section class="ww-block ff-testimonials" id="testimonials" data-testimonials hidden aria-labelledby="quotesTitle">
-            <h2 id="quotesTitle">What clients say</h2>
-            <div class="ff-quotes"></div>
-        </section>
 
-        <section class="ww-block" id="faq" aria-labelledby="faqTitle">
+        <section class="ww-block ww-ask is-pink" id="faq" aria-labelledby="faqTitle">
             <h2 id="faqTitle">Questions people ask</h2>
             <div class="ww-faq">
             <details class="ww-faq-item">
@@ -410,15 +377,6 @@
             </div>
         </section>
 
-        <section class="ww-block" id="values" aria-labelledby="valuesTitle">
-            <h2 id="valuesTitle">What I stand for</h2>
-            <ul class="ff-values">
-                <li><a href="privacy.html#ai"><strong>Trust</strong><span>Your data stays yours. Private tools by default, and a person reviews every quote.</span></a></li>
-                <li><a href="services/education.html"><strong>Education</strong><span>The Playground, the shorts and the weekly news are free for everyone.</span></a></li>
-                <li><a href="privacy.html#ai"><strong>Transparency</strong><span>Scope and price in writing before work starts. See how we use AI.</span></a></li>
-                <li><a href="give.html"><strong>Generosity</strong><span>50% off for registered nonprofits, and giving through Pledge.</span></a></li>
-            </ul>
-        </section>
     </main>
 
 
@@ -436,7 +394,6 @@
 
     <footer>© 2026 Abstraction Solutions</footer>
     <script src="resume.min.js"></script>
-    <script src="testimonials.min.js"></script>
     <script src="vendor/gsap.min.js"></script>
     <script src="motion.min.js"></script>
     <script src="book.page.min.js"></script>

@@ -39,136 +39,96 @@
     <noscript><nav class="nojs-nav" aria-label="Main" style="padding:16px 24px;text-align:center"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/office.html">Office tour</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a></nav></noscript>
     <script src="nav.min.js"></script>
 
-    <section class="hero">
-        <h1>Three ways to work with me</h1>
-        <p class="section-sub">Learn how AI works, find out where it helps, or have a private tool built. Each card opens the details on the Work With Me page.</p>
-    </section>
-
-    <!-- LEARN / CONSULT / BUILD: one band, three paths (each opens its part of consult.html) -->
-    <section class="ff-paths-band" data-motion="paths" data-af-skip aria-label="Three ways to work with me">
-    <div class="ff-paths-wrap">
-        <span class="ff-paths-rule" aria-hidden="true"></span>
-        <div class="ff-paths">
-            <a class="ff-path" href="consult.html#learn">
-                <span class="ff-path-name">Learn</span>
-                <h2 class="ff-path-title">AI explained simply</h2>
-                <p class="ff-path-text">Understand how AI works, in plain English.</p>
-                <span class="ff-path-go">See how I teach</span>
-            </a>
-            <a class="ff-path" href="consult.html#consult">
-                <span class="ff-path-name">Consult</span>
-                <h2 class="ff-path-title">Find out where AI helps</h2>
-                <p class="ff-path-text">A free visit to explain how AI could help. Designing solutions around your workflows is billed by the hour.</p>
-                <span class="ff-path-go">What the free visit includes</span>
-            </a>
-            <a class="ff-path" href="consult.html#build">
-                <span class="ff-path-name">Build</span>
-                <h2 class="ff-path-title">Private AI tools</h2>
-                <p class="ff-path-text">Custom AI tools, private to you, built around how you already work.</p>
-                <span class="ff-path-go">See what I build</span>
-            </a>
+    <!-- OPENING: the vertical video stands on the right, the words start low on the left -->
+    <section class="sv-open wrap">
+        <div>
+            <h1>What I can build for you</h1>
+            <p class="copy">Four services, and three ways in: <a href="consult.html#learn">learn how AI works</a>, <a href="consult.html#consult">find out where it helps</a>, or <a href="consult.html#build">have a private tool built</a>.</p>
+            <a class="pill primary" href="index.html#quote">Get a free instant quote</a>
         </div>
-    </div>
-    </section>
-
-    <figure class="page-video">
+    <figure class="page-video sv-video">
             <video controls preload="none" playsinline poster="videos/promo/learn-consult-build-thumbnail.jpg" aria-label="Learn, Consult, or Build (video)">
                 <source src="videos/promo/learn-consult-build.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
             <figcaption><span class="tag">VIDEO · 0:49</span><strong>Learn, Consult, or Build</strong><span>Three ways to work with us, and how to pick the one that fits where you are.</span></figcaption>
         </figure>
+    </section>
 
-    <h2 class="section-title" id="what-i-can-build">What I can build</h2>
+    <!-- THE FOUR SERVICES: no two are laid out the same. Each shows the real thing it's about. -->
+    <div id="what-i-can-build">
 
-    <!-- Each card opens its page inside the "services" folder -->
-    <div class="services-grid">
-
-        <a class="service-card" id="education" href="services/education.html">
-            <div class="icon-badge">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+        <section class="sv-edu wrap" id="education">
+            <a class="shot" href="services/education.html" tabindex="-1" aria-hidden="true"><img class="twice" src="images/lessons.webp" width="1140" height="722" loading="lazy" decoding="async" alt=""></a>
+            <div>
+                <h2 class="hed"><a href="services/education.html">AI Education</a></h2>
+                <p class="copy">Plain-language explanations of how AI works and what's new, without needing a math or engineering background. The videos and the AI Playground are free.</p>
             </div>
-            <h2>AI Education <span class="badge live">Live</span></h2>
-            <p>Plain-language explanations of how AI works and what's new, so anyone can follow along, without needing a math or engineering background.</p>
-        </a>
+        </section>
 
-        <a class="service-card" id="automation" href="services/automation.html">
-            <div class="icon-badge">
-                <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <section class="sv-auto is-pink bleed" id="automation">
+            <div class="wrap">
+                <h2 class="hed"><a href="services/automation.html">AI Automation</a></h2>
+                <p class="copy">Hand repetitive work to AI: reports, data entry, sorting and the everyday busywork that slows a team down.</p>
+                <ul class="sv-devices">
+                    <li><a href="services/automation.html#past-projects"><img src="videos/cyberdeck.svg" width="640" height="420" loading="lazy" decoding="async" alt="Drawing of the Email Response Cyberdeck: a small case with an LCD screen and send and edit buttons"><span>A box that answers email, and waits for you to press send</span></a></li>
+                    <li><a href="services/automation.html#past-projects"><img src="videos/cbhs-chatbot.svg" width="640" height="420" loading="lazy" decoding="async" alt="Drawing of the CBHS chatbot answering a question from school documents"><span>A chatbot that answers from a school's own documents</span></a></li>
+                </ul>
             </div>
-            <h2>AI Automation <span class="badge live">Live</span></h2>
-            <p>Hand repetitive work to AI: reports, data entry, sorting and the everyday busywork that slows a team down.</p>
-        </a>
+        </section>
 
-        <a class="service-card" id="workflows" href="services/workflows.html">
-            <div class="icon-badge">
-                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></svg>
+        <section class="sv-flow wrap" id="workflows">
+            <h2 class="hed"><a href="services/workflows.html">Custom Workflows</a></h2>
+            <ol class="sv-chain" aria-label="Example of a workflow">
+                <li>A form on your website</li>
+                <li>A row in your spreadsheet</li>
+                <li>A drafted reply</li>
+                <li>You approve it</li>
+            </ol>
+            <p class="copy">Workflows built around how you already work, connecting the tools you use every day instead of replacing them.</p>
+        </section>
+
+        <section class="sv-models is-pink wrap" id="models">
+            <div>
+                <h2 class="hed"><a href="services/models.html">Models, Tools &amp; Code</a></h2>
+                <p class="copy">Custom tools, machine learning models and code for people, researchers and companies, including efficient, low-power AI built on our own research.</p>
             </div>
-            <h2>Custom Workflows <span class="badge live">Live</span></h2>
-            <p>Workflows built around how you already work, connecting the tools you use every day instead of replacing them.</p>
-        </a>
-
-        <a class="service-card" id="models" href="services/models.html">
-            <div class="icon-badge">
-                <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h2>Models, Tools &amp; Code <span class="badge live">Live</span></h2>
-            <p>Custom tools, machine learning models and code for people, researchers and companies, including efficient, low-power AI built on our own research.</p>
-        </a>
-
+            <a class="shot" href="services/models.html" tabindex="-1" aria-hidden="true"><img class="edge" src="videos/price-model.svg" width="640" height="420" loading="lazy" decoding="async" alt=""></a>
+        </section>
     </div>
 
-    <!-- NONPROFITS -->
-    <section>
-        <h2 class="section-title">Nonprofits, in Memphis and beyond</h2>
-        <p class="section-sub">Websites, volunteer updates, event signups, newsletters, donation pages, and simple AI for nonprofits in Memphis, Gainesville and anywhere else.
-           Registered nonprofits get 50% off. You get an instant estimate, then final scope and price by email.
-           See <a href="services/workflows.html#nonprofits">websites for Memphis nonprofits</a>.</p>
-        <div class="pill-container">
-            <a class="pill primary" href="services/workflows.html#nonprofits">Nonprofits</a>
-        </div>
-    </section>
-
-    <!-- AUTOMATION RECIPES: one concrete automation per trade -->
-    <section class="recipes-cta" id="office-tour">
-        <h2 class="section-title">Tour an office, room by room</h2>
-        <p class="section-sub">Open the front desk, the file room or the manager's office and see which everyday jobs AI
-           could take on in each one, in plain English.</p>
-        <div class="pill-container">
-            <a class="pill primary" href="office.html">Take the office tour</a>
-        </div>
-    </section>
-
-    <section class="recipes-cta">
-        <h2 class="section-title">Automation recipes by trade</h2>
-        <p class="section-sub">Dental, plumbing &amp; HVAC, property management, vet, salon and CPA: see one concrete
-           automation for your trade, step by step.</p>
-        <div class="pill-container">
-            <a class="pill primary" href="recipes/">See the recipes</a>
-        </div>
-    </section>
-
-    <section class="promise">
+    <!-- NONPROFITS: one solid block of green -->
+    <section class="sv-np slab" aria-labelledby="npTitle">
+        <h2 class="hed" id="npTitle">Registered nonprofits get 50% off.</h2>
         <div>
-            <div class="icon-badge">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <p><strong>Ethical by design.</strong> Every project is built to be transparent and responsible, so you know what your AI is doing and why.</p>
+            <p>Websites, volunteer updates, event signups, newsletters, donation pages and simple AI, in Memphis, Gainesville and anywhere else. You get an instant estimate, then final scope and price by email.</p>
+            <a class="pill" href="services/workflows.html#nonprofits">See nonprofit websites and tools</a>
         </div>
     </section>
 
-    <section>
-        <h2 class="section-title">Not sure what you need?</h2>
-        <p class="section-sub">Tell us what you're working on and we'll point you in the right direction.</p>
-        <div class="pill-container">
-            <a class="pill primary" href="index.html#contact">Get Started</a>
+    <section class="ff-pull wrap" data-testimonials="Anja Fressman" hidden aria-label="What a client says"><div class="ff-quotes"></div></section>
+
+    <!-- RECIPES + OFFICE: a run of trade names you can click, with the office tour set beside it -->
+    <section class="sv-trades wrap is-pink" aria-labelledby="tradesTitle">
+        <div>
+            <h2 id="tradesTitle">One concrete automation for your trade</h2>
+            <p class="sv-run"><a href="recipes/dental.html">Dental</a>, <a href="recipes/plumbing-hvac.html">Plumbing and HVAC</a>, <a href="recipes/property-management.html">Property management</a>, <a href="recipes/vet.html">Vet clinics</a>, <a href="recipes/salon.html">Salons</a>, <a href="recipes/cpa.html">CPA firms</a>.</p>
+            <p><a class="lnk" href="recipes/">See all the recipes</a></p>
         </div>
+        <aside id="office-tour">
+            <a class="shot" href="office.html" tabindex="-1" aria-hidden="true"><img src="images/office.webp" width="1036" height="719" loading="lazy" decoding="async" alt=""></a>
+            <p class="copy">Or walk through an office. Open the front desk, the file room or the manager's office and see which jobs AI could take on in each one. <a href="office.html">Take the office tour</a></p>
+        </aside>
+    </section>
+
+    <section class="sv-last wrap">
+        <p class="sv-pull">Every project is built to be transparent and responsible, so you know what your AI is doing and why.</p>
+        <p class="copy">Not sure what you need? <a href="index.html#contact">Tell me what you're working on</a> and I'll point you in the right direction.</p>
     </section>
 
     <footer>© 2026 Abstraction Solutions</footer>
 
     <noscript><nav class="nojs-foot" aria-label="Footer" style="padding:16px 24px 32px;text-align:center;font-size:.9rem"><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/consult.html">Work With Me</a> · <a href="/aboutus.html">About</a> · <a href="/order.html">Order</a> · <a href="/#contact">Contact</a> · <a href="/recipes/">Recipes</a> · <a href="mailto:dylanpogue@abstraction-solutions.com">dylanpogue@abstraction-solutions.com</a> · <a href="tel:+19012037209">(901) 203-7209</a></nav></noscript>
-    <script src="vendor/gsap.min.js"></script>
-    <script src="motion.min.js"></script>
+    <script src="testimonials.min.js"></script>
 </body>
 </html>

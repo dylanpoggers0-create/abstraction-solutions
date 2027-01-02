@@ -33,7 +33,6 @@
     <script src="nav.min.js"></script>
 
     <section class="hero">
-        <div class="eyebrow">ROI CALCULATOR</div>
         <h1>What could AI save you?</h1>
         <p class="section-sub">Plug in a task your team does by hand, and see what automating it could be worth.</p>
     </section>
@@ -41,12 +40,12 @@
     <div class="roi">
 
         <!-- INPUTS -->
-        <div class="panel">
+        <div class="panel is-pink">
             <h2>Your numbers</h2>
             <p class="note">Pick one task, like answering emails, entering data or building reports.</p>
 
             <div class="field">
-                <label for="hours">HOURS PER WEEK ON THIS TASK</label>
+                <label for="hours">Hours per week on this task</label>
                 <small>Add up everyone who does it.</small>
                 <div class="row">
                     <input type="range" id="hoursR" min="1" max="80" step="1" value="10" aria-label="Hours per week">
@@ -55,7 +54,7 @@
             </div>
 
             <div class="field">
-                <label for="rate">COST OF AN HOUR OF THAT TIME</label>
+                <label for="rate">Cost of an hour of that time</label>
                 <small>Hourly pay, plus a bit for taxes and benefits.</small>
                 <div class="row">
                     <input type="range" id="rateR" min="10" max="150" step="1" value="25" aria-label="Hourly cost">
@@ -64,7 +63,7 @@
             </div>
 
             <div class="field">
-                <label for="share">HOW MUCH OF IT WE AUTOMATE</label>
+                <label for="share">How much of it we automate</label>
                 <small>Most projects automate part of a task, not all of it.</small>
                 <div class="row">
                     <input type="range" id="shareR" min="10" max="100" step="5" value="60" aria-label="Percent automated">
@@ -73,8 +72,8 @@
             </div>
 
             <div class="field">
-                <label for="cost">ONE-TIME PROJECT COST</label>
-                <small>Not sure? <a href="index.html#quote" style="color: var(--green); font-weight: bold;">Get a free instant quote</a>.</small>
+                <label for="cost">One-time project cost</label>
+                <small>Not sure? <a href="index.html#quote" style="color: var(--accent); font-weight: bold;">Get a free instant quote</a>.</small>
                 <div class="row">
                     <input type="range" id="costR" min="250" max="20000" step="250" value="2500" aria-label="Project cost">
                     <span class="num">$<input id="cost" type="number" min="0" max="1000000" step="50" value="2500"></span>
@@ -82,7 +81,7 @@
             </div>
 
             <div class="field">
-                <label for="monthly">MONTHLY RUNNING COST</label>
+                <label for="monthly">Monthly running cost</label>
                 <small>Things like AI usage or hosting. Often small, sometimes $0.</small>
                 <div class="row">
                     <input type="range" id="monthlyR" min="0" max="500" step="5" value="20" aria-label="Monthly cost">
@@ -94,7 +93,7 @@
         <!-- RESULTS (filled in by the script below) -->
         <div class="panel" aria-live="polite">
             <div class="big">
-                <div class="label">FIRST-YEAR RETURN</div>
+                <div class="label">First-year return</div>
                 <div class="value" id="roiPct">0%</div>
                 <div class="note" id="roiLine" style="margin: 0;"></div>
             </div>

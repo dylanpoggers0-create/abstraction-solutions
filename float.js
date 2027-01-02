@@ -15,6 +15,7 @@
       keeps drifting; cards further down rise into place; headings sit on a deeper layer.
    6. The brand mark at the top has a slow green aura behind the logo (style.css).
    7. Every few seconds the title glitches: binary decode, typefaces, bit waves, noise.
+   9. The color glitch: now and then a headline on screen splits into green and pink for under half a second.
 
    Nothing here changes text or layout. Visitors with "reduce motion" on get
    the new look (step 1) with no movement at all.
@@ -41,7 +42,8 @@
         wordRise: false,      // headings and intro text rise in word by word
         titleGlitch: false,   // the title scrambles through other typefaces on hover (off: the name always reads cleanly)
         titleLoop: false,     // ...and again every few seconds (needs titleGlitch)
-        wordSprinkle: false   // random words in paragraphs glitch now and then
+        wordSprinkle: false,  // random words in paragraphs glitch now and then
+        colorGlitch: true     // headlines split into green and pink now and then; which color goes where is random
     };
 
     /* ---------- 1. tagging ---------- */
@@ -680,6 +682,74 @@
         window.dispatchEvent(new Event('as-glitch-ready'));
         if (name && FX.titleGlitch) glitch(name);
         sprinkle();
+        colorGlitch();
+
+        /* ---------- 9. the color glitch ----------
+           Every few seconds one headline on screen (or the site name) jumps apart into green and pink and snaps back.
+           Everything is drawn at random: which headline, which color goes left, whether it's both colors or just one,
+           how far and how long. The letters themselves stay put and stay white, so the line can always be read.
+           At rest each headline, and each letter of the name, also gets its own random left/right order. */
+        function colorGlitch() {
+            if (!FX.colorGlitch || reduce || isAdmin || !Element.prototype.animate) return;
+            const G = '126 233 111', P = '255 61 184';
+            const coin = function () { return Math.random() < 0.5; };
+            const between = function (a, b) { return a + Math.random() * (b - a); };
+            const order = function (el) {
+                const g = coin();
+                el.style.setProperty('--split-l', g ? G : P);
+                el.style.setProperty('--split-r', g ? P : G);
+            };
+            const heads = Array.prototype.slice.call(document.querySelectorAll('h1, .split, .hed, .ff-path-name, .ww-name, main h2, .model-name, .contact h2'))
+                .filter(function (h) { return !h.closest('.slab, [hidden], .chat-box, .side-nav') && !h.matches('.grad') && h.textContent.trim(); });
+            heads.forEach(order);
+            const letters = name ? Array.prototype.slice.call(name.querySelectorAll('.af-ch')) : [];
+            letters.forEach(order);
+
+            // one burst: a few hard jumps. c1 and c2 are the colors on either side; "one" shows a single color only
+            function burst(el, size) {
+                const g = coin(), one = Math.random() < 0.35, c1 = g ? G : P, c2 = g ? P : G;
+                const jumps = 3 + Math.floor(Math.random() * 2), frames = [{ textShadow: getComputedStyle(el).textShadow, translate: '0 0' }];
+                for (let i = 0; i < jumps; i++) {
+                    const x = between(0.05, 0.13) * (coin() ? 1 : -1) * size, y = between(-0.035, 0.035) * size;
+                    frames.push({
+                        textShadow: one
+                            ? x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), 0 0 0.5em rgb(' + c1 + ' / 0.8)'
+                            : x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), ' + (-x).toFixed(3) + 'em ' + (-y).toFixed(3) + 'em 0 rgb(' + c2 + '), 0 0 0.5em rgb(' + c1 + ' / 0.6)',
+                        translate: between(-3, 3).toFixed(1) + 'px 0'
+                    });
+                }
+                frames.push(frames[0]);
+                el.animate(frames, { duration: between(300, 480), easing: 'steps(1, end)' });
+            }
+            function title() {                       // a random run of the name's letters, each with its own draw
+                if (!letters.length) return;
+                const n = 3 + Math.floor(Math.random() * 6), from = Math.floor(Math.random() * Math.max(1, letters.length - n));
+                letters.slice(from, from + n).forEach(function (l) { burst(l, 1); });
+            }
+            function onScreen(el) {
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.top > 20 && r.bottom < innerHeight - 20;
+            }
+            let last = null;
+            function beat() {
+                const typing = document.activeElement && document.activeElement.matches('input, textarea, select');
+                if (!document.hidden && !typing) {
+                    const seen = heads.filter(function (h) { return h !== last && onScreen(h); });
+                    const titleSeen = letters.length && onScreen(name);
+                    if (titleSeen && (!seen.length || Math.random() < 0.35)) { title(); last = null; }
+                    else if (seen.length) { last = seen[Math.floor(Math.random() * seen.length)]; burst(last, 1); }
+                }
+                setTimeout(beat, between(2600, 6500));
+            }
+            setTimeout(beat, 1800);                  // the first one comes just after the page settles
+
+            // and when you point at one
+            if (finePointer) heads.forEach(function (h) {
+                let t = 0;
+                h.addEventListener('pointerenter', function () { if (Date.now() - t > 1500) { t = Date.now(); burst(h, 1); } });
+            });
+            if (finePointer && name) name.addEventListener('pointerenter', title);
+        }
 
         /* ---------- 8. words around the page glitch now and then ----------
            Every few seconds one word (sometimes two) somewhere in the text on screen glitches the way the

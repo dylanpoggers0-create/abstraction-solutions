@@ -1,0 +1,10 @@
+# GitHub Pages runs Jekyll, which turns every folder's README.md into a web page (/vendor/, /chatbot/, ...).
+# Those pages had no Content-Security-Policy or frame check and loaded anchor-js from a CDN, so none are published.
+# The other files in those folders (vendor/mathjs/math.min.js, chatbot/index/...) are still served as normal.
+# tools/check_site.py fails if a new README.md isn't listed here.
+exclude:
+  - README.md
+  - vendor/README.md
+  - chatbot/README.md
+  - booking-worker/README.md
+  - hydro-cart/README.md

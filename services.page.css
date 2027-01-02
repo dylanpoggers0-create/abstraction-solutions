@@ -1,117 +1,77 @@
-/* Styles only services.html use.
-   Moved out of the HTML so pages are smaller and the browser can cache it. Edit this file, then run python3 tools/minify.py. */
-/* SERVICES PAGE ONLY */
-/* top banner */
-.hero {
-    padding: 150px 24px 20px;   
-    text-align: center;
+/* Styles only services.html uses. Edit this file, then run python3 tools/minify.py.
+   Each service has its own arrangement on purpose: if you add one, give it a shape that fits what it shows. */
+.sv-open { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(230px, 300px); gap: clamp(36px, 8vw, 130px); align-items: end; padding-top: clamp(112px, 10vw, 148px); }
+.sv-open h1 { margin: 0 0 26px; font-size: clamp(3rem, 8.4vw, 7.6rem); line-height: 0.92; letter-spacing: -0.05em; font-weight: 760; }
+.sv-open .copy { max-width: 44ch; margin: 0 0 28px; font-size: 1.24rem; }
+.sv-video[class] { margin: 0; width: auto; max-width: none; display: block; }
+.sv-video video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--edge); }
+.sv-video figcaption { margin-top: 24px; }
+
+#what-i-can-build h2 a { color: #fff; text-decoration: none; }
+#what-i-can-build h2 a:hover, #what-i-can-build h2 a:focus-visible { color: var(--accent); text-shadow: -0.04em 0.03em 0 var(--other); }
+#what-i-can-build .copy { max-width: 44ch; margin: 18px 0 0; }
+
+/* Education: a big screenshot with the words overlapping its bottom corner */
+.sv-edu { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: calc(clamp(62px, 7.2vw, 104px) * var(--sp)); }
+.sv-edu .shot { grid-column: 1 / 9; grid-row: 1; }
+.sv-edu > div { grid-column: 7 / 13; grid-row: 1; align-self: end; z-index: 1; margin-bottom: -56px; padding: 30px 0 0 36px; background: #000; border-top: 4px solid #fff; }
+
+/* Automation: a full-width pink band, two drawings at different heights and sizes */
+.sv-auto { margin-top: calc(clamp(112px, 10vw, 148px) * var(--sp-s)); padding-block: clamp(40px, 3.6vw, 52px); }
+.sv-auto .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); column-gap: clamp(30px, 5vw, 80px); align-content: start; }
+.sv-auto h2, .sv-auto .copy { grid-column: 1; }
+.sv-auto h2 { align-self: end; }
+.sv-devices { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; margin: 0 0 -130px; padding: 0; list-style: none; }
+.sv-devices li:nth-child(2) { margin-top: 44px; }
+.sv-devices img { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 6px; background: #000; }
+.sv-devices a { color: #fff; text-decoration: none; line-height: 1.45; }
+.sv-devices span { display: block; margin-top: 12px; }
+.sv-devices a:hover span { color: var(--pink); }
+.sv-devices a:hover img { border-color: #fff; box-shadow: 0 0 0 2px #fff, -10px 10px 0 1px var(--green), 0 0 50px -4px rgb(var(--green-rgb) / 0.6); }
+
+/* Workflows: the heading, then the chain running right across the page */
+.sv-flow { margin-top: calc(clamp(112px, 10vw, 148px) * var(--sp-s)); }
+.sv-chain { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin: 46px 0 34px; padding: 0; list-style: none; position: relative; }
+.sv-chain::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--neon); }
+.sv-chain li { position: relative; padding-top: 38px; font-size: clamp(1.05rem, 1.7vw, 1.4rem); font-weight: 650; color: #fff; }
+.sv-chain li::before { content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 20px; background: #000; border: 4px solid var(--green); border-radius: 50%; box-sizing: border-box; }
+.sv-chain li:nth-child(n+3)::before { border-color: var(--pink); }
+.sv-chain li:last-child::before { background: var(--pink); box-shadow: 0 0 26px var(--pink); }
+#what-i-can-build .sv-flow .copy { margin-left: auto; }
+
+/* Models: narrow words, wide drawing */
+.sv-models { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(36px, 7vw, 110px); align-items: center; margin-top: calc(clamp(110px, 10vw, 148px) * var(--sp-s)); }
+.sv-models .shot img { background: #000; }
+
+.sv-np { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 26px clamp(30px, 6vw, 100px); align-items: end; margin: calc(clamp(112px, 10vw, 148px) * var(--sp-s)) 0 clamp(56px, 6vw, 87px); margin-right: clamp(0px, 7vw, 130px); padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 70px) clamp(36px, 5vw, 72px) max(24px, calc((100vw - 1120px) / 2)); box-shadow: 12px 12px 0 var(--pink), 0 0 110px -20px rgb(var(--green-rgb) / 0.8); }
+.sv-np p { margin: 0 0 20px; font-size: var(--fs-body); line-height: 1.55; font-weight: 500; }
+
+.sv-trades { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); }
+.sv-trades h2 { margin: 0 0 20px; font-size: 1.3rem; }
+.sv-run { margin: 0 0 24px; font-size: clamp(1.8rem, 4.2vw, 3.5rem); line-height: 1.14; letter-spacing: -0.035em; font-weight: 700; color: var(--pink); }
+.sv-run a { color: #fff; text-decoration: none; }
+.sv-run a:hover, .sv-run a:focus-visible { color: var(--pink); }
+.sv-run a:nth-child(even) { color: var(--pink); }
+.sv-run a:nth-child(even):hover { color: #fff; }
+.sv-trades aside { margin-top: 10px; }
+.sv-trades aside .copy { font-size: var(--fs-body); }
+
+.sv-last { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 30px clamp(36px, 7vw, 110px); align-items: end; padding-block: calc(clamp(56px, 6vw, 87px) * var(--sp)) 60px; }
+.sv-pull { margin: 0; padding-left: 26px; border-left: 4px solid var(--green); font: italic 400 clamp(1.6rem, 3.2vw, 2.7rem)/1.25 "Newsreader", Georgia, serif; color: #fff; }
+
+@media (max-width: 820px) {
+    .sv-open, .sv-auto .wrap, .sv-models, .sv-np, .sv-trades, .sv-last { grid-template-columns: minmax(0, 1fr); }
+    .sv-open { padding-top: 130px; }
+    .sv-video[class] { width: 68%; margin-left: auto; }
+    .sv-edu .shot { grid-column: 1 / -1; }
+    .sv-edu > div { grid-column: 2 / -1; grid-row: 2; margin: -30px 0 0; padding-left: 22px; }
+    .sv-devices { grid-column: 1; grid-row: auto; margin-top: 34px; gap: 18px; }
+    .sv-devices li:nth-child(2) { margin-top: 54px; }
+    .sv-chain { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-left: 4px; }
+    .sv-chain::before { left: 9px; right: auto; top: 6px; bottom: 20px; width: 2px; height: auto; background: linear-gradient(var(--neon-stops)); }
+    .sv-chain li { padding: 0 0 0 42px; }
+    .sv-np { margin-right: 24px; padding-left: 24px; }
+    .sv-trades aside { margin-top: 20px; }
 }
-
-.eyebrow {
-    color: var(--green);
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin: 14px 0 16px;
-}
-
-/* grid of service cards: 2 across on wide screens, 1 on phones */
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    max-width: 900px;
-    margin: 50px auto;
-    padding: 0 24px;
-}
-
-.service-card {
-    display: block;            /* makes the link behave like a box */
-    color: inherit;            /* stops blue/purple link colors */
-    text-decoration: none;     /* removes the underline */
-    background-color: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 28px;
-    scroll-margin-top: 30px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.service-card:hover {
-    border-color: var(--green);
-    transform: translateY(-4px);
-}
-
-/* highlight the card you jumped to from the home page */
-.service-card:target {
-    border-color: var(--green);
-    box-shadow: 0 0 30px var(--green-dim);
-}
-
-.service-card .icon-badge {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-}
-
-.service-card .icon {
-    width: 24px;
-    height: 24px;
-}
-
-.service-card h2 {
-    margin: 0 0 10px;
-    font-size: 1.35rem;
-}
-
-.service-card p {
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin: 0;
-}
-
-/* "ethical by design" strip */
-.promise {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-/* ">" means only the direct child div, not the icon's div inside it */
-.promise > div {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    border: 1px solid var(--green-dim);
-    background-color: var(--green-soft);
-    border-radius: 18px;
-    padding: 22px 26px;
-}
-
-.promise p {
-    margin: 0;
-    line-height: 1.6;
-}
-
-.promise strong {
-    color: var(--green);
-}
-
-@media (max-width: 600px) {
-    .hero {
-        padding-top: 120px;
-    }
-
-    .hero h1 {
-        font-size: 2.2rem;
-    }
-
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-}
+@media (max-width: 560px) { .sv-devices { margin-bottom: 0; } .sv-flow { margin-top: 90px; } }
+.sv-run a:nth-child(even) { text-shadow: 0 0 0.55em rgb(var(--pink-rgb) / 0.55); }

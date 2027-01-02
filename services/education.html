@@ -416,7 +416,6 @@
 
         <!-- PAGE HEADING -->
         <div class="page-intro">
-            <div class="eyebrow">AI EDUCATION</div>
             <h1>Plain-English AI training, plus a certification guide.</h1>
             <p class="lead">Plain-language explanations of how AI works and what's new, so anyone can follow along, without needing a math or engineering background.</p>
         </div>
@@ -458,9 +457,6 @@
                 <li><a href="https://www.youtube.com/@abstractionsolutions" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/></svg>
                     <span><strong>YouTube</strong><small>@abstractionsolutions</small></span></a></li>
-                <li><a href="https://www.instagram.com/abstraction.solutions/" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
-                    <span><strong>Instagram</strong><small>@abstraction.solutions</small></span></a></li>
                 <li><a href="https://www.linkedin.com/company/abstraction-solutions/" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/><path d="M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg>
                     <span><strong>LinkedIn</strong><small>Abstraction Solutions</small></span></a></li>
@@ -718,8 +714,8 @@
         <section>
             <h2>Short explainers <span class="badge live">Live</span></h2>
             <p class="section-note">Short videos that break down the ideas behind modern AI.
-                New ones every week on Instagram: <a href="https://www.instagram.com/abstraction.solutions/" target="_blank" rel="noopener"
-                style="color: var(--green); font-weight: bold;">@abstraction.solutions</a></p>
+                New ones every week on YouTube: <a href="https://www.youtube.com/@abstractionsolutions" target="_blank" rel="noopener"
+                style="color: var(--accent); font-weight: bold;">@abstractionsolutions</a></p>
 
             <p class="progress-note" data-progress-note hidden>Your progress shows for this visit. <a href="../order.html#signIn">Sign in to save your progress</a>.</p>
             <div class="gallery">
@@ -892,7 +888,7 @@
 
         <!-- CERTIFICATIONS: the list comes from ../data/certifications.json (edit prices there).
              The recommender sends the resume to our server once, to get suggestions. It isn't saved. -->
-        <section id="certifications" aria-labelledby="certsHeading">
+        <section id="certifications" class="is-pink" aria-labelledby="certsHeading">
             <h2 id="certsHeading">Find the right AI certification</h2>
             <p class="section-note">Recognized industry certifications from AWS, Microsoft, Google, NVIDIA, CompTIA and others,
                 with official prices. Get suggestions for your background, or browse and sort them yourself.</p>
@@ -960,6 +956,7 @@
                     <li class="skeleton skeleton-card" aria-hidden="true"></li>
                     <li class="skeleton skeleton-card" aria-hidden="true"></li>
                 </ul>
+                <button class="pill" type="button" id="certMore" hidden>Show all certifications</button>
                 <p class="cert-fine" id="certFine"></p>
             </div>
         </section>
@@ -977,9 +974,9 @@
         </section>
 
         <!-- TRAINING + FAQ (from the Nov 15 SEO plan; keep the FAQ answers identical to the FAQPage data in <head>) -->
-        <section id="training">
+        <section id="training" class="ed-train slab">
             <h2>AI training and lunch-and-learns for small business teams and nonprofits</h2>
-            <p class="section-note">Plain-English training on how AI works and how to use it well, for staff, students and volunteers. No math or engineering background needed. Registered nonprofits get 50% off. <a href="../index.html#quote" style="color: var(--green); font-weight: bold;">Get a free instant quote</a>.</p>
+            <p class="section-note">Plain-English training on how AI works and how to use it well, for staff, students and volunteers. No math or engineering background needed. Registered nonprofits get 50% off. <a href="../index.html#quote" style="color: var(--accent); font-weight: bold;">Get a free instant quote</a>.</p>
             <p class="section-note">I teach in person in Memphis and Gainesville, or by Google Meet anywhere else. A session can be a plain-English lunch-and-learn or a longer workshop for your team. We cover what never to paste into an AI chat and how to get more out of the tools you already have.</p>
             <div class="ff-cta">
                 <a class="pill primary" href="/consult.html#book">Book a free consultation</a>
@@ -990,7 +987,7 @@
             </div>
         </section>
 
-        <section id="faq">
+        <section id="faq" class="is-pink">
             <h2>Questions</h2>
             <div class="edu-faq">
                 <details class="faq-item"><summary>Is the certification recommender free?</summary><p>Yes. It&#x27;s free to use, with no account needed.</p></details>
@@ -1000,6 +997,9 @@
         </section>
 
         <!-- TEACHING EXPERIENCE -->
+        <section class="ff-pull is-pink" data-testimonials="Yike Huang" hidden aria-label="What a client says"><div class="ff-quotes"></div></section>
+
+        <section class="ed-teach" aria-label="Who teaches this">
         <section>
             <h2>Teaching experience</h2>
             <p class="section-note">Years of helping students understand math, science and AI.</p>
@@ -1029,7 +1029,7 @@
         </section>
 
         <!-- AWARDS -->
-        <section>
+        <section class="is-pink">
             <h2>Awards</h2>
             <p class="section-note">Recognition for engineering and computer science work.</p>
 
@@ -1046,6 +1046,7 @@
                 <span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Aerospace Engineering Award</span>
                 <span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Computer Science Award</span>
             </div>
+        </section>
         </section>
 
         <!-- CALL TO ACTION -->
@@ -1068,5 +1069,6 @@
     <script src="education-progress.js"></script>
     <script src="education.quiz.js"></script>
     <script src="../resume.min.js"></script>
+    <script src="../testimonials.min.js"></script>
 </body>
 </html>
