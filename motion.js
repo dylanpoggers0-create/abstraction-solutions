@@ -1,21 +1,12 @@
-/* One orchestrated entrance, with GSAP (vendor/gsap.min.js, served from this site).
-   1. The hero (data-motion="hero"): its lines rise in one after another, then Dylan's photo comes up with its glow.
-   2. The three paths: the first time the band is on screen, its top rule draws across and the paths come in.
+/* Entrances on the main pages.
+   1. The hero (data-motion="hero") slides in with CSS alone, from the very first frame: see "the hero's entrance" in style.css.
+   2. The three paths, with GSAP (vendor/gsap.min.js, served from this site): the first time the band is on screen, its top rule draws across and the paths come in.
    Everything else on these sections stays still (they carry data-af-skip, so float.js leaves them alone).
    "Reduce motion" on, or GSAP missing: nothing moves and everything is simply there. */
 (function () {
     'use strict';
     const gsap = window.gsap;
     if (!gsap || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-
-    const hero = document.querySelector('[data-motion="hero"]');
-    if (hero) {
-        const lines = hero.querySelectorAll('.hero-text > *, .ww-intro > div > *');
-        const photo = hero.querySelector('.resume-photo') || hero.querySelector('.ff-photo');
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        if (lines.length) tl.from(lines, { y: 26, opacity: 0, duration: 0.7, stagger: 0.075, clearProps: 'transform,opacity' });
-        if (photo) tl.from(photo, { y: 18, scale: 0.94, opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0.18);
-    }
 
     document.querySelectorAll('[data-motion="paths"]').forEach(function (band) {
         const rule = band.querySelector('.ff-paths-rule');

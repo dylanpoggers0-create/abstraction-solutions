@@ -175,7 +175,7 @@ video {
 /* QUOTE SECTION */
 /* the heading keeps to the left and stays in view while the form and its result run down the right */
 .quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px clamp(36px, 6vw, 96px); max-width: 1280px; margin: calc(clamp(43px, 5.4vw, 75px) * var(--sp)) auto; padding: 0 clamp(24px, 5.5vw, 80px); }
-.quote-side { position: sticky; top: 40px; align-self: start; }
+.quote-side { position: sticky; top: 100px; align-self: start; }
 .quote-main { min-width: 0; }
 .quote .pill-container { justify-content: flex-start; }
 @media (max-width: 860px) { .quote { grid-template-columns: minmax(0, 1fr); } .quote-side { position: static; } }

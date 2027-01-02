@@ -326,6 +326,7 @@
             lastY = y;
             document.documentElement.classList.toggle('af-scrolled', y > 40);
         }, { passive: true });
+        document.documentElement.classList.toggle('af-scrolled', scrollY > 40);   // opened part-way down
 
         /* ---------- the one loop ---------- */
         let running = false, last = 0;
@@ -674,15 +675,107 @@
                 if (!left) { if (then) then(); return; }
                 MODES[mode](chars, function () { if (--left === 0 && then) then(); });
             }
-            const ready = Promise.all(FACES.map(function (f) { return document.fonts.load('1em "' + f[0] + '"', 'AbstractionSolutions01'); }));
+            let faces = null;     // the eight extra typefaces download only if something asks for them (nothing does while titleGlitch is off)
             return { FACES: FACES, BIN: BIN, HEX: HEX, BLOCK: BLOCK, SYM: SYM, pick: pick, lock: lock, setFace: setFace, setGlyph: setGlyph,
-                     pulse: pulse, land: land, run: run, round: round, modes: Object.keys(MODES), ready: ready };
+                     pulse: pulse, land: land, run: run, round: round, modes: Object.keys(MODES),
+                     get ready() { return faces || (faces = Promise.all(FACES.map(function (f) { return document.fonts.load('1em "' + f[0] + '"', 'AbstractionSolutions01'); }))); } };
         })();
         window.ASGlitch = GK;
         window.dispatchEvent(new Event('as-glitch-ready'));
         if (name && FX.titleGlitch) glitch(name);
         sprinkle();
         colorGlitch();
+        const stage = pausing();
+        if (!isAdmin) { heroLights(stage); reveal(); whenIdle(function () { sweeps(stage); }); }
+
+        function BAR() { const h = document.querySelector('.header-wrapper'); return h && getComputedStyle(h).position === 'fixed' ? h.offsetHeight : 0; }
+        function whenIdle(fn) {                  // after the page has loaded, so it never slows the first look
+            const go = function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 2500 }); else setTimeout(fn, 400); };
+            if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+        }
+
+        /* ---------- 10. slow glows (the loops themselves are in style.css, "slow glows") ----------
+           pausing(): everything that loops rests while it's off screen, and while the tab is hidden. */
+        function pausing() {
+            const root = document.documentElement;
+            const tab = function () { root.classList.toggle('tab-hidden', document.hidden); };
+            document.addEventListener('visibilitychange', tab); tab();
+            const io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+                es.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); });
+            }, { rootMargin: '60px' }) : null;
+            const watch = function (el) { if (io) io.observe(el); };
+            document.querySelectorAll('hr, .divider, .ff-paths-rule, .ff-testimonials, #homeQuoteCard').forEach(watch);
+            return watch;
+        }
+        // two soft lights, one green and one pink, drifting behind the top of the page
+        function heroLights(watch) {
+            const d = document.createElement('div');
+            d.className = 'hero-lights';
+            d.setAttribute('aria-hidden', 'true');
+            d.innerHTML = '<i></i><i></i>';
+            document.body.prepend(d);
+            watch(d);
+        }
+        /* A green and pink glow passes through the big headlines. Each one gets three copies of its own words (green, white,
+           pink), invisible but for their glow. A soft window slides over each copy while the copy slides back by the same
+           amount, so the letters stay put and only the light moves: nothing but transforms, which phones draw smoothly.
+           The copies are drawn by CSS from data-t, so the headline's real text is there once, for readers and for search. */
+        function sweeps(watch) {
+            document.querySelectorAll('h1, .ff-path-name, .ww-name').forEach(function (h) {
+                if (h.closest('[hidden], .slab, .chat-box, .side-nav, [role="dialog"]') || h.matches('.grad')) return;
+                const text = (h.innerText || '').trim();
+                if (!text || h.querySelector('a, button, input')) return;
+                const box = document.createElement('span');
+                box.className = 'sweep' + (/vertical/.test(getComputedStyle(h).writingMode) ? ' is-tall' : '');
+                box.setAttribute('aria-hidden', 'true');
+                ['g', 'w', 'p'].forEach(function (c) {
+                    const win = document.createElement('i'), copy = document.createElement('b');
+                    win.className = 'sw-' + c; copy.dataset.t = text;
+                    win.appendChild(copy); box.appendChild(win);
+                });
+                h.classList.add('has-sweep');
+                h.appendChild(box);
+                watch(box);
+            });
+        }
+        /* Sections below the first screen fade and slide in the first time they're reached, their parts a beat apart.
+           Left alone: what clients said, the quote, the office tour, and anything motion.js brings in itself. */
+        function reveal() {
+            if (!('IntersectionObserver' in window)) return;
+            const STILL = '.ff-testimonials, [data-testimonials], .ff-quote, #homeQuotes, .office-map, [data-motion], [role="dialog"], .visually-hidden, script, style, link, template, noscript, [hidden]';
+            const fold = innerHeight, parts = [];
+            document.querySelectorAll('body > section, main > section, main > div, main > article, body > main').forEach(function (sec) {
+                if (sec.matches(STILL) || sec.closest('.office-map, [data-testimonials]')) return;
+                let box = sec;
+                while (box.children.length === 1 && box.firstElementChild.children.length > 1) box = box.firstElementChild;
+                let n = 0;
+                Array.prototype.forEach.call(box.children, function (el) {
+                    if (el.matches(STILL) || el.querySelector(STILL.split(', script')[0]) || parts.indexOf(el) >= 0) return;
+                    if (el.matches('section, main') || el.querySelector('section')) return;       // a section inside gets its own turn
+                    const r = el.getBoundingClientRect(), pos = getComputedStyle(el).position;
+                    if (!r.height || r.top < fold || pos === 'sticky' || pos === 'fixed') return;
+                    el.__turn = Math.min(n++, 5);
+                    parts.push(el);
+                });
+            });
+            parts.forEach(function (el) { el.style.setProperty('--turn', el.__turn); el.classList.add('rise'); });
+            function done(el) {
+                setTimeout(function () { el.classList.remove('rise', 'is-in'); el.style.removeProperty('--turn'); }, 1500);   // leave nothing behind
+            }
+            const io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;      // (already scrolled past: show it too)
+                    io.unobserve(e.target); e.target.classList.add('is-in'); done(e.target);
+                });
+            }, { rootMargin: '99999px 0px -7% 0px' });      // anything above counts as reached, however fast the scroll
+            parts.forEach(function (el) { io.observe(el); });
+            // jumping to a place on the page, tabbing, printing or searching it: show everything at once, already in place
+            function all() { io.disconnect(); parts.forEach(function (el) { el.classList.remove('rise', 'is-in'); }); }
+            if (location.hash.length > 1) all();
+            document.addEventListener('click', function (e) { const a = e.target.closest && e.target.closest('a[href*="#"]'); if (a) all(); }, true);
+            window.addEventListener('hashchange', all); window.addEventListener('beforeprint', all);
+            document.addEventListener('focusin', function (e) { parts.forEach(function (el) { if (el.contains(e.target)) { io.unobserve(el); el.classList.remove('rise'); } }); });
+        }
 
         /* ---------- 9. the color glitch ----------
            Every few seconds one headline on screen (or the site name) jumps apart into green and pink and snaps back.
@@ -699,27 +792,37 @@
                 el.style.setProperty('--split-l', g ? G : P);
                 el.style.setProperty('--split-r', g ? P : G);
             };
-            const heads = Array.prototype.slice.call(document.querySelectorAll('h1, .split, .hed, .ff-path-name, .ww-name, main h2, .model-name, .contact h2'))
-                .filter(function (h) { return !h.closest('.slab, [hidden], .chat-box, .side-nav') && !h.matches('.grad') && h.textContent.trim(); });
+            const heads = Array.prototype.slice.call(document.querySelectorAll('h1, .split, .hed, .ff-path-name, .ww-name, main h2, section h2, .model-name, .contact h2'))
+                .filter(function (h) { return !h.closest('.slab, [hidden], .chat-box, .side-nav, footer, [role="dialog"], #office') && !h.matches('.grad') && h.textContent.trim(); });
             heads.forEach(order);
             const letters = name ? Array.prototype.slice.call(name.querySelectorAll('.af-ch')) : [];
             letters.forEach(order);
 
-            // one burst: a few hard jumps. c1 and c2 are the colors on either side; "one" shows a single color only
+            /* One burst: hard jumps, each held for its whole step. The hold ('step-end') belongs to every keyframe:
+               put on the effect as a whole it would hold the first, resting frame until the end and nothing would show.
+               At rest a headline is split by 0.024em; a jump is 4 to 9 times that. Small type jumps further, or it wouldn't read.
+               c1 and c2 are the colors on either side; "one" shows a single color only. */
             function burst(el, size) {
+                const cs = getComputedStyle(el), rest = { textShadow: cs.textShadow, translate: '0 0', easing: 'step-end' };
                 const g = coin(), one = Math.random() < 0.35, c1 = g ? G : P, c2 = g ? P : G;
-                const jumps = 3 + Math.floor(Math.random() * 2), frames = [{ textShadow: getComputedStyle(el).textShadow, translate: '0 0' }];
+                const k = size * (parseFloat(cs.fontSize) < 60 ? 1.35 : 1), jumps = 5 + Math.floor(Math.random() * 2), frames = [],
+                      shake = Math.min(5, parseFloat(cs.fontSize) * 0.05);      // the letters themselves only tremble, so small type stays readable
+                let side = coin() ? 1 : -1;
                 for (let i = 0; i < jumps; i++) {
-                    const x = between(0.05, 0.13) * (coin() ? 1 : -1) * size, y = between(-0.035, 0.035) * size;
+                    const x = between(0.1, 0.21) * side * k, y = between(-0.05, 0.05) * k;
+                    side = -side;
                     frames.push({
                         textShadow: one
-                            ? x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), 0 0 0.5em rgb(' + c1 + ' / 0.8)'
-                            : x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), ' + (-x).toFixed(3) + 'em ' + (-y).toFixed(3) + 'em 0 rgb(' + c2 + '), 0 0 0.5em rgb(' + c1 + ' / 0.6)',
-                        translate: between(-3, 3).toFixed(1) + 'px 0'
+                            ? x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), ' + (x / 2).toFixed(3) + 'em 0 0.35em rgb(' + c1 + ' / 0.9)'
+                            : x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), ' + (-x).toFixed(3) + 'em ' + (-y).toFixed(3) + 'em 0 rgb(' + c2 + '), ' +
+                              (x * 1.6).toFixed(3) + 'em 0 0.5em rgb(' + c1 + ' / 0.7), ' + (-x * 1.6).toFixed(3) + 'em 0 0.5em rgb(' + c2 + ' / 0.7)',
+                        translate: (between(-1, 1) * shake).toFixed(1) + 'px 0',
+                        easing: 'step-end'
                     });
                 }
-                frames.push(frames[0]);
-                el.animate(frames, { duration: between(300, 480), easing: 'steps(1, end)' });
+                frames.splice(3, 0, rest);           // it drops back for a beat in the middle, then jumps again
+                frames.push(rest);
+                el.animate(frames, { duration: between(480, 680) });
             }
             function title() {                       // a random run of the name's letters, each with its own draw
                 if (!letters.length) return;
@@ -728,20 +831,28 @@
             }
             function onScreen(el) {
                 const r = el.getBoundingClientRect();
-                return r.width > 0 && r.top > 20 && r.bottom < innerHeight - 20;
+                const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, BAR());
+                return r.width > 0 && seen > r.height * 0.6;      // most of it in view (a big headline can be taller than a phone held sideways)
             }
             let last = null;
             function beat() {
                 const typing = document.activeElement && document.activeElement.matches('input, textarea, select');
                 if (!document.hidden && !typing) {
                     const seen = heads.filter(function (h) { return h !== last && onScreen(h); });
-                    const titleSeen = letters.length && onScreen(name);
+                    const titleSeen = letters.length && name.getBoundingClientRect().width > 0;      // always there: it's in the bar
                     if (titleSeen && (!seen.length || Math.random() < 0.35)) { title(); last = null; }
                     else if (seen.length) { last = seen[Math.floor(Math.random() * seen.length)]; burst(last, 1); }
+                    else if (last && onScreen(last)) burst(last, 1);
                 }
                 setTimeout(beat, between(2600, 6500));
             }
-            setTimeout(beat, 1800);                  // the first one comes just after the page settles
+            // the headline goes first, as soon as the page has settled; then it's whatever is on screen, on phones too
+            setTimeout(function () {
+                const h1 = document.querySelector('h1');
+                if (h1 && heads.indexOf(h1) >= 0 && onScreen(h1) && !document.hidden) { last = h1; burst(h1, 1); }
+                else title();
+                setTimeout(beat, between(1800, 3200));
+            }, 900);
 
             // and when you point at one
             if (finePointer) heads.forEach(function (h) {
