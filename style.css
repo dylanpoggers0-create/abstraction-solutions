@@ -13,7 +13,11 @@
     --green-rgb: 126 233 111;
     --pink: #ff3db8;             /* the other half of the brand: same weight as the green, 6.6:1 on black */
     --pink-rgb: 255 61 184;
-    --neon: linear-gradient(90deg, var(--green), var(--pink));
+    /* wherever the two colors meet there is white between them, never a muddy blend */
+    --neon-stops: var(--green) 0 36%, #fff 45% 55%, var(--pink) 64% 100%;
+    --neon: linear-gradient(90deg, var(--neon-stops));
+    --split-l: 126 233 111;      /* the color on the left and right of a split headline */
+    --split-r: 255 61 184;
     --text-muted: #9aa69c;
     --nav-bg: #121212;       /* the really dark gray side nav */
     --nav-line: #262626;
@@ -923,7 +927,7 @@ p, li { text-wrap: pretty; }
     right: -16px;   /* stays inside the page, so phones never scroll sideways */
     bottom: 0;
     height: 1px;
-    background: linear-gradient(90deg, var(--green), var(--pink) 55%, transparent 92%);
+    background: linear-gradient(90deg, var(--green) 0 26%, #fff 34% 42%, var(--pink) 50% 62%, transparent 96%);
 }
 .brand-box {
     flex-direction: row-reverse;
@@ -2712,12 +2716,12 @@ footer.site-footer .f-cookies:focus-visible { outline: 2px solid var(--accent); 
     border: 2px solid var(--pink) !important;
     background: rgb(var(--pink-rgb) / 0.1) !important;
     color: #ff8fd5 !important;                       /* a lighter pink for small text: 9.9:1 on black */
-    box-shadow: 0 0 22px -8px rgb(var(--pink-rgb) / 0.9) !important;
+    box-shadow: 0 0 26px -4px rgb(var(--pink-rgb) / 0.85) !important;
 }
 .pill[class]:hover, .pill[class]:focus-visible {
     background: var(--pink) !important;
     color: #000 !important;
-    box-shadow: -4px 4px 0 var(--green), 0 0 34px -4px rgb(var(--green-rgb) / 0.7) !important;
+    box-shadow: 0 0 0 3px #fff, -8px 8px 0 1px var(--green), 0 0 44px 2px rgb(var(--green-rgb) / 0.7) !important;
 }
 .pill.primary[class] {
     border-color: var(--green) !important;
@@ -2727,35 +2731,22 @@ footer.site-footer .f-cookies:focus-visible { outline: 2px solid var(--accent); 
 }
 .pill.primary[class]:hover, .pill.primary[class]:focus-visible {
     background: #a4f598 !important;
-    box-shadow: 4px 4px 0 var(--pink), 0 0 38px -2px rgb(var(--pink-rgb) / 0.75) !important;
+    box-shadow: 0 0 0 3px #fff, 8px 8px 0 1px var(--pink), 0 0 44px 2px rgb(var(--pink-rgb) / 0.8) !important;
 }
 .pill[class]:hover svg, .pill[class]:focus-visible svg { color: inherit; }
 
-/* ---------- the split headline ---------- */
+/* ---------- the split headline: float.js (part 9) draws at random which color goes on which side, and makes it jump ---------- */
 h1, .split {
-    text-shadow: -0.022em 0 0 rgb(var(--green-rgb) / 0.85), 0.022em 0 0 rgb(var(--pink-rgb) / 0.85), 0 0 1.1em rgb(var(--accent-rgb) / 0.22);
+    text-shadow: -0.024em 0 0 rgb(var(--split-l) / 0.9), 0.024em 0 0 rgb(var(--split-r) / 0.9), -0.3em 0 1em rgb(var(--split-l) / 0.24), 0.3em 0 1em rgb(var(--split-r) / 0.3);
 }
 .brand-name { background: none !important; -webkit-text-fill-color: #fff !important; }   /* clipped text would let the split show through the letters */
 .brand-name.af-split .af-ch, .brand-name {
-    text-shadow: -0.028em 0 0 rgb(var(--green-rgb) / 0.9), 0.028em 0 0 rgb(var(--pink-rgb) / 0.9);
+    text-shadow: -0.03em 0 0 rgb(var(--split-l) / 0.9), 0.03em 0 0 rgb(var(--split-r) / 0.9);
 }
-@keyframes split-burst {
-    0%, 100% { text-shadow: -0.022em 0 0 rgb(var(--green-rgb) / 0.85), 0.022em 0 0 rgb(var(--pink-rgb) / 0.85), 0 0 1.1em rgb(var(--accent-rgb) / 0.22); transform: none; }
-    12% { text-shadow: -0.09em 0.02em 0 var(--green), 0.08em -0.02em 0 var(--pink); transform: translateX(-2px) skewX(-1deg); }
-    24% { text-shadow: 0.07em 0 0 var(--green), -0.07em 0 0 var(--pink); transform: translateX(3px); }
-    36% { text-shadow: -0.03em -0.04em 0 var(--green), 0.03em 0.04em 0 var(--pink); transform: none; }
-    52% { text-shadow: -0.12em 0 0 rgb(var(--green-rgb) / 0.8), 0.12em 0 0 rgb(var(--pink-rgb) / 0.8); transform: translateX(-1px) skewX(1deg); }
-    68% { text-shadow: 0.03em 0 0 var(--green), -0.03em 0 0 var(--pink); transform: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-    h1, .split { animation: split-burst 0.5s steps(1, end) 0.9s 1; }          /* once, just after the page settles */
-    .header-container:hover .brand-name, .split:hover { animation: split-burst 0.45s steps(1, end) 1; }
-}
-
 /* ---------- gradient headings and dividers ---------- */
 .grad {
     color: var(--pink);                                /* browsers without clipped text still get a solid color */
-    background: linear-gradient(95deg, var(--green) 5%, var(--pink) 95%);
+    background: linear-gradient(95deg, var(--neon-stops));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -2764,7 +2755,7 @@ h1, .split {
 hr, .divider {
     height: 2px;
     border: 0;
-    background: linear-gradient(90deg, var(--green), var(--pink) 60%, transparent);
+    background: linear-gradient(90deg, var(--green) 0 26%, #fff 34% 42%, var(--pink) 50% 62%, transparent 96%);
     box-shadow: 0 0 16px -2px rgb(var(--pink-rgb) / 0.55);
 }
 
@@ -2772,11 +2763,11 @@ hr, .divider {
 .twice, .ff-photo[class] {
     border: 0;
     border-radius: 4px;
-    box-shadow: -9px 9px 0 var(--green), 9px -9px 0 var(--pink), 0 0 70px -10px rgb(var(--accent-rgb) / 0.55);
+    box-shadow: 0 0 0 5px #fff, -14px 14px 0 var(--green), 14px -14px 0 var(--pink), -26px 26px 60px -8px rgb(var(--green-rgb) / 0.5), 26px -26px 60px -8px rgb(var(--pink-rgb) / 0.65);
     transition: box-shadow 0.25s var(--ease-out);
 }
 .twice:hover, .resume-photo:hover .ff-photo[class], .resume-photo:focus-visible .ff-photo[class] {
-    box-shadow: 9px 9px 0 var(--green), -9px -9px 0 var(--pink), 0 0 80px -6px rgb(var(--other-rgb) / 0.6);
+    box-shadow: 0 0 0 5px #fff, 14px 14px 0 var(--green), -14px -14px 0 var(--pink), 26px 26px 60px -8px rgb(var(--green-rgb) / 0.5), -26px -26px 60px -8px rgb(var(--pink-rgb) / 0.65);
 }
 .shot { margin: 0; }
 .shot img { display: block; width: 100%; height: auto; border-radius: 6px; }
@@ -2799,7 +2790,7 @@ hr, .divider {
 .ff-paths-head h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .ff-paths-head p { margin: 0; max-width: 46ch; color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
 .ff-paths-wrap { max-width: 1280px; margin: 26px auto 0; padding: 0 clamp(24px, 5.5vw, 80px); }
-.ff-paths-rule { display: block; height: 2px; background: var(--neon); transform-origin: left center; }
+.ff-paths-rule { display: block; height: 3px; background: var(--neon); transform-origin: left center; }
 .ff-path {
     position: relative;
     display: grid;
@@ -2829,7 +2820,7 @@ hr, .divider {
 }
 .ff-path:hover .ff-path-name, .ff-path:focus-visible .ff-path-name {
     translate: 10px 0;
-    text-shadow: -0.05em 0.03em 0 var(--other), 0 0 40px rgb(var(--other-rgb) / 0.5);
+    text-shadow: 0 0 0.06em #fff, 0 0 40px rgb(var(--other-rgb) / 0.7);
 }
 .ff-path-title { margin: 0 0 6px; color: #fff; font-size: 1.3rem; }
 .ff-path-text { margin: 0; color: #cfd6d0; line-height: 1.55; max-width: 40ch; }
@@ -2889,7 +2880,7 @@ hr, .divider {
 @media (max-width: 560px) { .ff-values a { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- closing call to action: lines up left, the small print hangs to the right ---------- */
-.ww-end { border-top: 2px solid; border-image: var(--neon) 1; }
+.ww-end { border-top: 3px solid; border-image: var(--neon) 1; }
 
 /* ---------- footer: every other column is pink ---------- */
 footer.site-footer .f-h { color: var(--green); }
@@ -2908,10 +2899,10 @@ footer.site-footer { border-color: rgb(var(--pink-rgb) / 0.75); box-shadow: 0 0 
 
 /* ---------- more pink (January 2027): the small things that were all green ---------- */
 /* logo ring, Menu button and Sign in */
-.brand-box img { animation-name: af-logo-two; box-shadow: -3px 0 0 var(--green), 3px 0 0 var(--pink), 0 0 60px rgb(var(--pink-rgb) / 0.4); }
+.brand-box img { animation-name: af-logo-two; box-shadow: 0 0 0 2px #fff, -5px 0 0 1px var(--green), 5px 0 0 1px var(--pink), 0 0 60px rgb(var(--pink-rgb) / 0.4); }
 @keyframes af-logo-two {
-    0%, 100% { box-shadow: -3px 0 0 var(--green), 3px 0 0 var(--pink), -12px 0 40px rgb(var(--green-rgb) / 0.35), 14px 0 50px rgb(var(--pink-rgb) / 0.45); }
-    50% { box-shadow: -3px 0 0 var(--green), 3px 0 0 var(--pink), -16px 0 50px rgb(var(--green-rgb) / 0.5), 20px 0 70px rgb(var(--pink-rgb) / 0.65); }
+    0%, 100% { box-shadow: 0 0 0 2px #fff, -5px 0 0 1px var(--green), 5px 0 0 1px var(--pink), -12px 0 40px rgb(var(--green-rgb) / 0.35), 14px 0 50px rgb(var(--pink-rgb) / 0.45); }
+    50% { box-shadow: 0 0 0 2px #fff, -5px 0 0 1px var(--green), 5px 0 0 1px var(--pink), -16px 0 50px rgb(var(--green-rgb) / 0.5), 20px 0 70px rgb(var(--pink-rgb) / 0.65); }
 }
 .side-tab { box-shadow: 4px 4px 0 var(--pink), 0 0 40px -6px rgb(var(--pink-rgb) / 0.7) !important; }
 .acct-tab[class], .cart-tab[class] { border-color: rgb(var(--pink-rgb) / 0.75) !important; }
@@ -2932,3 +2923,24 @@ html { scrollbar-color: #7a2459 #030503; }
 /* the ball that rolls down the curve */
 .pg-steps circle { fill: rgb(var(--pink-rgb) / 0.55); }
 .pg-ball { fill: var(--pink); filter: drop-shadow(0 0 10px rgb(var(--pink-rgb) / 0.95)); }
+
+/* ---------- glow: pink lights up as much as green ----------
+   Pink is the darker of the two, so the same numbers look dimmer: its glow is a step stronger to come out even. */
+:root, .is-green { --glow-txt: 0 0 0.55em rgb(126 233 111 / 0.42); --glow-box: 0 0 34px -4px rgb(126 233 111 / 0.55); }
+.is-pink, .chat-btn, .chat-box, .ff-path:nth-child(odd), .ff-quote:nth-child(even), .ff-values li:nth-child(even) {
+    --glow-txt: 0 0 0.55em rgb(255 61 184 / 0.62), 0 0 1.5em rgb(255 61 184 / 0.28);
+    --glow-box: 0 0 38px -2px rgb(255 61 184 / 0.72);
+}
+.ff-path-name, .ww-name, .ff-values strong, .ff-quote figcaption strong { text-shadow: var(--glow-txt); }
+.bleed { box-shadow: 0 0 60px -14px rgb(var(--accent-rgb) / 0.75), inset 0 0 90px -50px rgb(var(--accent-rgb) / 0.8); }
+footer.site-footer { box-shadow: 0 0 44px -4px rgb(var(--pink-rgb) / 0.55); }
+footer.site-footer .f-h { text-shadow: 0 0 14px rgb(var(--green-rgb) / 0.5); }
+footer.site-footer div:nth-child(even) > .f-h { text-shadow: 0 0 14px rgb(var(--pink-rgb) / 0.75); }
+
+/* ---------- where a block of one color sits on the other: a white edge in between ---------- */
+.slab { box-shadow: 0 0 0 6px #fff, 18px 18px 0 2px var(--other), 30px 30px 90px -6px rgb(var(--other-rgb) / 0.55), -10px -10px 80px -10px rgb(var(--accent-rgb) / 0.6) !important; }
+.is-pink .pill.primary[class], .is-pink.pill.primary[class] { border-color: #fff !important; }
+.slab.is-pink .pill.primary[class] { border-color: #000 !important; }
+.chat-btn[class] { box-shadow: 0 0 0 2px #fff, 0 0 26px 2px rgb(var(--pink-rgb) / 0.75) !important; border-width: 2px !important; }
+.side-tab { box-shadow: 5px 5px 0 var(--pink), 0 0 44px -2px rgb(var(--pink-rgb) / 0.8) !important; }
+@media (max-width: 760px) { .slab { box-shadow: 0 0 0 4px #fff, 11px 11px 0 2px var(--other), 0 0 60px -6px rgb(var(--other-rgb) / 0.6) !important; } }

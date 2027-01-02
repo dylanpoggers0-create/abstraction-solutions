@@ -89,11 +89,11 @@
     <!-- suggested price (top of the profit curve) -->
     <line x1="600" y1="150" x2="600" y2="420" stroke="#ff3db8" stroke-width="1.5" stroke-dasharray="4 5"/>
     <circle cx="600" cy="150" r="22" fill="#ff3db8" opacity=".5" filter="url(#glow)"/>
-    <circle cx="600" cy="150" r="9" fill="#ff3db8" stroke="#eaf8d0" stroke-width="3"/>
+    <circle cx="600" cy="150" r="10" fill="#ff3db8" stroke="#ffffff" stroke-width="4"/>
     <text x="600" y="440" text-anchor="middle" font-size="11" font-weight="bold" fill="#ff3db8" letter-spacing="1.5">SUGGESTED</text>
 
     <!-- suggestion card -->
-    <rect x="514" y="98" width="172" height="34" rx="17" fill="#ff3db8"/>
+    <rect x="514" y="98" width="172" height="34" rx="17" fill="#ff3db8" stroke="#ffffff" stroke-width="3"/>
     <text x="600" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#06120a" letter-spacing="1">▲ RAISE PRICE HERE</text>
   </g>
 </svg>

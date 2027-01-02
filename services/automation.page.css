@@ -19,7 +19,7 @@
 /* 3: the words lie over the corner of the picture */
 .au-price { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
 .au-price img { grid-column: 4 / 13; grid-row: 1; }
-.au-price > div { grid-column: 1 / 7; grid-row: 1; align-self: end; margin-bottom: -60px; padding: 28px 30px 0 0; background: #000; border-top: 3px solid var(--green); }
+.au-price > div { grid-column: 1 / 7; grid-row: 1; align-self: end; margin-bottom: -60px; padding: 28px 30px 0 0; background: #000; border-top: 4px solid #fff; }
 
 .au-says { margin-top: clamp(150px, 15vw, 220px); padding-block: clamp(50px, 6vw, 90px); }
 .au-says .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px clamp(36px, 7vw, 110px); }
@@ -30,7 +30,7 @@
 
 .au-local { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: clamp(36px, 8vw, 130px); align-items: start; margin-top: 90px; }
 .au-local .page-video[class] { display: block; margin: 0; width: auto; max-width: none; text-align: left; }
-.au-local video { width: 100%; height: auto; border-radius: 8px; box-shadow: -9px 9px 0 var(--green); }
+.au-local video { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 4px #fff, -14px 14px 0 1px var(--green), -18px 18px 60px -6px rgb(var(--green-rgb) / 0.55); }
 .au-local figcaption { margin-top: 24px; }
 .au-local h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.04; }
 .au-local > div p { max-width: 62ch; }

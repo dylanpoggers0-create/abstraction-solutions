@@ -351,6 +351,7 @@
             ctx.shadowColor = 'rgba(255,61,184,0.9)'; ctx.shadowBlur = 22;
             ctx.fillStyle = g;
             ctx.beginPath(); ctx.arc(X, Y, 10, 0, 6.2832); ctx.fill();
+            ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();      // white between the pink ball and the green curve
             ctx.restore();
         }
     }

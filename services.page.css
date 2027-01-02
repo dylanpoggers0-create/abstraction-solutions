@@ -4,7 +4,7 @@
 .sv-open h1 { margin: 0 0 26px; font-size: clamp(3rem, 8.4vw, 7.6rem); line-height: 0.92; letter-spacing: -0.05em; font-weight: 760; }
 .sv-open .copy { max-width: 44ch; margin: 0 0 28px; font-size: 1.24rem; }
 .sv-video[class] { margin: 0; width: auto; max-width: none; display: block; }
-.sv-video video { width: 100%; height: auto; border-radius: 8px; box-shadow: 10px 10px 0 var(--pink), 0 0 70px -10px rgb(var(--pink-rgb) / 0.6); }
+.sv-video video { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 4px #fff, 14px 14px 0 1px var(--pink), 20px 20px 70px -6px rgb(var(--pink-rgb) / 0.75); }
 .sv-video figcaption { margin-top: 24px; }
 
 #what-i-can-build h2 a { color: #fff; text-decoration: none; }
@@ -14,7 +14,7 @@
 /* Education: a big screenshot with the words overlapping its bottom corner */
 .sv-edu { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: clamp(100px, 12vw, 180px); }
 .sv-edu .shot { grid-column: 1 / 9; grid-row: 1; }
-.sv-edu > div { grid-column: 7 / 13; grid-row: 1; align-self: end; z-index: 1; margin-bottom: -56px; padding: 30px 0 0 36px; background: #000; border-top: 3px solid var(--green); }
+.sv-edu > div { grid-column: 7 / 13; grid-row: 1; align-self: end; z-index: 1; margin-bottom: -56px; padding: 30px 0 0 36px; background: #000; border-top: 4px solid #fff; }
 
 /* Automation: a full-width pink band, two drawings at different heights and sizes */
 .sv-auto { margin-top: clamp(130px, 13vw, 190px); padding-block: clamp(50px, 6vw, 90px); }
@@ -23,11 +23,11 @@
 .sv-auto h2 { align-self: end; }
 .sv-devices { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; margin: 0 0 -130px; padding: 0; list-style: none; }
 .sv-devices li:nth-child(2) { margin-top: 90px; }
-.sv-devices img { display: block; width: 100%; height: auto; border: 2px solid var(--pink); border-radius: 6px; background: #000; }
+.sv-devices img { box-shadow: 0 0 36px -6px rgb(var(--pink-rgb) / 0.7); display: block; width: 100%; height: auto; border: 2px solid var(--pink); border-radius: 6px; background: #000; }
 .sv-devices a { color: #fff; text-decoration: none; line-height: 1.45; }
 .sv-devices span { display: block; margin-top: 12px; }
 .sv-devices a:hover span { color: var(--pink); }
-.sv-devices a:hover img { box-shadow: -8px 8px 0 var(--green); }
+.sv-devices a:hover img { border-color: #fff; box-shadow: 0 0 0 2px #fff, -10px 10px 0 1px var(--green), 0 0 50px -4px rgb(var(--green-rgb) / 0.6); }
 
 /* Workflows: the heading, then the chain running right across the page */
 .sv-flow { margin-top: clamp(150px, 15vw, 230px); }
@@ -68,9 +68,10 @@
     .sv-devices { grid-column: 1; grid-row: auto; margin-top: 34px; gap: 18px; }
     .sv-devices li:nth-child(2) { margin-top: 54px; }
     .sv-chain { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-left: 4px; }
-    .sv-chain::before { left: 9px; right: auto; top: 6px; bottom: 20px; width: 2px; height: auto; background: linear-gradient(var(--green), var(--pink)); }
+    .sv-chain::before { left: 9px; right: auto; top: 6px; bottom: 20px; width: 2px; height: auto; background: linear-gradient(var(--neon-stops)); }
     .sv-chain li { padding: 0 0 0 42px; }
     .sv-np { margin-right: 24px; padding-left: 24px; }
     .sv-trades aside { margin-top: 20px; }
 }
 @media (max-width: 560px) { .sv-devices { margin-bottom: 0; } .sv-flow { margin-top: 90px; } }
+.sv-run a:nth-child(even) { text-shadow: 0 0 0.55em rgb(var(--pink-rgb) / 0.55); }

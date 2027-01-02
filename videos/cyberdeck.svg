@@ -29,7 +29,7 @@
   <g transform="translate(58 150)">
     <rect width="96" height="66" rx="10" fill="#0b100c" stroke="#7ee96f" stroke-width="2.5"/>
     <path d="M8 10 48 40 88 10" fill="none" stroke="#7ee96f" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="92" cy="2" r="13" fill="#ff3db8"/>
+    <circle cx="92" cy="2" r="14" fill="#ff3db8" stroke="#ffffff" stroke-width="3"/>
     <text x="92" y="7" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#06120a">3</text>
   </g>
   <path d="M160 190 C 200 190, 205 230, 232 238" fill="none" stroke="#ff3db8" stroke-width="2" stroke-dasharray="6 7" stroke-opacity=".7"/>

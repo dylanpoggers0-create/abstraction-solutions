@@ -51,7 +51,7 @@
 .home-play .hed { font-size: clamp(2rem, 3.5vw, 3.1rem); }
 .home-play .copy { margin: 20px 0 26px; }
 .home-play-shot { margin-right: -5vw; transform: rotate(-1.6deg); }
-.home-play-shot img { border-radius: 10px; box-shadow: -12px 12px 0 var(--green), 0 0 90px -10px rgb(var(--pink-rgb) / 0.8); }
+.home-play-shot img { border-radius: 10px; box-shadow: 0 0 0 5px #fff, -17px 17px 0 2px var(--green), 0 0 100px -6px rgb(var(--pink-rgb) / 0.85); }
 @media (max-width: 860px) {
     .home-play { grid-template-columns: minmax(0, 1fr); padding: 46px 24px; }
     .home-play-shot { margin: 6px -70px 0 6px; }
@@ -376,6 +376,10 @@ video {
 .home-quote-text .hl ~ .hl { color: var(--pink); }
 .home-quote-dots button:nth-child(even)::before { border-color: var(--pink); }
 .home-quote-dots button:nth-child(even)[aria-current="true"]::before { background: var(--pink); }
-.contact-mail { width: fit-content; background: linear-gradient(95deg, var(--green) 10%, var(--pink) 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.contact-mail { width: fit-content; background: linear-gradient(95deg, var(--neon-stops)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .contact-mail:hover, .contact-mail:focus-visible { text-shadow: none; filter: drop-shadow(0 0 22px rgb(var(--pink-rgb) / 0.8)); }
 .home-office .om-intro h2, .mini-roi h2, .home-values > h2 { color: var(--pink) !important; }
+.home-office .om-intro h2, .mini-roi h2, .home-values > h2 { text-shadow: 0 0 0.55em rgb(var(--pink-rgb) / 0.6), 0 0 1.5em rgb(var(--pink-rgb) / 0.28); }
+.roi-line input { text-shadow: 0 0 0.5em rgb(var(--pink-rgb) / 0.7); }
+.contact-tel { text-shadow: 0 0 0.7em rgb(var(--pink-rgb) / 0.7); }
+.home-quote-text .hl ~ .hl { text-shadow: 0 0 0.6em rgb(var(--pink-rgb) / 0.65); }

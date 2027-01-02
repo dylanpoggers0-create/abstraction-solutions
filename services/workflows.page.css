@@ -7,11 +7,11 @@
 
 /* one unbroken line from green to pink, with a big number hanging on it for every step */
 .wf-steps h2 { color: var(--text-muted); font-size: 1.1rem; }
-.steps { counter-reset: step; list-style: none; margin: 0; padding: 20px 0 0 clamp(28px, 4vw, 56px); border-left: 4px solid; border-image: linear-gradient(var(--green), var(--pink)) 1; }
+.steps { counter-reset: step; list-style: none; margin: 0; padding: 20px 0 0 clamp(28px, 4vw, 56px); border-left: 4px solid; border-image: linear-gradient(var(--neon-stops)) 1; }
 .steps li { position: relative; counter-increment: step; padding-bottom: clamp(50px, 6vw, 84px); }
 .steps li::after { content: ""; position: absolute; left: calc(-1 * clamp(28px, 4vw, 56px) - 13px); top: 26px; width: 22px; height: 22px; border-radius: 50%; background: #000; border: 4px solid var(--c); box-sizing: border-box; box-shadow: 0 0 22px var(--c); }
-.steps li::before { content: counter(step); display: block; font: 700 clamp(4.4rem, 8.5vw, 7.6rem)/0.9 "Schibsted Grotesk", sans-serif; letter-spacing: -0.06em; color: var(--c); font-variant-numeric: lining-nums; }
-.steps li:nth-child(1) { --c: var(--green); } .steps li:nth-child(2) { --c: #a3cd81; margin-left: 5%; } .steps li:nth-child(3) { --c: #c39c96; margin-left: 10%; } .steps li:nth-child(4) { --c: #e26da8; margin-left: 15%; } .steps li:nth-child(5) { --c: var(--pink); margin-left: 20%; padding-bottom: 10px; }
+.steps li::before { content: counter(step); display: block; font: 700 clamp(4.4rem, 8.5vw, 7.6rem)/0.9 "Schibsted Grotesk", sans-serif; letter-spacing: -0.06em; color: var(--c); text-shadow: 0 0 0.45em color-mix(in srgb, var(--c) 55%, transparent); font-variant-numeric: lining-nums; }
+.steps li:nth-child(1) { --c: var(--green); } .steps li:nth-child(2) { --c: var(--green); margin-left: 5%; } .steps li:nth-child(3) { --c: #fff; margin-left: 10%; } .steps li:nth-child(4) { --c: var(--pink); margin-left: 15%; } .steps li:nth-child(5) { --c: var(--pink); margin-left: 20%; padding-bottom: 10px; }
 .steps li:nth-child(2)::after { margin-left: -5%; } .steps li:nth-child(3)::after { margin-left: -11%; } .steps li:nth-child(4)::after { margin-left: -17.5%; } .steps li:nth-child(5)::after { margin-left: -25%; }
 .steps h3 { margin: 12px 0 6px; font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.1; }
 .steps p { margin: 0; max-width: 42ch; }

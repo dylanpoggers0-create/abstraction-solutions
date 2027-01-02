@@ -32,7 +32,7 @@
 .model-body ul { margin: 4px 0 0; padding-left: 1.1em; color: #e6ebe7; line-height: 1.55; }
 
 .mo-local { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(36px, 6vw, 90px); align-items: end; margin-top: clamp(90px, 10vw, 150px); }
-.mo-local h2 { margin: 0; font-size: clamp(2rem, 4.8vw, 4.1rem); line-height: 1; letter-spacing: -0.04em; color: var(--pink); }
+.mo-local h2 { margin: 0; font-size: clamp(2rem, 4.8vw, 4.1rem); line-height: 1; letter-spacing: -0.04em; color: var(--pink); text-shadow: var(--glow-txt); }
 .mo-local p { margin: 0; }
 .mo-end { margin-top: clamp(80px, 9vw, 130px); padding-bottom: 50px; }
 .mo-end p { max-width: 24em; font-size: clamp(1.3rem, 2.3vw, 1.8rem); line-height: 1.35; margin-bottom: 26px; }
