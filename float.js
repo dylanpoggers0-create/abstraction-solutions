@@ -805,7 +805,8 @@
             function burst(el, size) {
                 const cs = getComputedStyle(el), rest = { textShadow: cs.textShadow, translate: '0 0', easing: 'step-end' };
                 const g = coin(), one = Math.random() < 0.35, c1 = g ? G : P, c2 = g ? P : G;
-                const k = size * (parseFloat(cs.fontSize) < 60 ? 1.35 : 1), jumps = 5 + Math.floor(Math.random() * 2), frames = [];
+                const k = size * (parseFloat(cs.fontSize) < 60 ? 1.35 : 1), jumps = 5 + Math.floor(Math.random() * 2), frames = [],
+                      shake = Math.min(5, parseFloat(cs.fontSize) * 0.05);      // the letters themselves only tremble, so small type stays readable
                 let side = coin() ? 1 : -1;
                 for (let i = 0; i < jumps; i++) {
                     const x = between(0.1, 0.21) * side * k, y = between(-0.05, 0.05) * k;
@@ -815,7 +816,7 @@
                             ? x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), ' + (x / 2).toFixed(3) + 'em 0 0.35em rgb(' + c1 + ' / 0.9)'
                             : x.toFixed(3) + 'em ' + y.toFixed(3) + 'em 0 rgb(' + c1 + '), ' + (-x).toFixed(3) + 'em ' + (-y).toFixed(3) + 'em 0 rgb(' + c2 + '), ' +
                               (x * 1.6).toFixed(3) + 'em 0 0.5em rgb(' + c1 + ' / 0.7), ' + (-x * 1.6).toFixed(3) + 'em 0 0.5em rgb(' + c2 + ' / 0.7)',
-                        translate: between(-5, 5).toFixed(1) + 'px 0',
+                        translate: (between(-1, 1) * shake).toFixed(1) + 'px 0',
                         easing: 'step-end'
                     });
                 }
