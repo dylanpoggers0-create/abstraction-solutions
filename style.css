@@ -2936,3 +2936,21 @@ body { color: #e8ece9; line-height: 1.6; }
 .quote .quote-meta, .quote .quote-meta a, .field small { font-size: 1rem !important; line-height: 1.55; }
 .page-video figcaption > span:not(.tag) { font-size: var(--fs-body); }
 .badge { font-size: 0.82rem !important; }
+
+/* a picture with a thin lit edge. Each page keeps one doubled pink-and-green frame (.twice) for its main image; the others use this */
+.edge { border: 2px solid rgb(var(--accent-rgb) / 0.75); border-radius: 6px; box-shadow: 0 0 46px -8px rgb(var(--accent-rgb) / 0.6); box-sizing: border-box; }
+
+/* ---------- phones: Menu, account, order and chat sit in one solid bar along the bottom, so they never lie on top of the text ---------- */
+@media (max-width: 700px) {
+    body:not([data-page="admin"], [data-page="hydrocart"]) { --dock: calc(62px + env(safe-area-inset-bottom)); padding-bottom: calc(var(--dock) + 14px) !important; }
+    body:not([data-page="admin"], [data-page="hydrocart"])::after {
+        content: ""; position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; height: var(--dock);
+        background: linear-gradient(90deg, var(--neon-stops)) top / 100% 3px no-repeat, #050505;
+        box-shadow: 0 -10px 30px 4px rgba(0, 0, 0, 0.7);
+    }
+    body:not([data-page="admin"], [data-page="hydrocart"]) :is(.side-tab, .acct-tab, .coin-tab, .cart-tab, .chat-btn[class]) { bottom: calc(7px + env(safe-area-inset-bottom)) !important; box-shadow: none !important; }
+    body:not([data-page="admin"], [data-page="hydrocart"]) :is(.side-tab, .acct-tab, .cart-tab, .chat-btn[class]) { box-sizing: border-box; width: 46px; height: 46px; padding: 0 !important; justify-content: center; align-items: center; }
+    body:not([data-page="admin"], [data-page="hydrocart"]) .coin-tab { height: 46px; }
+    .has-coins body .acct-tab.is-signed-in, body .has-coins .acct-tab.is-signed-in { height: 46px; }
+    html.consent-open body .chat-btn[class] { bottom: calc(7px + env(safe-area-inset-bottom)) !important; }
+}

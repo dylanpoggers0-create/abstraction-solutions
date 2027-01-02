@@ -42,6 +42,8 @@
                 };
             }
 
+            const FIRST = 5;                 // how many certifications show before "Show all"
+            let showAll = false;
             function render() {
                 const q = $('certSearch').value.trim().toLowerCase();
                 const f = $('certField').value, lv = $('certLevel').value, sort = $('certSort').value;
@@ -55,8 +57,12 @@
                 }).sort(sort === 'name' ? function (a, b) { return a.name.localeCompare(b.name); }
                                         : byCost(sort === 'cost-desc' ? -1 : 1));
                 const list = $('certList'); list.textContent = ''; list.removeAttribute('aria-busy');
-                shown.forEach(function (c) { list.appendChild(card(c)); });
-                $('certCount').textContent = shown.length === catalog.length ? 'Showing all ' + shown.length + ' certifications'
+                const short = !showAll && !q && !f && !lv && shown.length > FIRST + 1;
+                (short ? shown.slice(0, FIRST) : shown).forEach(function (c) { list.appendChild(card(c)); });
+                const more = $('certMore');
+                more.hidden = !short; more.textContent = 'Show all ' + shown.length + ' certifications';
+                $('certCount').textContent = short ? 'Showing ' + FIRST + ' of ' + shown.length + ' certifications'
+                    : shown.length === catalog.length ? 'Showing all ' + shown.length + ' certifications'
                     : (shown.length ? 'Showing ' + shown.length + ' of ' + catalog.length : 'No certifications match. Try fewer words or another filter.');
             }
 
@@ -84,6 +90,11 @@
                     } catch (e2) { $('certCount').textContent = 'Couldn’t load the list. Please refresh the page.'; }
                 }
             }
+            $('certMore').addEventListener('click', function () {
+                showAll = true; render();
+                const next = $('certList').children[FIRST];           // keyboard and screen readers carry on at the first new one
+                if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); }
+            });
             ['certSearch', 'certField', 'certLevel', 'certSort'].forEach(function (id) {
                 $(id).addEventListener(id === 'certSearch' ? 'input' : 'change', render);
             });

@@ -37,7 +37,7 @@
     border: 1px solid var(--line);
     border-radius: 28px;
     background-color: #020403;
-    background-image: radial-gradient(60% 55% at 50% 58%, rgb(var(--accent-rgb) / 0.09), transparent 70%);
+    background-image: radial-gradient(60% 55% at 50% 58%, rgb(var(--accent-rgb) / 0.2), transparent 72%);
     isolation: isolate;
 }
 .om-bob { position: absolute; inset: 0; will-change: transform; animation: om-bob 7s ease-in-out infinite; }
@@ -64,7 +64,7 @@
 .om-room.is-hot .om-lift { transform: translateY(-5px); }
 .om-room.is-hot .om-shadow { opacity: 0.55; }
 .om-room.is-hot .om-edge { stroke: var(--accent); }
-.om-room.is-hot .om-floor { fill: #1a2a1f; }
+.om-svg .om-room.is-hot .om-floor { fill: #3d5c46; }
 /* props move once: on hover (floor), and in a stagger once the camera has arrived (room) */
 .om-stage[data-state="floor"] .om-room.is-hot .om-prop,
 .om-stage[data-state="room"] .om-room.is-open .om-prop { animation: om-pop 0.5s var(--ease-out) backwards; }
@@ -100,6 +100,44 @@
 .om-flicker-2 { animation-delay: -2.5s; }
 .om-room[data-room="sales"] .om-flicker { animation-delay: -4s; }
 @keyframes om-flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: 0.78; } 53% { opacity: 1; } 80% { opacity: 0.9; } }
+/* the drawing was made for a dimmer site: its dark greys are lifted here so walls, floors and desks read clearly on black */
+.om-svg [fill="#060b08"] { fill: #132319; }
+.om-svg [fill="#09100b"] { fill: #172a1d; }
+.om-svg [fill="#0d1510"] { fill: #1e3125; }
+.om-svg [fill="#0f1913"] { fill: #20382a; }
+.om-svg [fill="#101914"] { fill: #22372c; }
+.om-svg [fill="#111a15"] { fill: #24382d; }
+.om-svg [fill="#121c16"] { fill: #253c2e; }
+.om-svg [fill="#131b16"] { fill: #28392e; }
+.om-svg [fill="#131d17"] { fill: #273d30; }
+.om-svg [fill="#141f18"] { fill: #284031; }
+.om-svg [fill="#151b17"] { fill: #2b3930; }
+.om-svg [fill="#151e18"] { fill: #2b3e31; }
+.om-svg [fill="#18211b"] { fill: #2f4236; }
+.om-svg [fill="#1a251e"] { fill: #32493a; }
+.om-svg [fill="#1b231d"] { fill: #344538; }
+.om-svg [fill="#1c241e"] { fill: #36463a; }
+.om-svg [fill="#1c2820"] { fill: #354d3d; }
+.om-svg [fill="#1c3320"] { fill: #33603b; }
+.om-svg [fill="#1d2620"] { fill: #37493d; }
+.om-svg [fill="#252d27"] { fill: #445348; }
+.om-svg [fill="#262e28"] { fill: #455549; }
+.om-svg [fill="#26332a"] { fill: #445d4c; }
+.om-svg [fill="#28342c"] { fill: #485e4f; }
+.om-svg [fill="#2b362f"] { fill: #4c6154; }
+.om-svg [fill="#2e3730"] { fill: #516255; }
+.om-svg [fill="#302d25"] { fill: #585343; }
+.om-svg [fill="#303b33"] { fill: #54685a; }
+.om-svg [fill="#323d35"] { fill: #576b5d; }
+.om-svg [fill="#33453a"] { fill: #587864; }
+.om-svg [fill="#3a4d40"] { fill: #62846d; }
+.om-svg [fill="#3b473e"] { fill: #657a6a; }
+.om-svg [fill="#3d392f"] { fill: #6c6552; }
+.om-svg [fill="#3d4d42"] { fill: #678470; }
+.om-svg [fill="#4a5a4f"] { fill: #7d9584; }
+.om-svg [fill="#4b5a50"] { fill: #7f9586; }
+.om-svg [fill="#5a6b5f"] { fill: #85998b; }
+.om-svg [fill="#5b5547"] { fill: #978e78; }
 /* every other room is lit pink instead of green */
 .om-room:is([data-room="training"], [data-room="sales"], [data-room="front"]) [fill="#7ee96f"] { fill: #ff3db8; }
 .om-room:is([data-room="training"], [data-room="sales"], [data-room="front"]) [fill="#6fd862"] { fill: #e834a6; }

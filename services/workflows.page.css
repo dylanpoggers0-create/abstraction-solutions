@@ -3,7 +3,7 @@
 .wf-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 8vw, 130px); padding-top: clamp(112px, 10vw, 148px); }
 .wf-open { align-self: start; }
 .wf-open .page-video[class] { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 24px; align-items: end; width: auto; max-width: none; margin: 46px 0 0 8px; text-align: left; }
-.wf-open video { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 4px #fff, -12px 12px 0 1px var(--pink), 0 0 60px -6px rgb(var(--pink-rgb) / 0.7); }
+.wf-open video { width: 100%; height: auto; border-radius: 8px; border: 2px solid rgb(var(--accent-rgb) / 0.75); box-shadow: 0 0 46px -8px rgb(var(--accent-rgb) / 0.6); }
 .wf-open h1 { font-size: clamp(2.9rem, 6.2vw, 5.6rem); margin-bottom: 28px; }
 .wf-open .pill { margin-top: 12px; }
 

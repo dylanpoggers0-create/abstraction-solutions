@@ -30,7 +30,7 @@
 
 .au-local { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: clamp(36px, 8vw, 130px); align-items: start; margin-top: 90px; }
 .au-local .page-video[class] { display: block; margin: 0; width: auto; max-width: none; text-align: left; }
-.au-local video { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 4px #fff, -14px 14px 0 1px var(--green), -18px 18px 60px -6px rgb(var(--green-rgb) / 0.55); }
+.au-local video { width: 100%; height: auto; border-radius: 8px; border: 2px solid rgb(var(--accent-rgb) / 0.75); box-shadow: 0 0 46px -8px rgb(var(--accent-rgb) / 0.6); }
 .au-local figcaption { margin-top: 24px; }
 .au-local h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.04; }
 .au-local > div p { max-width: 62ch; }

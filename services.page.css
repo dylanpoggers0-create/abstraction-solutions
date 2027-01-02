@@ -4,7 +4,7 @@
 .sv-open h1 { margin: 0 0 26px; font-size: clamp(3rem, 8.4vw, 7.6rem); line-height: 0.92; letter-spacing: -0.05em; font-weight: 760; }
 .sv-open .copy { max-width: 44ch; margin: 0 0 28px; font-size: 1.24rem; }
 .sv-video[class] { margin: 0; width: auto; max-width: none; display: block; }
-.sv-video video { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 4px #fff, 14px 14px 0 1px var(--pink), 20px 20px 70px -6px rgb(var(--pink-rgb) / 0.75); }
+.sv-video video { width: 100%; height: auto; border-radius: 8px; border: 2px solid rgb(var(--accent-rgb) / 0.75); box-shadow: 0 0 46px -8px rgb(var(--accent-rgb) / 0.6); }
 .sv-video figcaption { margin-top: 24px; }
 
 #what-i-can-build h2 a { color: #fff; text-decoration: none; }
