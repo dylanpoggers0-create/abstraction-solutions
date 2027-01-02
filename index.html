@@ -30,6 +30,7 @@
 
     <!-- Styles only the home page uses -->
     <link rel="stylesheet" href="index.page.min.css">
+    <link rel="stylesheet" href="chalk.min.css">
     <!-- The office tour component -->
     <!-- Structured data: tells Google what this business is -->
     <script type="application/ld+json">
@@ -227,10 +228,12 @@
     </section>
 
     <!-- WHAT CLIENTS SAY: stays hidden until testimonials.json has a quote the client approved in writing -->
+    <div class="chalk-band is-chalk">
     <section class="ff-testimonials" id="testimonials" data-testimonials hidden aria-labelledby="quotesTitle">
         <h2 class="section-title" id="quotesTitle">What clients say</h2>
         <div class="ff-quotes"></div>
     </section>
+    </div>
 
     <!-- THE OFFICE TOUR (shared component: office-map.page.js fills it from office-map.snippet.html) -->
     <section class="office-map home-office is-pink" id="office" data-office-map data-af-skip aria-labelledby="omEmbedTitle">
