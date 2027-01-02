@@ -41,3 +41,8 @@
     .hero h1 { font-size: 2.1rem; }
     .legal { padding: 0 24px; }
 }
+
+/* long reading pages: lines of 70 characters at most; links green and underlined, pink when you point at them */
+.legal :is(p, li) { max-width: 70ch; }
+.legal a { color: var(--green); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.legal a:is(:hover, :focus-visible) { color: var(--pink); }

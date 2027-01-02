@@ -98,3 +98,7 @@
 .guide-faq a { color: var(--accent); font-weight: bold; }
 /* private AI: the video stacks over its caption in the narrow right-hand column */
 @media (min-width: 821px) { [data-page="private-ai"] .ww-block > .page-video[class] { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: end; max-width: none; text-align: left; } [data-page="private-ai"] .ww-block > .page-video video { width: 100%; height: auto; } }
+
+/* links in running text: green and underlined, pink when you point at them */
+[data-page] .ww-block :is(p, li) a:not(.pill), .guide-head p a:not(.pill) { color: var(--green) !important; text-decoration: underline; text-decoration-color: var(--green) !important; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ww-block :is(p, li) a:not(.pill):is(:hover, :focus-visible), .guide-head p a:not(.pill):is(:hover, :focus-visible) { color: var(--pink) !important; text-decoration-color: var(--pink) !important; }
