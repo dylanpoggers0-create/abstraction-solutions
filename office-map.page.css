@@ -7,6 +7,8 @@
 /* ---------- placement and size: the whole building fits the screen ---------- */
 .office-map { --om-max-h: min(78vh, 720px); position: relative; margin: 56px auto; padding: 0 20px; max-width: 1240px; }
 .office-map[data-office-map] { min-height: 0; }   /* the place style.css kept for it is no longer needed */
+/* holds exactly the map's space while it loads, so nothing below jumps when it arrives */
+.office-map[data-office-map]:not(:has(.om-stage))::after { content: ""; display: block; width: min(100%, calc(var(--om-max-h) * 1.4398)); aspect-ratio: 924.7 / 642.2; margin: 0 auto; }
 .office-map.om-full { --om-max-h: min(720px, calc(100svh - 228px)); margin: 0 auto; }
 .om-page { padding-top: 88px; }
 .office-map.om-in-main { --om-w: min(1100px, calc(100vw - 40px)); width: var(--om-w); max-width: none; margin: 40px 0 40px calc((100% - var(--om-w)) / 2); padding: 0; }
