@@ -284,6 +284,15 @@ document.querySelectorAll('.side-links a').forEach(function (a) {
     });
 });
 
+/* The helper scripts below start loading once the browser has drawn the page for the first time, so the headline never waits
+   for them. (A tab opened in the background doesn't draw, hence the timer.) */
+function afterFirstPaint(fn) {
+    let done = false;
+    function go() { if (!done) { done = true; fn(); } }
+    function soon() { requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 400); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soon); else soon();
+}
+
 /* UI upgrades (command menu, toasts, gestures, prerendering...): see ux.js.
    Page scripts can wait for it with  window.uxReady.then(function (UX) { ... })  (it loads in the background). */
 window.uxReady = new Promise(function (resolve, reject) {
@@ -291,7 +300,7 @@ window.uxReady = new Promise(function (resolve, reject) {
     s.src = BASE + 'ux.js';
     s.onload = function () { resolve(window.UX); };
     s.onerror = reject;
-    document.head.appendChild(s);
+    afterFirstPaint(function () { document.head.appendChild(s); });
 });
 window.uxReady.catch(function () {});
 
@@ -299,21 +308,21 @@ window.uxReady.catch(function () {});
 (function () {
     const s = document.createElement('script');
     s.src = BASE + 'float.js';
-    document.head.appendChild(s);
+    afterFirstPaint(function () { document.head.appendChild(s); });
 })();
 
 /* How the site answers what you do (press, errors, progress, shortcuts): see feel.js. */
 (function () {
     const s = document.createElement('script');
     s.src = BASE + 'feel.js';
-    document.head.appendChild(s);
+    afterFirstPaint(function () { document.head.appendChild(s); });
 })();
 
 /* Sign in / sign up from any page (the button next to Menu and the top of the side menu): see account.js. */
 (function () {
     const s = document.createElement('script');
     s.src = BASE + 'account.js';
-    document.head.appendChild(s);
+    afterFirstPaint(function () { document.head.appendChild(s); });
 })();
 
 /* ---------------------------------------------------------

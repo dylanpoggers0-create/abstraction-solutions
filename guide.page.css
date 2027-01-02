@@ -66,7 +66,7 @@
 /* ---------- AI QUESTIONS: an index that stays beside you, and answers that open with the short version ---------- */
 [data-page="ai-questions"] .hero h1 { max-width: 11em; }
 [data-page="ai-questions"] main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: 30px clamp(36px, 6vw, 96px); margin-top: 70px; }
-.qa-index { position: sticky; top: 30px; align-self: start; }
+.qa-index { position: sticky; top: 96px; align-self: start; }
 .qa-index ol { margin: 0; padding: 0; list-style: none; border-top: 2px solid; border-image: var(--neon) 1; }
 .qa-index a { display: flex; align-items: center; min-height: 42px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
 .qa-index li:nth-child(odd) a:hover { color: var(--green); } .qa-index li:nth-child(even) a:hover { color: var(--pink); }

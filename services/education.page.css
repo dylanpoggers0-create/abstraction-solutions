@@ -528,7 +528,7 @@ main h2 {
 .vp-sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .vp-track { fill: none; stroke: rgba(245, 248, 244, 0.18); stroke-width: 3; }
 .vp-fill { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 0.4s ease; }
-.vp-pct { position: relative; font-size: 0.66rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.vp-pct { position: relative; font-size: 0.875rem; letter-spacing: -0.04em; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
 .vp-done { opacity: 0; transition: opacity 0.3s ease; }
 .vp-done circle { fill: var(--accent); }
 .vp-done path { fill: none; stroke: #041004; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }

@@ -111,15 +111,16 @@
                 const natural = width(name.dataset.text);
                 const longest = Math.max.apply(null, name.dataset.text.split(' ').map(width));
                 maxWord = longest / fs;                                   // the longest word's width per px of font size
-                const nr = name.getBoundingClientRect(), br = box.getBoundingClientRect();
-                const others = br.width - nr.width;                         // the logo and the gap beside the name
+                const br = box.getBoundingClientRect();                   // offsetWidth: its size before the bar's scroll-down shrink
+                const others = box.offsetWidth - name.offsetWidth;                         // the logo and the gap beside the name
                 const room = edge - 36 - br.left - others;
                 if (room > 0) {
                     // as big as fits (up to the CSS cap of 5.4rem), on one line if that's still a good size
-                    const cap = 5.4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+                    const logoH = (box.querySelector('img') || {}).offsetHeight || 78;      // the bar is the logo plus a little: the name has to fit in it
+                    const cap = Math.min(5.4 * parseFloat(getComputedStyle(document.documentElement).fontSize), (logoH + 28) * 0.6);
                     const one = Math.min(cap, fs * room / natural);
                     if (one >= 26) size = Math.floor(one) + 'px';
-                    else { two = true; size = Math.max(16, Math.floor(Math.min(cap, 40, fs * room / longest))) + 'px'; }   // too small on one line: two lines
+                    else { two = true; size = Math.max(16, Math.floor(Math.min(cap, (logoH + 22) * 0.38, fs * room / longest))) + 'px'; }   // too small on one line: two lines
                 }
             }
             if (size) name.style.setProperty('font-size', size, 'important');

@@ -26,7 +26,7 @@
 .ww-tier { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 96px); margin-top: calc(clamp(56px, 6.6vw, 99px) * var(--sp)); }
 .ww-tier > * { grid-column: 2; }
 .ww-tier > .ww-name { grid-column: 1; grid-row: 1 / span 9; }
-.ww-name { font-family: "Unbounded", "Schibsted Grotesk", sans-serif; font-size: clamp(2.7rem, 7.4vw, 6.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent); text-shadow: 0 0 44px rgb(var(--accent-rgb) / 0.4); }
+.ww-name { font-family: "Unbounded", "Unbounded Fallback", "Schibsted Grotesk", "Schibsted Fallback", sans-serif; font-size: clamp(2.7rem, 7.4vw, 6.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent); text-shadow: 0 0 44px rgb(var(--accent-rgb) / 0.4); }
 #consult, #consultar { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 #consult > *, #consultar > * { grid-column: 1; }
 #consult > .ww-name, #consultar > .ww-name { grid-column: 2; align-self: end; writing-mode: vertical-rl; rotate: 180deg; justify-self: start; }
