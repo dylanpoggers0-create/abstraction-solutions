@@ -74,10 +74,10 @@
                 const col = v >= 0 ? '#7ee96f' : '#ff8a80';
                 s += '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="4" fill="' + col + '" opacity="0.85"/>';
                 if (i % 2 === 1 || i === 0) {
-                    s += '<text x="' + (x + w / 2) + '" y="198" fill="#9aa69c" font-size="11" text-anchor="middle">' + (i + 1) + '</text>';
+                    s += '<text x="' + (x + w / 2) + '" y="198" fill="#dfe3e0" font-size="11" text-anchor="middle">' + (i + 1) + '</text>';
                 }
             });
-            s += '<text x="472" y="' + (zero - 6) + '" fill="#9aa69c" font-size="11" text-anchor="end">$0</text>';
+            s += '<text x="472" y="' + (zero - 6) + '" fill="#dfe3e0" font-size="11" text-anchor="end">$0</text>';
             svg.innerHTML = s;   // only numbers we computed go in here, never user text
         }
 

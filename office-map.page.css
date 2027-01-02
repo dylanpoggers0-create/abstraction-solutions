@@ -181,7 +181,7 @@
 .om-stage:not([data-state="floor"]) .om-tag { opacity: 0; }
 .om-chip {
     position: absolute; top: 14px; left: 14px; padding: 5px 12px; border: 1px solid rgb(var(--accent-rgb) / 0.35);
-    border-radius: 999px; background: rgba(5, 9, 6, 0.85); color: #dff7da; font-size: 0.95rem; pointer-events: none;
+    border-radius: 999px; background: rgba(5, 9, 6, 0.85); color: #dff7da; font-size: 1rem; pointer-events: none;
     transition: opacity 0.3s var(--ease-out);
 }
 .om-stage.has-used .om-chip, .om-stage:not([data-state="floor"]) .om-chip { opacity: 0; }
@@ -218,16 +218,16 @@
 .om-call { margin: 0 0 10px; color: #dfe6df; font-size: 1rem; }
 .om-call a { color: var(--accent); font-weight: bold; }
 .om-card-cta { margin-top: 4px; }
-.om-card-cta .ff-clarifier { font-size: 0.95rem; line-height: 1.45; margin-bottom: 0; }
+.om-card-cta .ff-clarifier { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
 .om-card-cta .pill { margin: 0; }
 @container (max-width: 900px) {
     .om-stage .om-card { padding: 16px 16px 12px; width: min(320px, 44%); }
     .om-stage .om-card-title { font-size: var(--fs-body); }
     .om-stage .om-card-task, .om-stage .om-saved, .om-stage .om-call { font-size: 1rem; margin-bottom: 8px; }
     .om-stage .om-chips { margin-bottom: 8px; }
-    .om-stage .om-chips li { font-size: 0.95rem; padding: 4px 9px; }
+    .om-stage .om-chips li { font-size: 1rem; padding: 4px 9px; }
     .om-stage .om-card-cta .pill { padding: 10px 18px; font-size: 1rem; }
-    .om-stage .om-card-cta .ff-clarifier { font-size: 0.95rem; }
+    .om-stage .om-card-cta .ff-clarifier { font-size: 1rem; }
 }
 
 /* ---------- the plain list (office.html without JavaScript) ---------- */

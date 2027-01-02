@@ -1,7 +1,7 @@
 /* Styles the legal pages (privacy, terms, returns) and dpa.html use.
    Moved out of the HTML so pages are smaller and the browser can cache it. Edit this file, then run python3 tools/minify.py. */
 .hero { max-width: 1120px; margin: 0 auto; padding: 150px 24px 10px; }
-.eyebrow { color: var(--accent); font-size: 0.95rem; font-weight: bold; letter-spacing: 3px; }
+.eyebrow { color: var(--accent); font-size: 1rem; font-weight: bold; letter-spacing: 3px; }
 .hero h1 { font-size: clamp(2.6rem, 6.5vw, 5.4rem); line-height: 0.98; margin: 14px 0 14px; }
 .updated { color: var(--text-muted); font-size: 1rem; }
 

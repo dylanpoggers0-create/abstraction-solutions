@@ -105,7 +105,7 @@
     .bk-form input, .bk-form select, .bk-form textarea, .bk-radio, .bk-slot { transition: none; }
 }
 
-.bk-opt { color: var(--text-muted, #bcc5bd); font-weight: 400; }
+.bk-opt { color: var(--text-muted, #dfe3e0); font-weight: 400; }
 .bk-checkbox { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .bk-checkbox input { width: 20px; height: 20px; accent-color: var(--green, #7ee96f); }
 .bk-area { border: 0; padding: 0; margin: 12px 0 0; }

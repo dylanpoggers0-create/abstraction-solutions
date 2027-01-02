@@ -48,7 +48,7 @@ main {
 
 .eyebrow {
     color: var(--accent);
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: bold;
     letter-spacing: 3px;
 }
@@ -155,7 +155,7 @@ main h2 {
     border-radius: 20px;
     background-color: var(--accent-soft);
     color: var(--accent);
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: bold;
     letter-spacing: 1.5px;
 }
@@ -202,7 +202,7 @@ main h2 {
 .cert-summary { margin: 18px 0 4px; line-height: 1.5; }
 
 .cert-filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; }
-.cert-filters label { margin: 0 0 4px; font-size: 0.95rem; color: var(--text-muted); font-weight: normal; }
+.cert-filters label { margin: 0 0 4px; font-size: 1rem; color: var(--text-muted); font-weight: normal; }
 @media (max-width: 700px) { .cert-filters { grid-template-columns: 1fr 1fr; } .cert-filters .wide { grid-column: 1 / -1; } }
 .cert-count { color: var(--text-muted); font-size: 1rem; margin: 14px 0 10px; }
 
@@ -226,12 +226,12 @@ main h2 {
 .cert-meta { color: var(--text-muted); font-size: 1rem; grid-column: 1 / -1; }
 .cert-card p { margin: 0; grid-column: 1 / -1; line-height: 1.5; }
 .cert-price { font-weight: bold; color: var(--accent); white-space: nowrap; text-align: right; }
-.cert-price small { display: block; font-weight: normal; color: var(--text-muted); font-size: 0.95rem; max-width: 190px; white-space: normal; }
+.cert-price small { display: block; font-weight: normal; color: var(--text-muted); font-size: 1rem; max-width: 190px; white-space: normal; }
 .cert-why { border-left: 3px solid var(--accent); padding-left: 10px; }
 .cert-rank {
     display: inline-flex; align-items: center; justify-content: center;
     width: 24px; height: 24px; margin-right: 8px; border-radius: 50%;
-    background-color: var(--accent-soft); color: var(--accent); font-size: 0.95rem;
+    background-color: var(--accent-soft); color: var(--accent); font-size: 1rem;
 }
 .cert-check { display: flex !important; align-items: center; gap: 10px; font-weight: normal !important; margin: 14px 0 0 !important; cursor: pointer; }
 .cert-check[hidden] { display: none !important; }
@@ -239,7 +239,7 @@ main h2 {
 .cert-foryou { border-color: rgb(var(--accent-rgb) / 0.45); }
 .cert-foryou .cert-hint a, .cert-foryou .cert-hint button { color: var(--accent); font-weight: 700; }
 .cert-foryou .cert-hint button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
-.cert-fine { color: var(--text-muted); font-size: 0.95rem; margin-top: 14px; line-height: 1.45; }
+.cert-fine { color: var(--text-muted); font-size: 1rem; margin-top: 14px; line-height: 1.45; }
 .cert-vote { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 1rem; }
 .cert-vote button { background: transparent; border: 1px solid var(--line); color: inherit; border-radius: 50px;
     padding: 4px 12px; font: inherit; cursor: pointer; }
@@ -509,11 +509,11 @@ main h2 {
 .follow-list svg { flex: none; color: var(--accent); }
 .follow-list span { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
 .follow-list strong { font-size: var(--fs-body); }
-.follow-list small { color: var(--text-muted, #bcc5bd); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.follow-list small { color: var(--text-muted, #dfe3e0); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 560px) { .follow-list { grid-template-columns: 1fr; } }
 /* ---------- video progress (education-progress.js) ---------- */
 .vp-card { position: relative; }
-.progress-note { margin: 4px 0 14px; font-size: 1rem; color: var(--text-muted, #bcc5bd); }
+.progress-note { margin: 4px 0 14px; font-size: 1rem; color: var(--text-muted, #dfe3e0); }
 .progress-note a { color: var(--accent); font-weight: 600; }
 /* the sticker in each card's corner: a ring that fills to the percent, or a green check */
 .vp-sticker {
@@ -585,13 +585,13 @@ main h2 {
     display: inline-flex; align-items: center; gap: 5px;
     height: 32px; padding: 0 11px 0 7px; border-radius: 999px;
     background: rgba(0, 0, 0, 0.78); border: 1px solid rgb(var(--accent-rgb) / 0.6);
-    color: #fff; font: inherit; font-size: 0.95rem; font-weight: 700; white-space: nowrap;
+    color: #fff; font: inherit; font-size: 1rem; font-weight: 700; white-space: nowrap;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
 .vp-coin img { width: 18px; height: 18px; display: block; }
 button.vp-coin { cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease; }
 button.vp-coin:hover, button.vp-coin:focus-visible { border-color: var(--accent); color: var(--accent); }
-.vp-coin.is-earned { pointer-events: none; color: #bcc5bd; border-color: rgba(245, 248, 244, 0.18); }
+.vp-coin.is-earned { pointer-events: none; color: #dfe3e0; border-color: rgba(245, 248, 244, 0.18); }
 .vp-coin.is-earned img { filter: grayscale(1) brightness(0.75); }
 .vp-coin b { font-weight: inherit; }
 .vp-coin-w { white-space: pre; }
