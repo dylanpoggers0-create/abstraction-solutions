@@ -20,10 +20,10 @@
 .ww-block p, .ww-tier p { margin: 0 0 14px; color: #e8ece9; font-size: var(--fs-body); line-height: 1.68; max-width: 62ch; }
 .ww-block h2, .ww-tier h2 { margin: 0 0 14px; color: #fff; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.1; }
 .ww-block a:not(.pill), .ww-tier a:not(.pill) { color: var(--accent); font-weight: 700; }
-.ww-block { margin-top: clamp(50px, 5.4vw, 75px); }
+.ww-block { margin-top: calc(clamp(50px, 5.4vw, 75px) * var(--sp)); }
 
 /* Learn / Consult / Build: the word is huge, and each one sits somewhere else on the page */
-.ww-tier { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 96px); margin-top: clamp(56px, 6.6vw, 99px); }
+.ww-tier { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 96px); margin-top: calc(clamp(56px, 6.6vw, 99px) * var(--sp)); }
 .ww-tier > * { grid-column: 2; }
 .ww-tier > .ww-name { grid-column: 1; grid-row: 1 / span 9; }
 .ww-name { font-family: "Unbounded", "Schibsted Grotesk", sans-serif; font-size: clamp(2.7rem, 7.4vw, 6.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent); text-shadow: 0 0 44px rgb(var(--accent-rgb) / 0.4); }
@@ -34,7 +34,7 @@
 #build > *, #construir > * { grid-column: 1; }
 #build > .ww-name, #construir > .ww-name { grid-row: auto; margin: 0 0 30px -32%; padding-bottom: 18px; border-bottom: 3px solid; border-image: var(--neon) 1; }
 .ww-tier ul { margin: 6px 0 24px; padding: 0; list-style: none; color: #fff; line-height: 1.5; }
-.ww-tier li { padding: 11px 0; border-top: 1px solid rgb(var(--accent-rgb) / 0.45); }
+.ww-tier li { padding: 11px 0; border-top: 1px solid var(--edge); }
 .ww-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .ww-tier .ww-small { margin: 18px 0 0; color: var(--text-muted); font-size: 1rem; }
 
@@ -58,7 +58,7 @@
 .ww-steps li { margin-bottom: 10px; padding-left: 4px; }
 
 /* the closing line: button left, small print and links right */
-.ww-end { max-width: 1280px; margin: clamp(50px, 5.4vw, 75px) auto 20px; padding: 32px clamp(24px, 5.5vw, 80px) 0; }
+.ww-end { max-width: 1280px; margin: calc(clamp(50px, 5.4vw, 75px) * var(--sp)) auto 20px; padding: 32px clamp(24px, 5.5vw, 80px) 0; }
 .ww-end .ff-cta { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 18px; align-items: center; max-width: none; margin: 0; text-align: left; }
 .ww-end .ff-cta .pill { margin: 0; }
 .ww-end .ff-clarifier { margin: 0 0 0 24px; }
@@ -100,7 +100,7 @@
 
 /* Questions people ask (plain <details>, no script) */
 .ww-faq { border-top: 2px solid var(--accent); }
-.ww-faq-item[class] { border: 0; border-bottom: 1px solid rgb(var(--accent-rgb) / 0.45); border-radius: 0; background: none !important; box-shadow: none !important; }
+.ww-faq-item[class] { border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; background: none !important; box-shadow: none !important; }
 .ww-faq-item summary {
     cursor: pointer; list-style: none; padding: 18px 44px 18px 0; position: relative;
     color: white; font-weight: bold; font-size: var(--fs-body);

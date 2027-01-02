@@ -16,14 +16,14 @@
 [data-page="memphis-ai"] .guide-hero { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.1fr); gap: 40px clamp(36px, 6vw, 96px); align-items: end; max-width: 1280px; margin: 0 auto; padding-inline: clamp(34px, 5.5vw, 80px); }
 [data-page="memphis-ai"] .guide-head { padding: 0; margin: 0; }
 [data-page="memphis-ai"] .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.6rem); }
-[data-page="memphis-ai"] .ww-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); column-gap: clamp(36px, 6vw, 96px); margin-top: 64px; padding-top: 30px; border-top: 2px solid var(--accent); }
+[data-page="memphis-ai"] .ww-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); column-gap: clamp(36px, 6vw, 96px); margin-top: 92px; padding-top: 34px; border-top: 2px solid var(--accent); }
 [data-page="memphis-ai"] .ww-block > * { grid-column: 2; }
 [data-page="memphis-ai"] .ww-block > h2 { grid-column: 1; grid-row: 1 / span 8; font-size: clamp(1.5rem, 2.3vw, 2rem); color: var(--accent); }
 
 /* ---------- GAINESVILLE: sections step from side to side down the page ---------- */
 [data-page="gainesville-ai"] .hero h1 { max-width: 9.5em; font-size: clamp(2.7rem, 7.6vw, 7rem); line-height: 0.95; }
 [data-page="gainesville-ai"] .guide-head > :not(h1) { margin-left: 34%; }
-[data-page="gainesville-ai"] main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 56px clamp(36px, 5vw, 76px); align-items: start; margin-top: 60px; }
+[data-page="gainesville-ai"] main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 84px clamp(36px, 5vw, 76px); align-items: start; margin-top: 84px; }
 [data-page="gainesville-ai"] .ww-block { margin: 0; padding-left: 26px; border-left: 5px solid var(--accent); }
 [data-page="gainesville-ai"] .ww-block:nth-of-type(even) { margin-top: 48px; }
 [data-page="gainesville-ai"] .ww-steps { padding: 0; list-style: none; counter-reset: s; }
@@ -38,7 +38,7 @@
 [data-page="nonprofits-ai"] .hero .pill[class] { background: #000 !important; border-color: #000 !important; color: #fff !important; box-shadow: none !important; }
 [data-page="nonprofits-ai"] .hero .pill[class]:hover { color: var(--green) !important; }
 [data-page="nonprofits-ai"] .hero :focus-visible { outline-color: #000; }
-[data-page="nonprofits-ai"] main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(70px, 8vw, 120px) clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(56px, 5.4vw, 75px); }
+[data-page="nonprofits-ai"] main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(70px, 8vw, 120px) clamp(40px, 7vw, 110px); align-items: start; margin-top: calc(clamp(56px, 5.4vw, 75px) * var(--sp)); }
 [data-page="nonprofits-ai"] .ww-block { margin: 0; }
 [data-page="nonprofits-ai"] .ww-block:nth-of-type(2) { margin-top: 48px; }
 [data-page="nonprofits-ai"] #policy { grid-column: 1 / -1; width: min(860px, 100%); margin-left: 12%; padding: clamp(28px, 5vw, 64px); border: 2px solid var(--pink); box-shadow: -14px 14px 0 rgb(var(--pink-rgb) / 0.28), 0 0 80px -20px var(--pink); }
@@ -70,7 +70,7 @@
 .qa-index ol { margin: 0; padding: 0; list-style: none; border-top: 2px solid; border-image: var(--neon) 1; }
 .qa-index a { display: flex; align-items: center; min-height: 42px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
 .qa-index li:nth-child(odd) a:hover { color: var(--green); } .qa-index li:nth-child(even) a:hover { color: var(--pink); }
-.qa-list .ww-block { margin: 0 0 clamp(40px, 4.2vw, 58px); scroll-margin-top: 30px; }
+.qa-list .ww-block { margin: 0 0 clamp(60px, 6.3vw, 87px); scroll-margin-top: 30px; }
 .qa-list h2 { font-size: clamp(1.9rem, 3.9vw, 3.2rem); line-height: 1.03; letter-spacing: -0.035em; }
 .qa-list h2 + p { color: var(--accent); font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.4; font-weight: 600; }
 

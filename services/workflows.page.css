@@ -3,7 +3,7 @@
 .wf-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 8vw, 130px); padding-top: clamp(112px, 10vw, 148px); }
 .wf-open { align-self: start; }
 .wf-open .page-video[class] { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 24px; align-items: end; width: auto; max-width: none; margin: 46px 0 0 8px; text-align: left; }
-.wf-open video { width: 100%; height: auto; border-radius: 8px; border: 2px solid rgb(var(--accent-rgb) / 0.75); box-shadow: 0 0 46px -8px rgb(var(--accent-rgb) / 0.6); }
+.wf-open video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--edge); }
 .wf-open h1 { font-size: clamp(2.9rem, 6.2vw, 5.6rem); margin-bottom: 28px; }
 .wf-open .pill { margin-top: 12px; }
 
@@ -18,12 +18,12 @@
 .steps h3 { margin: 12px 0 6px; font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.1; }
 .steps p { margin: 0; max-width: 42ch; }
 
-.wf-np { margin-top: clamp(56px, 6vw, 87px); padding-block: clamp(40px, 3.6vw, 52px); }
+.wf-np { margin-top: calc(clamp(56px, 6vw, 87px) * var(--sp)); padding-block: clamp(40px, 3.6vw, 52px); }
 .wf-np .wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px clamp(36px, 6vw, 90px); align-items: start; }
 .wf-npintro { align-self: end; margin: 0; }
 /* what's in it: name and meaning on one line, split by a rule */
 .wf-ledger { list-style: none; margin: 26px 0 0; padding: 0; border-top: 2px solid var(--pink); }
-.wf-ledger li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 26px; padding: 18px 0; border-bottom: 1px solid rgb(var(--accent-rgb) / 0.4); }
+.wf-ledger li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 26px; padding: 18px 0; border-bottom: 1px solid var(--edge); }
 .wf-ledger h3 { margin: 0; font-size: 1.22rem; line-height: 1.25; }
 .wf-ledger p { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
 .wf-disc { --accent: var(--green); margin: 64px -2vw 0 0; padding: 26px 26px 14px; box-shadow: 10px 10px 0 var(--pink); }
@@ -32,7 +32,7 @@
 .wf-disc li { margin-bottom: 14px; }
 .wf-np .pill-container { grid-column: 1 / -1; }
 
-.wf-mem { margin-top: clamp(56px, 6vw, 87px); }
+.wf-mem { margin-top: calc(clamp(56px, 6vw, 87px) * var(--sp)); }
 .wf-memhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px clamp(36px, 6vw, 90px); align-items: end; margin-bottom: 44px; }
 .wf-memhead p { margin: 0; }
 /* a departures board: one line per trade */

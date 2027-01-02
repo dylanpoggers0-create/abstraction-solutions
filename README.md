@@ -20,7 +20,7 @@ Every new video needs all of these, or coins and certification picks won't work 
 
 ## Testimonials
 
-The "What clients say" section on the home page and Work With Me stays hidden until `testimonials.json` has at
+The "What clients say" section on the home page (and the single quotes on Services and AI Education) stays hidden until `testimonials.json` has at
 least one approved quote. Only add a client after they agree **in writing** (an email is fine) to be quoted by
 name. Keep that email. Then add an entry and push:
 
@@ -31,9 +31,13 @@ name. Keep that email. Then add an entry and push:
     "name": "First Last",
     "role": "Owner",
     "organization": "Their Business",
+    "photo": "images/their-headshot.webp",
     "permission_date": "2027-01-15"
   }
 ]
 ```
+
+No `photo` yet? Leave it `""` and a dashed circle with their initials holds the place. An entry with `"waiting": true` shows a
+marked empty slot ("[TODO] Testimonial to come"): give it a quote and a permission date, then delete the `waiting` line.
 
 Entries without a `permission_date` (YYYY-MM-DD) are never shown. The first three are shown.

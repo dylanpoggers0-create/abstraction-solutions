@@ -604,7 +604,7 @@ button.vp-coin:hover, button.vp-coin:focus-visible { border-color: var(--accent)
 /* ---------- LAYOUT (January 2027): a wall of lessons, then tools, then the teacher ---------- */
 main { max-width: none; padding-inline: 0; }
 main > :is(.back-btn, .page-intro, .ff-next, section) { margin-inline: max(clamp(24px, 5.5vw, 80px), calc((100vw - 1120px) / 2)); }
-main > section { margin-top: clamp(50px, 5.4vw, 75px); }
+main > section { margin-top: calc(clamp(50px, 5.4vw, 75px) * var(--sp)); }
 .page-intro h1 { max-width: 10.5em; margin: 18px 0 26px; font-size: clamp(2.6rem, 6.8vw, 6rem); line-height: 0.96; letter-spacing: -0.05em; font-weight: 760; }
 .page-intro .lead { margin-left: 30%; color: #e8ece9; font-size: 1.25rem; line-height: 1.55; }
 main > .ff-next { margin-top: 30px; }

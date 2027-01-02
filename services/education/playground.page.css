@@ -115,7 +115,7 @@ main .lead { font-size: 1.3rem; line-height: 1.6; color: #f2f6f2; max-width: 720
 main { max-width: 1320px; padding-inline: clamp(20px, 4vw, 60px); }
 h1 { font-size: clamp(3rem, 11vw, 10rem); line-height: 0.9; letter-spacing: -0.055em; }
 main .lead { margin-left: 30%; }
-.pg-card[class] { max-width: 1060px; border: 2px solid rgb(var(--accent-rgb) / 0.6); border-radius: 6px; box-shadow: -10px 10px 0 rgb(var(--accent-rgb) / 0.3); }
-.pg-card + .pg-card[class] { max-width: 860px; margin-left: auto; box-shadow: 10px 10px 0 rgb(var(--accent-rgb) / 0.3); }
+.pg-card[class] { max-width: 1060px; border: 1px solid var(--edge); border-radius: 6px; box-shadow: none; }
+.pg-card + .pg-card[class] { max-width: 860px; margin-left: auto; }
 .pg-card > h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); color: var(--accent); }
 @media (max-width: 760px) { main .lead { margin-left: 0; } .pg-card[class] { padding: 22px 18px; } }

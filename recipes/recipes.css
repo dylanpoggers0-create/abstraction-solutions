@@ -56,7 +56,7 @@ main .pill-container { justify-content: flex-start; margin: 26px 0; }
 .recipe-list li:nth-child(even) a:hover strong, .recipe-list li:nth-child(even) a:focus-visible strong { translate: 12px 0; text-shadow: 0 0 34px rgb(var(--pink-rgb) / 0.8); }
 
 /* a recipe: the problem as a pull quote, then the steps zigzagging down a center line */
-main > section { margin-top: clamp(43px, 4.8vw, 70px); }
+main > section { margin-top: calc(clamp(43px, 4.8vw, 70px) * var(--sp)); }
 main > section:first-of-type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr); gap: 16px clamp(30px, 5vw, 76px); }
 main > section:first-of-type h2 { font-size: 1.15rem; color: var(--other); padding-top: 10px; }
 main > section:first-of-type p { margin: 0; max-width: 30em; color: #fff; font: italic 400 clamp(1.5rem, 2.9vw, 2.5rem)/1.27 "Newsreader", Georgia, serif; }

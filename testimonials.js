@@ -7,6 +7,17 @@
     const slots = document.querySelectorAll('[data-testimonials]');
     if (!slots.length) return;
     const base = (document.querySelector('script[src*="testimonials."]') || {}).src || location.href;
+    function face(t) {                                   // their photo, or a dashed circle with their initials
+        if (typeof t.photo === 'string' && /^[\w./-]+\.(webp|jpe?g|png)$/i.test(t.photo)) {
+            const img = document.createElement('img');
+            img.className = 'ff-face'; img.alt = ''; img.width = 144; img.height = 144; img.loading = 'lazy'; img.src = new URL(t.photo, base).href;
+            return img;
+        }
+        const gap = document.createElement('span');
+        gap.className = 'ff-face is-empty'; gap.setAttribute('aria-hidden', 'true'); gap.title = 'Headshot to come';
+        gap.textContent = t.name.trim().split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2);
+        return gap;
+    }
     fetch(new URL('testimonials.json', base).href, { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (list) {
@@ -24,6 +35,7 @@
                     const q = document.createElement('blockquote');
                     q.textContent = '“' + t.quote.trim() + '”';
                     const cap = document.createElement('figcaption');
+                    cap.append(face(t));
                     const who = document.createElement('strong');
                     who.textContent = t.name.trim();
                     cap.append(who);
@@ -31,6 +43,16 @@
                     if (role) { const r = document.createElement('span'); r.textContent = role; cap.append(r); }
                     fig.append(q, cap);
                     grid.append(fig);
+                });
+                // people whose words are on the way ("waiting": true): a marked empty slot, on the full list only
+                if (!only) list.filter(function (t) { return t && t.waiting === true && t.name; }).forEach(function (t) {
+                    const fig = document.createElement('figure'); fig.className = 'ff-quote is-waiting';
+                    const cap = document.createElement('figcaption'); cap.append(face(t));
+                    const who = document.createElement('strong'); who.textContent = t.name; cap.append(who);
+                    const org = document.createElement('span'); org.textContent = t.organization || ''; cap.append(org);
+                    const p = document.createElement('p'), b = document.createElement('span');
+                    b.className = 'todo'; b.textContent = '[TODO] Testimonial to come'; p.append(b);
+                    fig.append(cap, p); grid.append(fig);
                 });
                 slot.hidden = false;
             });
