@@ -153,7 +153,7 @@ video {
 .home-quote-attr {
     margin-top: 20px;
     font-size: 1rem;
-    color: var(--text-muted, #bcc5bd);
+    color: var(--text-muted, #dfe3e0);
 }
 
 .home-quote-dots { display: flex; margin-left: -16px; gap: 0; margin-top: 16px; }
@@ -371,7 +371,7 @@ video {
 .estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #d6ddd7; font-size: 1rem; line-height: 1.45; cursor: pointer; }
 .estimate-consent input { margin-top: 3px; accent-color: var(--accent); }
 .estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--accent); font-size: 1rem; }
-.estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 0.95rem; }
+.estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 1rem; }
 
 /* more pink: the second highlighted word, the dots, and the address running from green to pink */
 .home-quote-text .hl ~ .hl { color: var(--pink); }
