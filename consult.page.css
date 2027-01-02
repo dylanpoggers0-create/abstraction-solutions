@@ -1,29 +1,29 @@
 /* Styles only consult.html ("Work With Me") uses. Edit this file, then run python3 tools/minify.py.
    The shared pieces (photo, tiers, values, the consultation button and its clarifier) are in style.css (.ff-*). */
 /* opening: three short sentences stacked at full size, the photo low on the right */
-.hero { padding: clamp(128px, 12vw, 176px) 0 10px; }
+.hero { padding: clamp(112px, 10vw, 148px) 0 10px; }
 .hero .ww-intro {
-    display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(210px, 1fr); gap: 40px clamp(36px, 6vw, 96px); align-items: end;
+    display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(210px, 1fr); gap: 40px clamp(36px, 6vw, 96px); align-items: center;
     max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px, 5.5vw, 80px);
 }
 .hero h1 { margin: 14px 0 26px; font-size: clamp(2.5rem, 6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.045em; font-weight: 750; }
-.hero .ww-sub { margin: 0; color: #e3e9e4; font-size: 1.22rem; line-height: 1.6; max-width: 36em; }
+.hero .ww-sub { margin: 0; color: #e8ece9; font-size: 1.22rem; line-height: 1.6; max-width: 36em; }
 .hero .ff-photo[class] { width: 100%; max-width: none; }
 .hero .resume-photo { width: 100%; }
 .hero .ff-cta { max-width: none; }
 .ff-cta .pill { margin: 4px 10px 4px 0; }
 .hero .ff-cta .ff-more { display: inline; color: var(--accent); font-weight: 700; }
-.ww-pick { margin: 14px 0 0; color: #e3e9e4; }
+.ww-pick { margin: 14px 0 0; color: #e8ece9; }
 .ww-pick .ff-more:nth-of-type(odd) { color: var(--pink) !important; }
 
 .ww-main { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px, 5.5vw, 80px); }
-.ww-block p, .ww-tier p { margin: 0 0 14px; color: #e3e9e4; font-size: 1.1rem; line-height: 1.68; max-width: 62ch; }
+.ww-block p, .ww-tier p { margin: 0 0 14px; color: #e8ece9; font-size: var(--fs-body); line-height: 1.68; max-width: 62ch; }
 .ww-block h2, .ww-tier h2 { margin: 0 0 14px; color: #fff; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.1; }
 .ww-block a:not(.pill), .ww-tier a:not(.pill) { color: var(--accent); font-weight: 700; }
-.ww-block { margin-top: clamp(80px, 9vw, 130px); }
+.ww-block { margin-top: clamp(50px, 5.4vw, 75px); }
 
 /* Learn / Consult / Build: the word is huge, and each one sits somewhere else on the page */
-.ww-tier { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 96px); margin-top: clamp(90px, 11vw, 170px); }
+.ww-tier { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 96px); margin-top: clamp(56px, 6.6vw, 99px); }
 .ww-tier > * { grid-column: 2; }
 .ww-tier > .ww-name { grid-column: 1; grid-row: 1 / span 9; }
 .ww-name { font-family: "Unbounded", "Schibsted Grotesk", sans-serif; font-size: clamp(2.7rem, 7.4vw, 6.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent); text-shadow: 0 0 44px rgb(var(--accent-rgb) / 0.4); }
@@ -36,7 +36,7 @@
 .ww-tier ul { margin: 6px 0 24px; padding: 0; list-style: none; color: #fff; line-height: 1.5; }
 .ww-tier li { padding: 11px 0; border-top: 1px solid rgb(var(--accent-rgb) / 0.45); }
 .ww-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-.ww-tier .ww-small { margin: 18px 0 0; color: var(--text-muted); font-size: 0.97rem; }
+.ww-tier .ww-small { margin: 18px 0 0; color: var(--text-muted); font-size: 1rem; }
 
 /* booking: a pink band right across the window */
 .ww-main > .bk.bleed { margin-inline: calc(50% - 50vw); padding: clamp(44px, 5vw, 80px) max(clamp(24px, 5.5vw, 80px), calc((100vw - 1120px) / 2)); }
@@ -46,19 +46,19 @@
 .ww-free > .page-video { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 /* how it works: four moments on one line, each a little lower than the last */
 .ww-how ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; max-width: none; margin: 34px 0 0; padding: 0; list-style: none; counter-reset: s; }
-.ww-how li { counter-increment: s; margin: 0; padding: 16px 0 0; border-top: 4px solid var(--green); color: #e3e9e4; font-size: 1.03rem; line-height: 1.55; }
-.ww-how li:nth-child(2) { margin-top: 30px; } .ww-how li:nth-child(3) { margin-top: 60px; } .ww-how li:nth-child(4) { margin-top: 90px; }
+.ww-how li { counter-increment: s; margin: 0; padding: 16px 0 0; border-top: 4px solid var(--green); color: #e8ece9; font-size: var(--fs-body); line-height: 1.55; }
+.ww-how li:nth-child(2) { margin-top: 14px; } .ww-how li:nth-child(3) { margin-top: 28px; } .ww-how li:nth-child(4) { margin-top: 42px; }
 .ww-how li:nth-child(n+3) { border-color: var(--pink); }
 .ww-how li::before { content: counter(s); display: block; margin-bottom: 8px; color: var(--green); font-size: 3.4rem; font-weight: 750; line-height: 1; letter-spacing: -0.05em; }
 .ww-how li:nth-child(n+3)::before { color: var(--pink); }
 .ww-main > .ff-testimonials { padding-inline: 0; }
 .ww-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 20px clamp(36px, 6vw, 96px); }
 
-.ww-steps { margin: 0; padding-left: 1.4em; color: #e3e9e4; font-size: 1.08rem; line-height: 1.65; max-width: 60ch; }
+.ww-steps { margin: 0; padding-left: 1.4em; color: #e8ece9; font-size: var(--fs-body); line-height: 1.65; max-width: 60ch; }
 .ww-steps li { margin-bottom: 10px; padding-left: 4px; }
 
 /* the closing line: button left, small print and links right */
-.ww-end { max-width: 1280px; margin: clamp(80px, 9vw, 130px) auto 40px; padding: 40px clamp(24px, 5.5vw, 80px) 0; }
+.ww-end { max-width: 1280px; margin: clamp(50px, 5.4vw, 75px) auto 20px; padding: 32px clamp(24px, 5.5vw, 80px) 0; }
 .ww-end .ff-cta { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 18px; align-items: center; max-width: none; margin: 0; text-align: left; }
 .ww-end .ff-cta .pill { margin: 0; }
 .ww-end .ff-clarifier { margin: 0 0 0 24px; }
@@ -67,12 +67,25 @@
 .ww-end .ww-other { grid-column: 1 / -1; margin: 14px 0 0; color: var(--text-muted); }
 .ww-end .ww-other a { color: var(--green); }
 
+/* a picture of the real thing fills the column beside the words */
+.ww-pic { display: block; }
+.ww-pic img { display: block; width: 100%; height: auto; background: #000; }
+#learn > .ww-name { grid-row: 1; margin-bottom: 30px; }
+#learn > .ww-pic { grid-column: 1; grid-row: 2 / span 8; margin: 0 14px; align-self: start; }
+#learn > h2 { grid-row: 1; align-self: end; }
+#learn { grid-template-rows: auto auto auto auto 1fr; }
+#build { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin-left: 0; }
+#build > .ww-name { grid-column: 1 / -1; margin-left: 0; }
+#build > * { grid-column: 1; }
+#build > .ww-pic { grid-column: 2; grid-row: 2 / span 6; margin: 18px 14px; align-self: start; }
+
 @media (max-width: 820px) {
     .hero .ww-intro { grid-template-columns: minmax(0, 1fr); }
     .hero .ff-photo[class], .hero .resume-photo { width: min(230px, 62%); margin-left: 10px; }
     .hero .resume-photo .ff-photo[class] { width: 100%; margin: 0; }
     .ww-tier, #consult, #consultar, .ww-free, .ww-ask { grid-template-columns: minmax(0, 1fr); }
-    .ww-tier > *, .ww-tier > .ww-name { grid-column: 1; grid-row: auto; }
+    .ww-tier > *, .ww-tier > .ww-name, #learn > .ww-name, #learn > h2, #learn > .ww-pic, #build > .ww-pic { grid-column: 1; grid-row: auto; }
+    #learn > .ww-pic, #build > .ww-pic { margin: 14px 14px 34px; } #build { grid-template-columns: minmax(0, 1fr); }
     .ww-name { margin-bottom: 20px; font-size: clamp(2.3rem, 11.5vw, 4rem); }
     #consult > *, #consultar > *, #consult > .ww-name, #consultar > .ww-name { grid-column: 1; }
     #consult > .ww-name, #consultar > .ww-name { writing-mode: horizontal-tb; rotate: none; justify-self: end; }
@@ -90,7 +103,7 @@
 .ww-faq-item[class] { border: 0; border-bottom: 1px solid rgb(var(--accent-rgb) / 0.45); border-radius: 0; background: none !important; box-shadow: none !important; }
 .ww-faq-item summary {
     cursor: pointer; list-style: none; padding: 18px 44px 18px 0; position: relative;
-    color: white; font-weight: bold; font-size: 1.05rem;
+    color: white; font-weight: bold; font-size: var(--fs-body);
 }
 .ww-faq-item summary::-webkit-details-marker { display: none; }
 .ww-faq-item summary::after {
@@ -99,11 +112,18 @@
 }
 .ww-faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
 .ww-faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
-.ww-faq-item p { margin: 0; padding: 0 30px 20px 0; color: #e3e9e4; font-size: 1rem; line-height: 1.65; }
+.ww-faq-item p { margin: 0; padding: 0 30px 20px 0; color: #e8ece9; font-size: var(--fs-body); line-height: 1.65; }
 .ww-faq-item a { color: var(--accent); font-weight: bold; }
 /* Memphis / Gainesville pages */
-.ww-list { margin: 0 0 14px; padding-left: 1.2em; color: #e3e9e4; font-size: 1.05rem; line-height: 1.7; max-width: 760px; }
+.ww-list { margin: 0 0 14px; padding-left: 1.2em; color: #e8ece9; font-size: var(--fs-body); line-height: 1.7; max-width: 760px; }
 .ww-list li { margin-bottom: 6px; }
 .ww-list a { color: var(--accent); font-weight: bold; }
-.ww-end .ww-other { margin: 18px 0 0; color: var(--text-muted); font-size: 0.92rem; }
+.ww-end .ww-other { margin: 18px 0 0; color: var(--text-muted); font-size: 1rem; }
 .ww-end .ww-other a { color: var(--accent); }
+
+/* es pages: no pictures in these tiers, so the words run wider and the sections sit closer */
+#aprender, #construir { margin-left: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+#construir > * { grid-column: 2; } #construir > .ww-name { grid-column: 1; grid-row: 1 / span 9; margin: 0; padding: 0; border: 0; }
+:lang(es) .ww-block:is(#consulta-gratuita, #book, #estimado, #contacto, .es-office) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: clamp(36px, 6vw, 96px); }
+:lang(es) .ww-block:is(#consulta-gratuita, #book, #estimado, #contacto, .es-office) > * { grid-column: 2; } :lang(es) .ww-block:is(#consulta-gratuita, #book, #estimado, #contacto, .es-office) > h2 { grid-column: 1; grid-row: 1 / span 5; }
+@media (max-width: 820px) { #aprender, #construir, :lang(es) .ww-block:is(#consulta-gratuita, #book, #estimado, #contacto, .es-office) { display: block; } }

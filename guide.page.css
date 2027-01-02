@@ -4,12 +4,12 @@
 .guide-head { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px, 5.5vw, 80px); }
 .guide-answer { margin: 0 0 18px; color: #eef3ef; font-size: clamp(1.15rem, 1.6vw, 1.34rem); line-height: 1.55; max-width: 34em; }
 .guide-head .ff-cta { max-width: none; }
-.guide-byline { margin: 0 0 20px; color: var(--text-muted); font-size: 0.95rem; }
+.guide-byline { margin: 0 0 20px; color: var(--text-muted); font-size: 1rem; }
 .guide-byline a { color: var(--accent); font-weight: bold; }
 .ww-list { max-width: 62ch; }
 .ww-list li::marker { color: var(--accent); }
-.guide-related { padding-top: 10px; color: var(--text-muted) !important; font-size: 0.97rem !important; }
-.hero .ww-where { margin: 12px 0 0; color: var(--text-muted); font-size: 1rem; line-height: 1.6; max-width: 600px; }
+.guide-related { padding-top: 10px; color: var(--text-muted) !important; font-size: 1rem !important; }
+.hero .ww-where { margin: 12px 0 0; color: var(--text-muted); font-size: var(--fs-body); line-height: 1.6; max-width: 600px; }
 .hero .ww-where a { color: var(--accent); font-weight: bold; }
 
 /* ---------- MEMPHIS: a local profile. Portrait on the left, headings in a margin column, a rule across every section ---------- */
@@ -23,24 +23,24 @@
 /* ---------- GAINESVILLE: sections step from side to side down the page ---------- */
 [data-page="gainesville-ai"] .hero h1 { max-width: 9.5em; font-size: clamp(2.7rem, 7.6vw, 7rem); line-height: 0.95; }
 [data-page="gainesville-ai"] .guide-head > :not(h1) { margin-left: 34%; }
-[data-page="gainesville-ai"] .ww-block { width: 64%; }
-[data-page="gainesville-ai"] .ww-block:nth-of-type(odd) { padding-left: 28px; border-left: 5px solid var(--accent); }
-[data-page="gainesville-ai"] .ww-block:nth-of-type(even) { margin-left: auto; padding-right: 28px; border-right: 5px solid var(--accent); }
+[data-page="gainesville-ai"] main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 56px clamp(36px, 5vw, 76px); align-items: start; margin-top: 60px; }
+[data-page="gainesville-ai"] .ww-block { margin: 0; padding-left: 26px; border-left: 5px solid var(--accent); }
+[data-page="gainesville-ai"] .ww-block:nth-of-type(even) { margin-top: 48px; }
 [data-page="gainesville-ai"] .ww-steps { padding: 0; list-style: none; counter-reset: s; }
 [data-page="gainesville-ai"] .ww-steps li { counter-increment: s; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: start; padding: 0 0 8px; }
 [data-page="gainesville-ai"] .ww-steps li::before { content: counter(s); color: var(--accent); font-size: 2.1rem; font-weight: 750; line-height: 1; }
 
 /* ---------- NONPROFITS: the page opens on solid green, and the AI policy is a sheet you could print ---------- */
-[data-page="nonprofits-ai"] .hero { position: relative; margin-top: 110px; padding: clamp(44px, 6vw, 90px) 0 clamp(34px, 4vw, 60px); background: var(--green); color: #000; border-bottom: 7px solid #fff; box-shadow: 0 16px 0 var(--pink), 0 40px 90px -10px rgb(var(--pink-rgb) / 0.6), 0 -20px 90px -20px rgb(var(--green-rgb) / 0.7); }
+[data-page="nonprofits-ai"] .hero { position: relative; margin-top: 110px; padding: clamp(40px, 3.6vw, 52px) 0 clamp(34px, 4vw, 60px); background: var(--green); color: #000; border-bottom: 7px solid #fff; box-shadow: 0 16px 0 var(--pink), 0 40px 90px -10px rgb(var(--pink-rgb) / 0.6), 0 -20px 90px -20px rgb(var(--green-rgb) / 0.7); }
 [data-page="nonprofits-ai"] .hero h1 { max-width: 11em; color: #000; text-shadow: none; animation: none; }
 [data-page="nonprofits-ai"] .hero :is(p, a:not(.pill)) { color: #000 !important; }
 [data-page="nonprofits-ai"] .hero .guide-answer { font-weight: 500; }
 [data-page="nonprofits-ai"] .hero .pill[class] { background: #000 !important; border-color: #000 !important; color: #fff !important; box-shadow: none !important; }
 [data-page="nonprofits-ai"] .hero .pill[class]:hover { color: var(--green) !important; }
 [data-page="nonprofits-ai"] .hero :focus-visible { outline-color: #000; }
-[data-page="nonprofits-ai"] main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(70px, 8vw, 120px) clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(90px, 9vw, 130px); }
+[data-page="nonprofits-ai"] main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(70px, 8vw, 120px) clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(56px, 5.4vw, 75px); }
 [data-page="nonprofits-ai"] .ww-block { margin: 0; }
-[data-page="nonprofits-ai"] .ww-block:nth-of-type(2) { margin-top: 110px; }
+[data-page="nonprofits-ai"] .ww-block:nth-of-type(2) { margin-top: 48px; }
 [data-page="nonprofits-ai"] #policy { grid-column: 1 / -1; width: min(860px, 100%); margin-left: 12%; padding: clamp(28px, 5vw, 64px); border: 2px solid var(--pink); box-shadow: -14px 14px 0 rgb(var(--pink-rgb) / 0.28), 0 0 80px -20px var(--pink); }
 #policy .ww-list { padding: 0; list-style: none; max-width: none; }
 #policy .ww-list li { position: relative; margin: 0; padding: 13px 0 13px 42px; border-top: 1px solid rgb(var(--accent-rgb) / 0.4); }
@@ -51,6 +51,10 @@
 [data-page="private-ai"] .hero h1 { max-width: 10em; }
 [data-page="private-ai"] .guide-answer { padding-left: 26px; border-left: 5px solid var(--green); max-width: 40em; }
 [data-page="private-ai"] .ww-block:nth-of-type(2) { margin-right: calc(50% - 50vw); margin-left: 18%; padding: clamp(36px, 5vw, 72px); border: 2px solid rgb(var(--pink-rgb) / 0.6); border-right: 0; background: rgb(var(--pink-rgb) / 0.09); }
+[data-page="private-ai"] .ww-block:not(:nth-of-type(2), :nth-of-type(4), .pv-docs, #faq) { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 90px); }
+[data-page="private-ai"] .ww-block:not(:nth-of-type(2), :nth-of-type(4), .pv-docs, #faq) > * { grid-column: 1; }
+[data-page="private-ai"] .ww-block:not(:nth-of-type(2), :nth-of-type(4), .pv-docs, #faq) > .page-video { grid-column: 2; grid-row: 2 / span 6; margin: 24px 0 0; width: auto; }
+[data-page="private-ai"] .ww-block:not(:nth-of-type(2), :nth-of-type(4), .pv-docs, #faq) > h2 { grid-column: 2; grid-row: 1; padding-left: 24px; border-left: 4px solid var(--accent); align-self: start; }
 .pv-docs { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(36px, 6vw, 90px); }
 .pv-docs > * { grid-column: 2; } .pv-docs > .shot { grid-column: 1; grid-row: 1 / span 6; align-self: center; }
 [data-page="private-ai"] .ww-block:nth-of-type(4) { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 0; }
@@ -66,7 +70,7 @@
 .qa-index ol { margin: 0; padding: 0; list-style: none; border-top: 2px solid; border-image: var(--neon) 1; }
 .qa-index a { display: flex; align-items: center; min-height: 42px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
 .qa-index li:nth-child(odd) a:hover { color: var(--green); } .qa-index li:nth-child(even) a:hover { color: var(--pink); }
-.qa-list .ww-block { margin: 0 0 clamp(64px, 7vw, 100px); scroll-margin-top: 30px; }
+.qa-list .ww-block { margin: 0 0 clamp(40px, 4.2vw, 58px); scroll-margin-top: 30px; }
 .qa-list h2 { font-size: clamp(1.9rem, 3.9vw, 3.2rem); line-height: 1.03; letter-spacing: -0.035em; }
 .qa-list h2 + p { color: var(--accent); font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.4; font-weight: 600; }
 
@@ -76,12 +80,12 @@
     [data-page="memphis-ai"] .ww-block > *, [data-page="memphis-ai"] .ww-block > h2, .pv-docs > *, .pv-docs > .shot { grid-column: 1; grid-row: auto; }
     .pv-docs > .shot { margin: 0 10px 34px; }
     [data-page="gainesville-ai"] .guide-head > :not(h1) { margin-left: 0; }
-    [data-page="gainesville-ai"] .ww-block { width: 94%; }
-    [data-page="gainesville-ai"] .ww-block:nth-of-type(odd) { padding-left: 18px; } [data-page="gainesville-ai"] .ww-block:nth-of-type(even) { padding-right: 18px; }
+    [data-page="gainesville-ai"] main { grid-template-columns: minmax(0, 1fr); } [data-page="gainesville-ai"] .ww-block[class] { margin-top: 0; padding-left: 18px; }
     [data-page="nonprofits-ai"] .ww-block:nth-of-type(2) { margin-top: 0; }
     [data-page="nonprofits-ai"] #policy { margin-left: 8px; width: auto; } [data-page="nonprofits-ai"] #faq { margin-left: 0; }
     [data-page="private-ai"] .ww-block:nth-of-type(2) { margin-left: 0; padding: 30px 24px; }
     [data-page="private-ai"] .ww-block:nth-of-type(4) p, [data-page="private-ai"] .ww-block:nth-of-type(4) p + p { padding: 0; border: 0; }
+    [data-page="private-ai"] .ww-block:not(:nth-of-type(2), :nth-of-type(4), .pv-docs, #faq) { display: block; }
     .qa-index { position: static; }
 }
 
@@ -92,3 +96,5 @@
 .guide-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
 .guide-faq .faq-item p { margin: 0; padding: 0 18px 16px; }
 .guide-faq a { color: var(--accent); font-weight: bold; }
+/* private AI: the video stacks over its caption in the narrow right-hand column */
+@media (min-width: 821px) { [data-page="private-ai"] .ww-block > .page-video[class] { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: end; max-width: none; text-align: left; } [data-page="private-ai"] .ww-block > .page-video video { width: 100%; height: auto; } }

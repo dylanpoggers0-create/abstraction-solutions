@@ -5,7 +5,7 @@
     position: relative;
     max-width: 1440px;
     margin: 0 auto;
-    padding: clamp(120px, 12vw, 176px) clamp(24px, 5vw, 72px) clamp(40px, 5vw, 70px);
+    padding: clamp(112px, 10vw, 148px) clamp(24px, 5vw, 72px) clamp(40px, 5vw, 70px);
 }
 .home-hero h1 {
     margin: 10px 0 0;
@@ -25,10 +25,10 @@
 .home-hero .ff-photo { width: 100%; max-width: none; }
 .home-hero > .ff-photo { width: clamp(220px, 25vw, 370px); }
 .home-intro { width: min(560px, 48%); margin: clamp(30px, 3.6vw, 54px) 0 0 11%; }
-.home-intro p { margin: 0; color: #e3e9e4; font-size: 1.24rem; line-height: 1.55; }
+.home-intro p { margin: 0; color: #e8ece9; font-size: 1.24rem; line-height: 1.55; }
 .home-go { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 18px; }
-.home-go .pill { padding: 15px 24px; font-size: 1.05rem; }
-.home-intro .ff-clarifier { color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+.home-go .pill { padding: 15px 24px; font-size: var(--fs-body); }
+.home-intro .ff-clarifier { color: var(--text-muted); font-size: 1rem; line-height: 1.55; }
 @media (min-width: 761px) and (max-width: 1100px) {
     .home-hero .resume-photo, .home-hero > .ff-photo { width: 22vw; }
 }
@@ -47,7 +47,7 @@
 .office-map.home-office .om-intro h2 { max-width: 15em; font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; }
 
 /* PLAYGROUND: words in a third, the screenshot running off the right-hand edge */
-.home-play { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: clamp(30px, 6vw, 96px); align-items: center; margin: clamp(80px, 10vw, 140px) 0; padding: clamp(44px, 6vw, 84px) 0 clamp(44px, 6vw, 84px) max(24px, calc((100vw - 1280px) / 2 + 24px)); overflow: hidden; }
+.home-play { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: clamp(30px, 6vw, 96px); align-items: center; margin: clamp(50px, 6vw, 81px) 0; padding: clamp(40px, 3.6vw, 49px) 0 clamp(40px, 3.6vw, 49px) max(24px, calc((100vw - 1280px) / 2 + 24px)); overflow: hidden; }
 .home-play .hed { font-size: clamp(2rem, 3.5vw, 3.1rem); }
 .home-play .copy { margin: 20px 0 26px; }
 .home-play-shot { margin-right: -5vw; transform: rotate(-1.6deg); }
@@ -58,7 +58,7 @@
 }
 
 /* ROI: a sentence with two blanks */
-.mini-roi h2, .home-values h2, .give-note h2, .contact h2 { margin: 0 0 22px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.mini-roi h2, .give-note h2, .contact h2 { margin: 0 0 22px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .roi-line { margin: 0; max-width: 23em; font-size: clamp(1.65rem, 4vw, 3.3rem); line-height: 1.32; letter-spacing: -0.025em; font-weight: 600; color: #fff; }
 .roi-blank { white-space: nowrap; color: var(--pink); }
 .roi-line input[class], .roi-line input {
@@ -71,15 +71,16 @@
 .roi-line strong { color: var(--green); text-shadow: 0 0 34px rgb(var(--green-rgb) / 0.5); font-variant-numeric: tabular-nums; }
 .mini-roi-note { margin: 26px 0 0 auto; max-width: 52ch; color: var(--text-muted); line-height: 1.6; }
 
-/* VALUES: the title stays in a narrow left column */
-.home-values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 20px 40px; padding-block: 60px; }
-/* STAY: the signup sits on pink; giving back is plain text, lower down and to the left */
-.home-stay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px clamp(40px, 7vw, 110px); align-items: end; padding-block: 50px 90px; }
-.give-note p { margin: 0 0 14px; color: #dfe5e0; line-height: 1.65; }
-@media (max-width: 860px) { .home-values, .home-stay { grid-template-columns: minmax(0, 1fr); } .home-stay > .wwd-signup { order: -1; } }
+/* STAY: values and giving back fill the left column, the signup sits beside them */
+#values .ff-values { margin-bottom: 34px; }
+#values .ff-values a { padding: 12px 0; }
+#values .ff-values strong { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
+.home-stay { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 90px); align-items: center; padding-block: 30px 50px; }
+.give-note p { margin: 0 0 14px; color: #e6ebe7; line-height: 1.65; }
+@media (max-width: 860px) { .home-stay { grid-template-columns: minmax(0, 1fr); } .home-stay > .wwd-signup { order: -1; } }
 
 /* CONTACT: the address itself is the headline */
-.contact { padding-block: 40px 90px; }
+.contact { padding-block: 30px 60px; }
 .contact-mail { display: block; width: fit-content; color: var(--green); font-size: clamp(1.9rem, 5.5vw, 4.9rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 720; text-decoration: none; overflow-wrap: anywhere; }
 .contact-mail:hover, .contact-mail:focus-visible { text-shadow: -0.04em 0.03em 0 var(--pink), 0 0 50px rgb(var(--pink-rgb) / 0.6); }
 .contact-row { display: grid; grid-template-columns: minmax(0, 1.5fr) auto auto; gap: 26px clamp(30px, 5vw, 80px); align-items: start; margin-top: 34px; }
@@ -100,7 +101,7 @@ video {
 /* QUOTES: one quote at a time under the hero, fading to the next (index.page.js) */
 .home-quotes {
     max-width: 1280px;
-    margin: clamp(70px, 9vw, 120px) auto 40px;
+    margin: clamp(43px, 5.4vw, 70px) auto 40px;
     padding: 0 clamp(24px, 5.5vw, 80px) 0 clamp(24px, 26vw, 400px);
 }
 
@@ -151,8 +152,8 @@ video {
 
 .home-quote-attr {
     margin-top: 20px;
-    font-size: 0.95rem;
-    color: var(--text-muted, #9aa69c);
+    font-size: 1rem;
+    color: var(--text-muted, #bcc5bd);
 }
 
 .home-quote-dots { display: flex; margin-left: -16px; gap: 0; margin-top: 16px; }
@@ -173,7 +174,7 @@ video {
 
 /* QUOTE SECTION */
 /* the heading keeps to the left and stays in view while the form and its result run down the right */
-.quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px clamp(36px, 6vw, 96px); max-width: 1280px; margin: clamp(70px, 9vw, 130px) auto; padding: 0 clamp(24px, 5.5vw, 80px); }
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px clamp(36px, 6vw, 96px); max-width: 1280px; margin: clamp(43px, 5.4vw, 75px) auto; padding: 0 clamp(24px, 5.5vw, 80px); }
 .quote-side { position: sticky; top: 40px; align-self: start; }
 .quote-main { min-width: 0; }
 .quote .pill-container { justify-content: flex-start; }
@@ -221,7 +222,7 @@ video {
     gap: 10px;
     margin-top: 14px;
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.45;
     text-align: left;
     cursor: pointer;
@@ -268,7 +269,7 @@ video {
 
 .quote-label {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin: 0;
@@ -312,7 +313,7 @@ video {
 }
 
 .quote-result h3 {
-    font-size: 1rem;
+    font-size: var(--fs-body);
     margin: 20px 0 8px;
 }
 
@@ -330,13 +331,13 @@ video {
 .accept-note {
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 1rem;
     margin: 0;
 }
 
 .quote-note {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 1rem;
     max-width: 620px;
     margin: 0;
     line-height: 1.5;
@@ -359,7 +360,7 @@ video {
 
 /* "Email me this estimate", under the quote result */
 .estimate-mail { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
-.estimate-mail h3 { margin: 0 0 12px; font-size: 1.05rem; color: white; }
+.estimate-mail h3 { margin: 0 0 12px; font-size: var(--fs-body); color: white; }
 .estimate-mail-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .estimate-mail-row input {
     flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 12px;
@@ -367,10 +368,10 @@ video {
 }
 .estimate-mail-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .estimate-mail-row .pill { padding: 12px 22px; }
-.estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #d6ddd7; font-size: 0.92rem; line-height: 1.45; cursor: pointer; }
+.estimate-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; color: #d6ddd7; font-size: 1rem; line-height: 1.45; cursor: pointer; }
 .estimate-consent input { margin-top: 3px; accent-color: var(--accent); }
-.estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--accent); font-size: 0.92rem; }
-.estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 0.82rem; }
+.estimate-status { min-height: 1.2em; margin: 10px 0 0; color: var(--accent); font-size: 1rem; }
+.estimate-fine { margin: 4px 0 0; color: var(--text-muted); font-size: 0.95rem; }
 
 /* more pink: the second highlighted word, the dots, and the address running from green to pink */
 .home-quote-text .hl ~ .hl { color: var(--pink); }
@@ -378,8 +379,13 @@ video {
 .home-quote-dots button:nth-child(even)[aria-current="true"]::before { background: var(--pink); }
 .contact-mail { width: fit-content; background: linear-gradient(95deg, var(--neon-stops)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .contact-mail:hover, .contact-mail:focus-visible { text-shadow: none; filter: drop-shadow(0 0 22px rgb(var(--pink-rgb) / 0.8)); }
-.home-office .om-intro h2, .mini-roi h2, .home-values > h2 { color: var(--pink) !important; }
-.home-office .om-intro h2, .mini-roi h2, .home-values > h2 { text-shadow: 0 0 0.55em rgb(var(--pink-rgb) / 0.6), 0 0 1.5em rgb(var(--pink-rgb) / 0.28); }
+.home-office .om-intro h2, .mini-roi h2, #values > h2 { color: var(--pink) !important; }
+.home-office .om-intro h2, .mini-roi h2, #values > h2 { text-shadow: 0 0 0.55em rgb(var(--pink-rgb) / 0.6), 0 0 1.5em rgb(var(--pink-rgb) / 0.28); }
 .roi-line input { text-shadow: 0 0 0.5em rgb(var(--pink-rgb) / 0.7); }
 .contact-tel { text-shadow: 0 0 0.7em rgb(var(--pink-rgb) / 0.7); }
 .home-quote-text .hl ~ .hl { text-shadow: 0 0 0.6em rgb(var(--pink-rgb) / 0.65); }
+.home-quotes { margin-block: 44px 20px; }
+.quote-build { display: block; margin: 40px 14px 0; max-width: 340px; color: #e8ece9; text-decoration: none; line-height: 1.55; }
+.quote-build img { display: block; width: 100%; height: auto; background: #000; }
+.quote-build span { display: block; margin-top: 32px; }
+.quote-build b { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }

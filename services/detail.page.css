@@ -40,10 +40,10 @@ main { padding-bottom: 60px; }
 main h1 { margin: 26px 0 0; font-size: clamp(2.9rem, 8vw, 7.2rem); line-height: 0.94; letter-spacing: -0.05em; font-weight: 760; text-wrap: balance; }
 main h2 { margin: 0 0 16px; color: #fff; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
 main h2.hed { font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1.02; }
-main p { margin: 0 0 16px; color: #e6ebe7; font-size: 1.12rem; line-height: 1.65; }
+main p { margin: 0 0 16px; color: #e6ebe7; font-size: var(--fs-body); line-height: 1.65; }
 main strong { color: var(--accent); }
 main p a { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
 .pill-container { justify-content: flex-start; margin: 30px 0 0; }
 
 /* the parts and tools a project uses: plain words in a row, not chips */
-.tags { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 14px; border-top: 1px solid rgb(var(--accent-rgb) / 0.45); color: var(--accent); font-size: 0.92rem; font-weight: 650; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 14px; border-top: 1px solid rgb(var(--accent-rgb) / 0.45); color: var(--accent); font-size: 1rem; font-weight: 650; }

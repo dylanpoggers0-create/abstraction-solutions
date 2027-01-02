@@ -26,7 +26,7 @@
 .office-map .om-intro h2::before, .office-map .om-intro h2::after { content: none; }
 .om-full .om-intro { margin-bottom: 12px; }
 .om-full .om-intro h1 { font-size: clamp(1.5rem, 2.3vw, 2.15rem); line-height: 1.15; }
-.om-lede { margin: 0; color: var(--text-muted); font-size: 1.02rem; }
+.om-lede { margin: 0; color: var(--text-muted); font-size: var(--fs-body); }
 .om-lede a { color: var(--accent); font-weight: bold; }
 
 .om-stage {
@@ -133,17 +133,17 @@
 .om-tag {
     position: absolute; display: grid; gap: 2px; min-width: 140px; padding: 8px 12px;
     border: 1px solid rgb(var(--accent-rgb) / 0.35); border-radius: 12px; background: rgba(5, 9, 6, 0.92);
-    color: #fff; font-size: 0.85rem; line-height: 1.35; text-align: center;
+    color: #fff; font-size: 1rem; line-height: 1.35; text-align: center;
     transform: translate(-50%, -100%) translateY(4px) scale(0.94); transform-origin: 50% 100%;
     opacity: 0; transition: opacity 0.16s var(--ease-out), transform 0.2s var(--ease-out);
 }
-.om-tag strong { font-size: 0.95rem; }
+.om-tag strong { font-size: 1rem; }
 .om-tag span { color: var(--text-muted); }
 .om-tag.is-hot { opacity: 1; transform: translate(-50%, -100%) translateY(-6px) scale(1); }
 .om-stage:not([data-state="floor"]) .om-tag { opacity: 0; }
 .om-chip {
     position: absolute; top: 14px; left: 14px; padding: 5px 12px; border: 1px solid rgb(var(--accent-rgb) / 0.35);
-    border-radius: 999px; background: rgba(5, 9, 6, 0.85); color: #dff7da; font-size: 0.8rem; pointer-events: none;
+    border-radius: 999px; background: rgba(5, 9, 6, 0.85); color: #dff7da; font-size: 0.95rem; pointer-events: none;
     transition: opacity 0.3s var(--ease-out);
 }
 .om-stage.has-used .om-chip, .om-stage:not([data-state="floor"]) .om-chip { opacity: 0; }
@@ -169,27 +169,27 @@
 
 .om-stage { container-type: inline-size; }
 .om-card-title { margin: 0 0 6px; color: #fff; font-size: 1.3rem; line-height: 1.2; letter-spacing: 0; text-transform: none; }
-.om-card-task { margin: 0 0 12px; color: #e6ece6; font-size: 1rem; line-height: 1.5; }
+.om-card-task { margin: 0 0 12px; color: #e6ece6; font-size: var(--fs-body); line-height: 1.5; }
 .om-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .om-chips li {
     padding: 5px 11px; border: 1px solid rgb(var(--accent-rgb) / 0.35); border-radius: 999px;
-    background: rgb(var(--accent-rgb) / 0.08); color: #e9f7e6; font-size: 0.86rem; line-height: 1.3;
+    background: rgb(var(--accent-rgb) / 0.08); color: #e9f7e6; font-size: 1rem; line-height: 1.3;
 }
-.om-saved { margin: 0 0 10px; color: #dfe6df; line-height: 1.5; font-size: 0.95rem; }
+.om-saved { margin: 0 0 10px; color: #dfe6df; line-height: 1.5; font-size: 1rem; }
 .om-saved-k { color: var(--accent); font-weight: bold; }
-.om-call { margin: 0 0 10px; color: #dfe6df; font-size: 0.95rem; }
+.om-call { margin: 0 0 10px; color: #dfe6df; font-size: 1rem; }
 .om-call a { color: var(--accent); font-weight: bold; }
 .om-card-cta { margin-top: 4px; }
-.om-card-cta .ff-clarifier { font-size: 0.82rem; line-height: 1.45; margin-bottom: 0; }
+.om-card-cta .ff-clarifier { font-size: 0.95rem; line-height: 1.45; margin-bottom: 0; }
 .om-card-cta .pill { margin: 0; }
 @container (max-width: 900px) {
     .om-stage .om-card { padding: 16px 16px 12px; width: min(320px, 44%); }
-    .om-stage .om-card-title { font-size: 1.12rem; }
-    .om-stage .om-card-task, .om-stage .om-saved, .om-stage .om-call { font-size: 0.9rem; margin-bottom: 8px; }
+    .om-stage .om-card-title { font-size: var(--fs-body); }
+    .om-stage .om-card-task, .om-stage .om-saved, .om-stage .om-call { font-size: 1rem; margin-bottom: 8px; }
     .om-stage .om-chips { margin-bottom: 8px; }
-    .om-stage .om-chips li { font-size: 0.8rem; padding: 4px 9px; }
-    .om-stage .om-card-cta .pill { padding: 10px 18px; font-size: 0.92rem; }
-    .om-stage .om-card-cta .ff-clarifier { font-size: 0.76rem; }
+    .om-stage .om-chips li { font-size: 0.95rem; padding: 4px 9px; }
+    .om-stage .om-card-cta .pill { padding: 10px 18px; font-size: 1rem; }
+    .om-stage .om-card-cta .ff-clarifier { font-size: 0.95rem; }
 }
 
 /* ---------- the plain list (office.html without JavaScript) ---------- */
@@ -212,7 +212,7 @@
 }
 .om-card.om-sheet.is-in { transform: translateY(0); }
 .om-card.om-sheet:focus { outline: none; }
-.om-card-back { margin: 0 0 12px; padding: 8px 16px; font-size: 0.9rem; }
+.om-card-back { margin: 0 0 12px; padding: 8px 16px; font-size: 1rem; }
 
 @media (max-width: 700px) {
     .office-map { padding: 0 12px; margin: 40px auto; }

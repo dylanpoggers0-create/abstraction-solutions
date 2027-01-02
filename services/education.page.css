@@ -48,7 +48,7 @@ main {
 
 .eyebrow {
     color: var(--accent);
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     font-weight: bold;
     letter-spacing: 3px;
 }
@@ -155,7 +155,7 @@ main h2 {
     border-radius: 20px;
     background-color: var(--accent-soft);
     color: var(--accent);
-    font-size: 0.72rem;
+    font-size: 0.95rem;
     font-weight: bold;
     letter-spacing: 1.5px;
 }
@@ -182,7 +182,7 @@ main h2 {
 }
 .cert-tool textarea { min-height: 170px; resize: vertical; line-height: 1.45; }
 .cert-tool input:focus, .cert-tool textarea:focus, .cert-tool select:focus { outline: 2px solid var(--accent); border-color: transparent; }
-.cert-hint { color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 0; line-height: 1.45; }
+.cert-hint { color: var(--text-muted); font-size: 1rem; margin: 6px 0 0; line-height: 1.45; }
 .cert-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
 .cert-btn {
     padding: 11px 22px;
@@ -197,14 +197,14 @@ main h2 {
 .cert-btn:disabled { opacity: 0.55; cursor: wait; }
 .cert-btn-outline { background-color: transparent; color: var(--accent); }
 .cert-btn-outline:hover { background-color: var(--accent-soft); }
-.cert-status { color: var(--text-muted); font-size: 0.92rem; }
+.cert-status { color: var(--text-muted); font-size: 1rem; }
 .cert-status.error { color: #ff8f8f; }
 .cert-summary { margin: 18px 0 4px; line-height: 1.5; }
 
 .cert-filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; }
-.cert-filters label { margin: 0 0 4px; font-size: 0.82rem; color: var(--text-muted); font-weight: normal; }
+.cert-filters label { margin: 0 0 4px; font-size: 0.95rem; color: var(--text-muted); font-weight: normal; }
 @media (max-width: 700px) { .cert-filters { grid-template-columns: 1fr 1fr; } .cert-filters .wide { grid-column: 1 / -1; } }
-.cert-count { color: var(--text-muted); font-size: 0.88rem; margin: 14px 0 10px; }
+.cert-count { color: var(--text-muted); font-size: 1rem; margin: 14px 0 10px; }
 
 .cert-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .cert-card {
@@ -218,20 +218,20 @@ main h2 {
     background-color: rgba(0, 0, 0, 0.35);
 }
 .cert-card:hover { border-color: var(--accent-dim); }
-.cert-card h4 { margin: 0; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+.cert-card h4 { margin: 0; font-size: var(--fs-body); line-height: 1.35; overflow-wrap: anywhere; }
 .cert-card p, .cert-meta { overflow-wrap: anywhere; }
 @media (max-width: 520px) { .cert-tool { padding: 16px; } .cert-price small { max-width: 120px; } }
 .cert-card h4 a { color: inherit; text-decoration: none; }
 .cert-card h4 a:hover { color: var(--accent); text-decoration: underline; }
-.cert-meta { color: var(--text-muted); font-size: 0.86rem; grid-column: 1 / -1; }
+.cert-meta { color: var(--text-muted); font-size: 1rem; grid-column: 1 / -1; }
 .cert-card p { margin: 0; grid-column: 1 / -1; line-height: 1.5; }
 .cert-price { font-weight: bold; color: var(--accent); white-space: nowrap; text-align: right; }
-.cert-price small { display: block; font-weight: normal; color: var(--text-muted); font-size: 0.76rem; max-width: 190px; white-space: normal; }
+.cert-price small { display: block; font-weight: normal; color: var(--text-muted); font-size: 0.95rem; max-width: 190px; white-space: normal; }
 .cert-why { border-left: 3px solid var(--accent); padding-left: 10px; }
 .cert-rank {
     display: inline-flex; align-items: center; justify-content: center;
     width: 24px; height: 24px; margin-right: 8px; border-radius: 50%;
-    background-color: var(--accent-soft); color: var(--accent); font-size: 0.8rem;
+    background-color: var(--accent-soft); color: var(--accent); font-size: 0.95rem;
 }
 .cert-check { display: flex !important; align-items: center; gap: 10px; font-weight: normal !important; margin: 14px 0 0 !important; cursor: pointer; }
 .cert-check[hidden] { display: none !important; }
@@ -239,8 +239,8 @@ main h2 {
 .cert-foryou { border-color: rgb(var(--accent-rgb) / 0.45); }
 .cert-foryou .cert-hint a, .cert-foryou .cert-hint button { color: var(--accent); font-weight: 700; }
 .cert-foryou .cert-hint button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
-.cert-fine { color: var(--text-muted); font-size: 0.8rem; margin-top: 14px; line-height: 1.45; }
-.cert-vote { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.85rem; }
+.cert-fine { color: var(--text-muted); font-size: 0.95rem; margin-top: 14px; line-height: 1.45; }
+.cert-vote { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 1rem; }
 .cert-vote button { background: transparent; border: 1px solid var(--line); color: inherit; border-radius: 50px;
     padding: 4px 12px; font: inherit; cursor: pointer; }
 .cert-vote button:hover { border-color: var(--accent); color: var(--accent); }
@@ -292,14 +292,14 @@ main h2 {
     display: block;
     color: var(--accent);
     font-weight: bold;
-    font-size: 0.95rem;
+    font-size: 1rem;
     margin-bottom: 8px;
 }
 
 .timeline p {
     margin: 0;
     color: #e6ece6;
-    font-size: 1.1rem;
+    font-size: var(--fs-body);
     line-height: 1.7;
 }
 
@@ -349,7 +349,7 @@ main h2 {
 .award p {
     margin: 0;
     color: #e6ece6;
-    font-size: 1.1rem;
+    font-size: var(--fs-body);
     line-height: 1.7;
 }
 
@@ -376,7 +376,7 @@ main h2 {
 .news-meta {
     color: var(--text-muted);
     margin: 0 0 22px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
@@ -403,7 +403,7 @@ main h2 {
 
 .news-item h3 {
     margin: 0 0 6px;
-    font-size: 1.12rem;
+    font-size: var(--fs-body);
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
@@ -418,7 +418,7 @@ main h2 {
 
 .news-source {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 1rem;
     margin: 0 0 10px;
 }
 
@@ -454,7 +454,7 @@ main h2 {
 
 .news-archive button:hover, .news-archive button[aria-expanded="true"] { border-color: var(--accent-dim); }
 .news-archive .news-list { margin: 12px 0 6px; }
-.news-archive .news-edition-note { color: var(--text-muted); font-size: 0.85rem; margin: 10px 0 0; }
+.news-archive .news-edition-note { color: var(--text-muted); font-size: 1rem; margin: 10px 0 0; }
 
 /* ---------- phones ---------- */
 @media (max-width: 600px) {
@@ -508,12 +508,12 @@ main h2 {
 }
 .follow-list svg { flex: none; color: var(--accent); }
 .follow-list span { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-.follow-list strong { font-size: 1rem; }
-.follow-list small { color: var(--text-muted, #9aa69c); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.follow-list strong { font-size: var(--fs-body); }
+.follow-list small { color: var(--text-muted, #bcc5bd); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 560px) { .follow-list { grid-template-columns: 1fr; } }
 /* ---------- video progress (education-progress.js) ---------- */
 .vp-card { position: relative; }
-.progress-note { margin: 4px 0 14px; font-size: 0.9rem; color: var(--text-muted, #9aa69c); }
+.progress-note { margin: 4px 0 14px; font-size: 1rem; color: var(--text-muted, #bcc5bd); }
 .progress-note a { color: var(--accent); font-weight: 600; }
 /* the sticker in each card's corner: a ring that fills to the percent, or a green check */
 .vp-sticker {
@@ -585,13 +585,13 @@ main h2 {
     display: inline-flex; align-items: center; gap: 5px;
     height: 32px; padding: 0 11px 0 7px; border-radius: 999px;
     background: rgba(0, 0, 0, 0.78); border: 1px solid rgb(var(--accent-rgb) / 0.6);
-    color: #fff; font: inherit; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    color: #fff; font: inherit; font-size: 0.95rem; font-weight: 700; white-space: nowrap;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
 .vp-coin img { width: 18px; height: 18px; display: block; }
 button.vp-coin { cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease; }
 button.vp-coin:hover, button.vp-coin:focus-visible { border-color: var(--accent); color: var(--accent); }
-.vp-coin.is-earned { pointer-events: none; color: #9aa69c; border-color: rgba(245, 248, 244, 0.18); }
+.vp-coin.is-earned { pointer-events: none; color: #bcc5bd; border-color: rgba(245, 248, 244, 0.18); }
 .vp-coin.is-earned img { filter: grayscale(1) brightness(0.75); }
 .vp-coin b { font-weight: inherit; }
 .vp-coin-w { white-space: pre; }
@@ -604,9 +604,9 @@ button.vp-coin:hover, button.vp-coin:focus-visible { border-color: var(--accent)
 /* ---------- LAYOUT (January 2027): a wall of lessons, then tools, then the teacher ---------- */
 main { max-width: none; padding-inline: 0; }
 main > :is(.back-btn, .page-intro, .ff-next, section) { margin-inline: max(clamp(24px, 5.5vw, 80px), calc((100vw - 1120px) / 2)); }
-main > section { margin-top: clamp(80px, 9vw, 130px); }
+main > section { margin-top: clamp(50px, 5.4vw, 75px); }
 .page-intro h1 { max-width: 10.5em; margin: 18px 0 26px; font-size: clamp(2.6rem, 6.8vw, 6rem); line-height: 0.96; letter-spacing: -0.05em; font-weight: 760; }
-.page-intro .lead { margin-left: 30%; color: #e3e9e4; font-size: 1.25rem; line-height: 1.55; }
+.page-intro .lead { margin-left: 30%; color: #e8ece9; font-size: 1.25rem; line-height: 1.55; }
 main > .ff-next { margin-top: 30px; }
 main h2 { font-size: clamp(1.9rem, 4vw, 3.3rem); line-height: 1.04; letter-spacing: -0.035em; max-width: 16em; margin-bottom: 14px; }
 .section-note { max-width: 60ch; }
@@ -629,4 +629,12 @@ main > .ed-train { margin-inline: 0 clamp(20px, 9vw, 150px); padding: clamp(36px
     .page-intro .lead { margin-left: 0; }
     .pg-promo.is-compact[class] { grid-template-columns: minmax(0, 1fr); }
     .ed-teach { grid-template-columns: minmax(0, 1fr); } .ed-teach > section + section { margin-top: 0; }
+}
+/* the shorts fill the whole row, and the "follow along" links sit beside the intro instead of under it */
+@media (min-width: 821px) {
+    .gallery.shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #shorts { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 60px; }
+    #shorts > * { grid-column: 1 / -1; }
+    #shorts > h2, #shorts > .ff-note, #shorts > .section-note { grid-column: 1; }
+    #shorts > .follow-list { grid-column: 2; grid-row: 1 / span 3; align-self: end; flex-direction: column; margin-bottom: 20px; }
 }

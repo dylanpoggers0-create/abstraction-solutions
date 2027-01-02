@@ -1,5 +1,6 @@
 /* "What clients say": shows real client quotes from testimonials.json, and nothing at all until there's one.
    Only entries with a permission_date are shown (the day the client agreed IN WRITING to be quoted by name).
+   <section data-testimonials> shows them all (home page only). <section data-testimonials="Yike Huang"> shows just that one.
    Built with textContent, so nothing in the file can run as code. How to add one: see README.md, "Testimonials". */
 (function () {
     'use strict';
@@ -12,11 +13,12 @@
             const ok = (Array.isArray(list) ? list : []).filter(function (t) {
                 return t && typeof t.quote === 'string' && t.quote.trim() && typeof t.name === 'string' && t.name.trim() &&
                        /^\d{4}-\d{2}-\d{2}$/.test(t.permission_date || '');
-            }).slice(0, 3);
-            if (!ok.length) return;                       // nothing approved yet: the section stays hidden
+            });
             slots.forEach(function (slot) {
-                const grid = slot.querySelector('.ff-quotes');
-                ok.forEach(function (t) {
+                const grid = slot.querySelector('.ff-quotes'), only = slot.getAttribute('data-testimonials');
+                const show = only ? ok.filter(function (t) { return t.name.trim() === only; }) : ok.slice(0, 3);
+                if (!show.length) return;                 // nothing approved yet: the section stays hidden
+                show.forEach(function (t) {
                     const fig = document.createElement('figure');
                     fig.className = 'ff-quote';
                     const q = document.createElement('blockquote');

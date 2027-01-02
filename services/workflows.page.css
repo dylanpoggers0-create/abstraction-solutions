@@ -1,14 +1,16 @@
 /* Styles only workflows.html uses (on top of detail.page.css). The page is built around one thing: the five-step line.
    Edit this file, then run python3 tools/minify.py. */
-.wf-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 8vw, 130px); padding-top: clamp(130px, 12vw, 170px); }
-.wf-open { position: sticky; top: 40px; align-self: start; }
+.wf-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 8vw, 130px); padding-top: clamp(112px, 10vw, 148px); }
+.wf-open { align-self: start; }
+.wf-open .page-video[class] { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 24px; align-items: end; width: auto; max-width: none; margin: 46px 0 0 8px; text-align: left; }
+.wf-open video { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 4px #fff, -12px 12px 0 1px var(--pink), 0 0 60px -6px rgb(var(--pink-rgb) / 0.7); }
 .wf-open h1 { font-size: clamp(2.9rem, 6.2vw, 5.6rem); margin-bottom: 28px; }
 .wf-open .pill { margin-top: 12px; }
 
 /* one unbroken line from green to pink, with a big number hanging on it for every step */
-.wf-steps h2 { color: var(--text-muted); font-size: 1.1rem; }
+.wf-steps h2 { color: var(--text-muted); font-size: var(--fs-body); }
 .steps { counter-reset: step; list-style: none; margin: 0; padding: 20px 0 0 clamp(28px, 4vw, 56px); border-left: 4px solid; border-image: linear-gradient(var(--neon-stops)) 1; }
-.steps li { position: relative; counter-increment: step; padding-bottom: clamp(50px, 6vw, 84px); }
+.steps li { position: relative; counter-increment: step; padding-bottom: clamp(40px, 3.6vw, 49px); }
 .steps li::after { content: ""; position: absolute; left: calc(-1 * clamp(28px, 4vw, 56px) - 13px); top: 26px; width: 22px; height: 22px; border-radius: 50%; background: #000; border: 4px solid var(--c); box-sizing: border-box; box-shadow: 0 0 22px var(--c); }
 .steps li::before { content: counter(step); display: block; font: 700 clamp(4.4rem, 8.5vw, 7.6rem)/0.9 "Schibsted Grotesk", sans-serif; letter-spacing: -0.06em; color: var(--c); text-shadow: 0 0 0.45em color-mix(in srgb, var(--c) 55%, transparent); font-variant-numeric: lining-nums; }
 .steps li:nth-child(1) { --c: var(--green); } .steps li:nth-child(2) { --c: var(--green); margin-left: 5%; } .steps li:nth-child(3) { --c: #fff; margin-left: 10%; } .steps li:nth-child(4) { --c: var(--pink); margin-left: 15%; } .steps li:nth-child(5) { --c: var(--pink); margin-left: 20%; padding-bottom: 10px; }
@@ -16,21 +18,21 @@
 .steps h3 { margin: 12px 0 6px; font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.1; }
 .steps p { margin: 0; max-width: 42ch; }
 
-.wf-np { margin-top: clamp(90px, 10vw, 150px); padding-block: clamp(50px, 6vw, 90px); }
+.wf-np { margin-top: clamp(56px, 6vw, 87px); padding-block: clamp(40px, 3.6vw, 52px); }
 .wf-np .wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px clamp(36px, 6vw, 90px); align-items: start; }
 .wf-npintro { align-self: end; margin: 0; }
 /* what's in it: name and meaning on one line, split by a rule */
 .wf-ledger { list-style: none; margin: 26px 0 0; padding: 0; border-top: 2px solid var(--pink); }
 .wf-ledger li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 26px; padding: 18px 0; border-bottom: 1px solid rgb(var(--accent-rgb) / 0.4); }
 .wf-ledger h3 { margin: 0; font-size: 1.22rem; line-height: 1.25; }
-.wf-ledger p { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+.wf-ledger p { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
 .wf-disc { --accent: var(--green); margin: 64px -2vw 0 0; padding: 26px 26px 14px; box-shadow: 10px 10px 0 var(--pink); }
 .wf-disc h3 { margin: 0 0 12px; font-size: 1.35rem; line-height: 1.15; }
 .wf-disc ul { margin: 0; padding: 0; list-style: none; line-height: 1.5; font-weight: 500; }
 .wf-disc li { margin-bottom: 14px; }
 .wf-np .pill-container { grid-column: 1 / -1; }
 
-.wf-mem { margin-top: clamp(90px, 10vw, 150px); }
+.wf-mem { margin-top: clamp(56px, 6vw, 87px); }
 .wf-memhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px clamp(36px, 6vw, 90px); align-items: end; margin-bottom: 44px; }
 .wf-memhead p { margin: 0; }
 /* a departures board: one line per trade */
@@ -38,7 +40,7 @@
 .wf-rows li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) auto; gap: 4px 30px; align-items: baseline; padding: 17px 0; border-bottom: 1px solid rgb(var(--green-rgb) / 0.35); transition: padding 0.2s var(--ease-out), background-color 0.2s; }
 .wf-rows li:nth-child(even) { --accent: var(--pink); border-bottom-color: rgb(var(--pink-rgb) / 0.4); }
 .wf-rows h3 { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.85rem); line-height: 1.15; letter-spacing: -0.025em; color: var(--accent); }
-.wf-rows p { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+.wf-rows p { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
 @media (hover: hover) { .wf-rows li:hover { padding-left: 14px; background: rgb(255 255 255 / 0.05); } }
 .wf-more { margin-top: 26px !important; }
 .more { white-space: nowrap; }

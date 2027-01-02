@@ -150,7 +150,7 @@ function fillNewsletters() {
         css.textContent =
             '.nl{max-width:560px;margin:0 auto;text-align:center}' +
             '.nl h3{margin:0 0 6px;color:#fff;font-size:1.1rem}' +
-            '.nl p{margin:0 auto 14px;color:var(--text-muted,#9aa69c);max-width:none}' +
+            '.nl p{margin:0 auto 14px;color:var(--text-muted,#bcc5bd);max-width:none}' +
             '.nl form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}' +
             '.nl input{flex:1 1 220px;max-width:320px;padding:12px 16px;border-radius:50px;border:1px solid var(--line,#1e2a20);' +
                 'background:var(--panel,#0b100c);color:#fff;font:inherit}' +
@@ -393,12 +393,12 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
 (function () {
     const css = document.createElement('style');
     css.textContent =
-        '.site-footer{max-width:1000px;margin:60px auto 0;padding:34px 24px 40px;border-top:1px solid var(--line,#1e2a20);' +
-            'display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;text-align:left;color:var(--text-muted,#9aa69c);font-size:.9rem}' +
-        '.site-footer .f-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:bold;letter-spacing:2px;font-size:.85rem}' +
+        '.site-footer{max-width:1000px;margin:36px auto 0;padding:34px 24px 40px;border-top:1px solid var(--line,#1e2a20);' +
+            'display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;text-align:left;color:var(--text-muted,#bcc5bd);font-size:1rem}' +
+        '.site-footer .f-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:bold;letter-spacing:2px;font-size:.95rem}' +
         '.site-footer .f-brand img{width:34px;height:34px;border-radius:8px}' +
         '.site-footer p{margin:10px 0 0;max-width:280px;line-height:1.5}' +
-        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:.85rem;font-weight:700;letter-spacing:0}' +
+        '.site-footer .f-h{margin:0 0 10px;color:var(--green,#7ee96f);font-size:1.05rem;font-weight:700;letter-spacing:0}' +
         '.site-footer ul{list-style:none;margin:0;padding:0}' +
         '.site-footer li{margin:0}' +
         '.site-footer .f-explore{columns:2;column-gap:32px}' +
@@ -406,8 +406,8 @@ fetch('https://abstraction-quote-engine.onrender.com/health').catch(function () 
         '.site-footer .f-legal{margin-top:22px}' +
         '.site-footer a{color:#dfe7df;text-decoration:none}' +
         '.site-footer a:hover{color:var(--green,#7ee96f)}' +
-        '.site-footer .f-copy{flex-basis:100%;padding-top:18px;border-top:1px solid var(--line,#1e2a20);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px 18px}' +
-        '.site-footer .f-admin{color:var(--text-muted,#9aa69c);font-size:.8rem}' +
+        '.site-footer .f-copy{flex-basis:100%;padding-top:18px;border-top:1px solid var(--line,#1e2a20);font-size:.95rem;display:flex;flex-wrap:wrap;gap:8px 18px}' +
+        '.site-footer .f-admin{color:var(--text-muted,#bcc5bd);font-size:.95rem}' +
         '.site-footer .f-news{flex-basis:100%;padding-bottom:26px;border-bottom:1px solid var(--line,#1e2a20)}' +
         '@media(max-width:600px){.site-footer{padding-left:44px}}';
     document.head.appendChild(css);
@@ -750,20 +750,20 @@ const CHAT_ON = true;
         '.chat-grab{display:none}' +
         '.chat-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line,#1e2a20);font-weight:bold}' +
         '.chat-head .demo{font-size:.65rem;letter-spacing:1.5px;color:#f5c451;border:1px solid #f5c451;border-radius:50px;padding:2px 8px}' +
-        '.chat-head button{margin-left:auto;background:none;border:0;color:#9aa69c;font-size:1.4rem;cursor:pointer;line-height:1}' +
-        '.chat-note{margin:0;padding:10px 16px;font-size:.78rem;color:#9aa69c;border-bottom:1px solid var(--line,#1e2a20)}' +
+        '.chat-head button{margin-left:auto;background:none;border:0;color:#bcc5bd;font-size:1.4rem;cursor:pointer;line-height:1}' +
+        '.chat-note{margin:0;padding:10px 16px;font-size:.95rem;color:#bcc5bd;border-bottom:1px solid var(--line,#1e2a20)}' +
         '.chat-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}' +
-        '.chat-msg{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.5;font-size:.92rem;word-wrap:break-word}' +
+        '.chat-msg{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.55;font-size:1rem;word-wrap:break-word}' +
         '.chat-msg.me{align-self:flex-end;background:var(--green-soft,rgba(126,233,111,.12));border:1px solid var(--green-dim,rgba(126,233,111,.35))}' +
         '.chat-msg.bot{align-self:flex-start;background:#141a15;border:1px solid var(--line,#1e2a20)}' +
-        '.chat-src{margin-top:8px;font-size:.78rem;color:#9aa69c}' +
+        '.chat-src{margin-top:8px;font-size:.95rem;color:#bcc5bd}' +
         '.chat-src a{color:var(--green,#7ee96f);margin-right:10px}' +
         '.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line,#1e2a20)}' +
         '.chat-form input{flex:1;min-width:0;padding:11px 14px;border-radius:50px;border:1px solid var(--line,#1e2a20);background:#050805;color:#fff;font:inherit}' +
         '.chat-form input:focus{outline:none;border-color:var(--green,#7ee96f)}' +
         '.chat-form button{padding:10px 16px;border-radius:50px;border:0;background:var(--green,#7ee96f);color:#061006;font:inherit;font-weight:bold;cursor:pointer}' +
         '.chat-p{margin:0 0 8px}' +
-        '.chat-lead{color:#9aa69c;font-size:.85rem}' +
+        '.chat-lead{color:#bcc5bd;font-size:1rem}' +
         '.chat-quote{margin:0;padding:8px 12px;border-left:3px solid var(--green,#7ee96f);background:#0f1510;border-radius:0 10px 10px 0;white-space:pre-line}' +
         '.chat-msg.bot a{color:var(--green,#7ee96f)}' +
         '.chat-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +

@@ -1,5 +1,5 @@
 /* Shared styles for the recipe list and every recipe page. Recipe pages alternate green and pink (class="is-pink" on <main>). */
-main { max-width: 1280px; margin: 0 auto; padding: clamp(128px, 12vw, 170px) clamp(24px, 5.5vw, 80px) 50px; }
+main { max-width: 1280px; margin: 0 auto; padding: clamp(112px, 10vw, 148px) clamp(24px, 5.5vw, 80px) 50px; }
 /* round green back button */
 .back-btn {
     display: inline-flex;
@@ -38,7 +38,7 @@ main { max-width: 1280px; margin: 0 auto; padding: clamp(128px, 12vw, 170px) cla
 
 h1 { margin: 26px 0 24px; max-width: 11em; font-size: clamp(2.7rem, 7vw, 6.2rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 760; }
 main h2 { margin: 0 0 16px; color: #fff; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
-main p { margin: 0 0 16px; color: #e6ebe7; font-size: 1.1rem; line-height: 1.65; max-width: 62ch; }
+main p { margin: 0 0 16px; color: #e6ebe7; font-size: var(--fs-body); line-height: 1.65; max-width: 62ch; }
 main .lead { font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.5; }
 main strong { color: var(--accent); }
 main p a, .muted a { color: var(--accent); font-weight: 700; }
@@ -50,13 +50,13 @@ main .pill-container { justify-content: flex-start; margin: 26px 0; }
 .recipe-list { list-style: none; margin: 50px 0 40px; padding: 0; border-top: 2px solid; border-image: var(--neon) 1; }
 .recipe-list a { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2px 30px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); color: inherit; text-decoration: none; }
 .recipe-list strong { color: #fff; font-size: clamp(1.7rem, 4.4vw, 3.7rem); line-height: 1.08; letter-spacing: -0.04em; transition: translate 0.2s var(--ease-out); }
-.recipe-list span { color: #cfd6d0; }
+.recipe-list span { color: #dde2de; }
 .recipe-list li:nth-child(odd) a:hover strong, .recipe-list li:nth-child(odd) a:focus-visible strong { color: var(--green); translate: 12px 0; }
 .recipe-list li:nth-child(even) strong { color: var(--pink); }
 .recipe-list li:nth-child(even) a:hover strong, .recipe-list li:nth-child(even) a:focus-visible strong { translate: 12px 0; text-shadow: 0 0 34px rgb(var(--pink-rgb) / 0.8); }
 
 /* a recipe: the problem as a pull quote, then the steps zigzagging down a center line */
-main > section { margin-top: clamp(70px, 8vw, 120px); }
+main > section { margin-top: clamp(43px, 4.8vw, 70px); }
 main > section:first-of-type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr); gap: 16px clamp(30px, 5vw, 76px); }
 main > section:first-of-type h2 { font-size: 1.15rem; color: var(--other); padding-top: 10px; }
 main > section:first-of-type p { margin: 0; max-width: 30em; color: #fff; font: italic 400 clamp(1.5rem, 2.9vw, 2.5rem)/1.27 "Newsreader", Georgia, serif; }
@@ -67,8 +67,9 @@ main > section:first-of-type p { margin: 0; max-width: 30em; color: #fff; font: 
 .steps li::before { content: counter(step); display: block; color: var(--accent); font-size: clamp(3.4rem, 6vw, 5.4rem); font-weight: 750; line-height: 0.95; letter-spacing: -0.05em; }
 .steps li::after { content: ""; position: absolute; top: 1.4rem; right: -9px; width: 18px; height: 18px; box-sizing: border-box; border: 4px solid var(--accent); border-radius: 50%; background: #000; }
 .steps li:nth-child(even)::after { right: auto; left: -9px; }
+@media (min-width: 761px) { .steps li:nth-child(n+2) { margin-top: -74px; } }   /* left and right steps interlock */
 .steps h3 { margin: 4px 0 6px; font-size: 1.45rem; }
-.steps p { margin: 0; font-size: 1.05rem; line-height: 1.55; display: inline-block; max-width: 40ch; }
+.steps p { margin: 0; font-size: var(--fs-body); line-height: 1.55; display: inline-block; max-width: 40ch; }
 .control { width: fit-content; margin-left: auto; padding: 28px 34px; background: var(--other); color: #000; box-shadow: 0 0 0 5px #fff, -16px 16px 0 2px var(--accent), -20px 24px 70px -6px rgb(var(--accent-rgb) / 0.6); }
 .control strong { color: #000; font-size: 1.5rem; }
 .control ul { margin: 10px 0 0; padding-left: 1.1em; line-height: 1.6; font-weight: 500; }

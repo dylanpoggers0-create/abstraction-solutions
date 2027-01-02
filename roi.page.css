@@ -1,7 +1,7 @@
 /* Styles only roi.html use.
    Moved out of the HTML so pages are smaller and the browser can cache it. Edit this file, then run python3 tools/minify.py. */
 /* the answer comes first and big; the sliders are the narrow pink column beside it */
-.hero { max-width: 1280px; margin: 0 auto; padding: clamp(128px, 12vw, 176px) clamp(24px, 5.5vw, 80px) 0; }
+.hero { max-width: 1280px; margin: 0 auto; padding: clamp(112px, 10vw, 148px) clamp(24px, 5.5vw, 80px) 0; }
 .hero h1 { margin: 0; font-size: clamp(2.9rem, 8.6vw, 8rem); line-height: 0.92; letter-spacing: -0.05em; font-weight: 760; }
 .hero .section-sub { margin: 24px 0 0; padding: 0; text-align: left; }
 .roi { max-width: 1280px; margin: 50px auto 20px; padding: 0 clamp(24px, 5.5vw, 80px); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: clamp(36px, 5vw, 76px); align-items: start; }
@@ -33,7 +33,7 @@
 .field label {
     display: block;
     color: var(--accent);
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     font-weight: bold;
     letter-spacing: 2px;
     margin-bottom: 4px;
@@ -73,7 +73,7 @@
     border: 0;
     color: white;
     font: inherit;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     text-align: right;
 }
 
@@ -96,7 +96,7 @@
 
 .big .label {
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     letter-spacing: 2px;
 }
 
@@ -132,7 +132,7 @@
 
 .stat span {
     color: #dfe7df;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 /* 12-month chart: money you've saved minus what you've spent */
@@ -142,7 +142,7 @@
 
 .chart .label {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 1rem;
     margin-bottom: 8px;
 }
 
@@ -157,7 +157,7 @@
     margin: 0 auto;
     padding: 0 24px;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.6;
     text-align: center;
 }
@@ -195,7 +195,7 @@
 .big { text-align: left; border-bottom: 3px solid; border-image: var(--neon) 1; }
 .big .value { font-size: clamp(4.6rem, 14vw, 12rem); line-height: 0.9; letter-spacing: -0.06em; text-shadow: 0 0 70px rgb(var(--green-rgb) / 0.4); }
 .big .note[class] { font-size: 1.3rem; color: #fff; }
-.field label, .big .label { letter-spacing: 0; font-size: 0.95rem; }
+.field label, .big .label { letter-spacing: 0; font-size: 1rem; }
 @media (max-width: 820px) { .roi { grid-template-columns: minmax(0, 1fr); } .roi > :first-child { order: 0; } }
 .big .value { width: fit-content; background: linear-gradient(95deg, var(--neon-stops)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
 .stats .stat:nth-child(even) { --accent: var(--pink); --accent-rgb: 255 61 184; --accent-soft: rgb(255 61 184 / 0.12); --accent-dim: rgb(255 61 184 / 0.35); }
