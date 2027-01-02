@@ -19,7 +19,7 @@ TERSER = "terser@5.36.0"
 CSSO = "csso-cli@4.0.2"
 JS = ["nav.js", "ux.js", "float.js", "feel.js", "gideon.js", "account.js", "rewards.js", "resume.js", "testimonials.js", "motion.js", "office-map.page.js", "book.page.js"]
 CSS = ["style.css",
-       "chalk.css",               # the chalky white pages and bands
+       "charcoal.css",            # the soft charcoal reading pages
        # each page's own styles (moved out of the HTML): pages load the .min.css copy
        "aboutus.page.css",
        "services/automation.page.css",
